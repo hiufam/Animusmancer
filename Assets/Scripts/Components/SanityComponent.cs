@@ -19,12 +19,12 @@ public class SanityComponent : MonoBehaviour
     sanity = maxSanity;
   }
 
-  public float GetHealth()
+  public float GetSanity()
   {
     return sanity;
   }
 
-  public void ResetHealth()
+  public void ResetSanity()
   {
     isPanic = false;
     sanity = maxSanity;
@@ -32,7 +32,7 @@ public class SanityComponent : MonoBehaviour
     OnSanityChange?.Invoke(null, sanity);
   }
 
-  public void SetHealth(float value, bool revive = false)
+  public void SetSanity(float value, bool revive = false)
   {
     if (revive) 
       isPanic = false;
@@ -42,9 +42,9 @@ public class SanityComponent : MonoBehaviour
     OnSanityChange?.Invoke(null, sanity);
   }
 
-  public void AffectHealth(float value, GameObject affectHealthSource = null, bool ignoreInvulnerbility = false)
+  public void AffectSanity(float value, GameObject affectSanitySource = null, bool ignoreInvulnerbility = false)
   {
-    if (affectSelfOnly && affectHealthSource && affectHealthSource != gameObject) return;
+    if (affectSelfOnly && affectSanitySource && affectSanitySource != gameObject) return;
     if (!ignoreInvulnerbility && isInvulnerable && value < 0) return;
 
     float affectedValue = value;
@@ -52,7 +52,7 @@ public class SanityComponent : MonoBehaviour
     // Set sanity
     if (sanity >= 0)
     {
-      if (affectedValue < 0) OnSanityLose?.Invoke(affectHealthSource);
+      if (affectedValue < 0) OnSanityLose?.Invoke(affectSanitySource);
       if (affectedValue > 0) OnSanityGain?.Invoke();
       
       sanity += affectedValue;
@@ -71,6 +71,6 @@ public class SanityComponent : MonoBehaviour
       }
     }
 
-    OnSanityChange?.Invoke(affectHealthSource, sanity);
+    OnSanityChange?.Invoke(affectSanitySource, sanity);
   }
 }

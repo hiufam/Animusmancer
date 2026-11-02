@@ -5,6 +5,8 @@ public abstract class Projectile : MonoBehaviour, IDestructable
 {
   [Header("Attributes")]
   public float lifeSpan = 2f;
+  public float sanityDamage = 0f;
+  public float naturalDamage = 0f;
 
   private Collider2D cl;
 
@@ -30,12 +32,12 @@ public abstract class Projectile : MonoBehaviour, IDestructable
     if (isFrendly)
     {
       cl.includeLayers = enemyMask;
-      cl.excludeLayers = friendlyMask;
+      cl.excludeLayers = ~enemyMask;
     }
     else
     {
       cl.includeLayers = friendlyMask;      
-      cl.excludeLayers = enemyMask;
+      cl.excludeLayers = ~friendlyMask;
     }
   }
 
@@ -46,6 +48,11 @@ public abstract class Projectile : MonoBehaviour, IDestructable
 
   private void OnTriggerEnter2D(Collider2D collision)
   {
+    GameObject go = collision.gameObject;
+
+    DealSanityDamage(go);
+    DealDamage(go);
+
     Destruct();
   }
 
@@ -58,5 +65,21 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   {
     yield return new WaitForSeconds(lifeSpan);
     Destruct();
+  }
+
+  private void DealSanityDamage(GameObject gameObject)
+  {
+    if (gameObject.TryGetComponent(out SanityComponent sanityComponent))
+    {
+      sanityComponent.AffectSanity(-sanityDamage);
+    }
+  }
+
+  private void DealDamage(GameObject gameObject)
+  {
+    if (gameObject.TryGetComponent(out HealthComponent healthComponent))
+    {
+      healthComponent.AffectHealth(-naturalDamage);
+    }
   }
 }
