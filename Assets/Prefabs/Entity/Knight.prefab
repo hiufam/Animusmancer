@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 3616561984074692928}
   - component: {fileID: -2961682760659230218}
   - component: {fileID: 2933834351073736951}
+  - component: {fileID: 4960549057975779911}
   m_Layer: 7
   m_Name: Knight
   m_TagString: Untagged
@@ -259,10 +260,10 @@ MonoBehaviour:
   attackInterval: 1
   damage: 1
   attackRange: {fileID: 2808259494759894417}
-  rb: {fileID: 0}
-  cl: {fileID: 0}
   target: {fileID: 0}
   currentState: 
+  rb: {fileID: 0}
+  cl: {fileID: 0}
 --- !u!114 &-2961682760659230218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,3 +298,18 @@ MonoBehaviour:
   isInvulnerable: 0
   isPanic: 0
   affectSelfOnly: 0
+--- !u!114 &4960549057975779911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3762068652562271008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b909c1aa769a04597b41ed3b531ba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityRoleComponent
+  enemySprite: {fileID: -8793620911002993871, guid: ccea0ca60224b724580aa174ad12e7c9, type: 3}
+  friendlySprite: {fileID: 6749514526891494652, guid: 1e00d2f309df92547b42dbbab430b3f6, type: 3}
+  type: 0

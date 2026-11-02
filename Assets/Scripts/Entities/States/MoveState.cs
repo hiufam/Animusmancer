@@ -17,7 +17,7 @@ public class MoveState : State
 
   public override void OnFixedUpdate()
   {
-    Move(GetMoveDirection(entity.target.transform));
+    Move(GetMoveDirection(entity.moveTarget.transform));
   }
 
   private void Move(Vector2 dir)

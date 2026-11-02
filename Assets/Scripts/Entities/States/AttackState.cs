@@ -18,6 +18,8 @@ public class AttackState : State
   public override void OnEnter()
   {
     target = entity.attackRange.target;
+
+    entity.attackTarget = target;
   
     if (target.TryGetComponent(out HealthComponent healthComponent))
     {
@@ -36,6 +38,8 @@ public class AttackState : State
 
     target = null;
     targetHealthComponet = null;
+
+    entity.attackTarget = null;
   }
 
   private IEnumerator Attack()

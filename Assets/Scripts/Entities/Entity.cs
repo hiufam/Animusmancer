@@ -1,11 +1,5 @@
 using UnityEngine;
 
-public enum EntityType
-{
-  Enemy,
-  Friendly,
-}
-
 public enum RoleType
 {
   Knight,
@@ -25,12 +19,9 @@ public abstract class Entity : MonoBehaviour
 
   protected Tower tower;
   
-  // Components
-  [HideInInspector] public Rigidbody2D rb;
-  [HideInInspector] public Collider2D cl;
-
   [Header("Reading")]
-  public GameObject target;
+  public GameObject moveTarget;
+  public GameObject attackTarget;
   public string currentState = "";
 
   // State
@@ -39,19 +30,30 @@ public abstract class Entity : MonoBehaviour
   public MoveState moveState;
   public StateContext stateContext;
 
+  // Components
+  [HideInInspector] public Rigidbody2D rb;
+  [HideInInspector] public Collider2D cl;
+  private EntityRoleComponent roleComponent;
+  private SanityComponent sanityComponent;
+
   private void Awake()
   {
     tower = GameManager.instance.tower;
 
     rb = GetComponent<Rigidbody2D>();
     cl = GetComponent<Collider2D>();
-  
+    
+    roleComponent = GetComponent<EntityRoleComponent>(); 
+    sanityComponent = GetComponent<SanityComponent>();
+
     attackState = new AttackState(this);
     idleState = new IdleState(this);
     moveState = new MoveState(this);
 
     stateContext = new StateContext(idleState);
     
+    sanityComponent.OnNoSanity += ToggleRole;
+
     // Debug
     stateContext.OnTransition += DebugCheckState;
   }
@@ -59,10 +61,12 @@ public abstract class Entity : MonoBehaviour
   private void Start()
   {
     stateContext.TransitionTo(moveState);
-    target = GameManager.instance.tower.gameObject;
+    moveTarget = GameManager.instance.tower.gameObject;
 
     attackRange.OnObjectEnterRange += TransitToAttack;
     attackRange.OnObjectLeaveRange += TransitToMove;
+
+    roleComponent.ChangeRole(EntityType.Enemy);
   }
 
   private void FixedUpdate()
@@ -78,6 +82,18 @@ public abstract class Entity : MonoBehaviour
   private void TransitToMove(GameObject gameObject)
   {
     stateContext.TransitionTo(moveState);
+  }
+
+  private void ToggleRole()
+  {
+    if (roleComponent.type == EntityType.Friendly)
+    {
+      roleComponent.ChangeRole(EntityType.Enemy);
+    }
+    else if (roleComponent.type == EntityType.Enemy)
+    {
+      roleComponent.ChangeRole(EntityType.Friendly);
+    }
   }
 
   private void DebugCheckState(State state)
