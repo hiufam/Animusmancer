@@ -36,9 +36,14 @@ public abstract class Entity : MonoBehaviour
   private EntityRoleComponent roleComponent;
   private SanityComponent sanityComponent;
 
+  public void Init(Vector2 pos)
+  {
+    transform.position = pos;
+  }
+
   private void Awake()
   {
-    tower = GameManager.instance.tower;
+    tower = GameManager.Instance.tower;
 
     rb = GetComponent<Rigidbody2D>();
     cl = GetComponent<Collider2D>();
@@ -60,8 +65,11 @@ public abstract class Entity : MonoBehaviour
 
   private void Start()
   {
+    roleComponent.ChangeRole(EntityType.Enemy);
+    attackRange.ChangeRole(EntityType.Enemy);
+
     stateContext.TransitionTo(moveState);
-    moveTarget = GameManager.instance.tower.gameObject;
+    moveTarget = GameManager.Instance.tower.gameObject;
 
     attackRange.OnObjectEnterRange += TransitToAttack;
     attackRange.OnObjectLeaveRange += TransitToMove;
@@ -89,10 +97,12 @@ public abstract class Entity : MonoBehaviour
     if (roleComponent.type == EntityType.Friendly)
     {
       roleComponent.ChangeRole(EntityType.Enemy);
+      attackRange.ChangeRole(EntityType.Enemy);
     }
     else if (roleComponent.type == EntityType.Enemy)
     {
       roleComponent.ChangeRole(EntityType.Friendly);
+      attackRange.ChangeRole(EntityType.Friendly);
     }
   }
 

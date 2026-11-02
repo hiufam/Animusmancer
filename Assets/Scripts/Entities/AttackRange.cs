@@ -11,9 +11,15 @@ public class AttackRange : MonoBehaviour
   [Header("Reading")]
   public GameObject target;
 
+  private LayerMask enemyLayer;
+  private LayerMask friendlyLayer;
+
   private void Awake()
   {
     cl = GetComponent<CircleCollider2D>();
+
+    enemyLayer = LayerMask.NameToLayer("Enemy");
+    friendlyLayer = LayerMask.NameToLayer("Friendly");
   }
 
   private void OnTriggerEnter2D(Collider2D collision)
@@ -32,5 +38,24 @@ public class AttackRange : MonoBehaviour
       target = null;
       OnObjectLeaveRange?.Invoke(target);
     }
+  }
+  public void ChangeRole(EntityType entityType)
+  {
+    switch (entityType)
+    {
+      case EntityType.Enemy:
+        ChangeCharateristics(friendlyLayer);
+        break;
+
+      case EntityType.Friendly:
+        ChangeCharateristics(enemyLayer);
+        break;
+    }
+  }
+
+  private void ChangeCharateristics(LayerMask layer)
+  {
+    cl.includeLayers = layer;
+    cl.excludeLayers = ~layer;
   }
 }

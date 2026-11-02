@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-  public static GameManager instance;
+  public static GameManager Instance { get; private set; }
 
   [HideInInspector]
   public Tower tower;
 
   private void Awake()
   {
-    instance = this;
+    Instance = this;
   }
 
   public void RegisterTower(Tower tower)
