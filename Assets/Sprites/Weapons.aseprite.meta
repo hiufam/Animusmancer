@@ -158,7 +158,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 21
-      y: 19
+      y: 35
       width: 5
       height: 10
     spriteID: 69bf3b900aa5f9b49bc7ea8518e84baa
@@ -172,14 +172,14 @@ ScriptedImporter:
     uvTransform: {x: 0, y: 0}
   - name: Weapons_0
     originalName: 
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0, y: 0}
     alignment: 0
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 21
+      y: 37
       width: 5
       height: 6
     spriteID: 9adb243019d38414aa3805697ce82f75
@@ -200,10 +200,31 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 5
+      y: 20
+      width: 3
+      height: 9
+    spriteID: a5969d288ea954c4db06af357a889b54
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: Weapons_3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 5
       y: 4
       width: 3
       height: 9
-    spriteID: d8558523bb7f42f4797f3273305c532e
+    spriteID: c02dab6db63af4146b991e625fcac984
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -233,7 +254,7 @@ ScriptedImporter:
         x: 5
         y: 4
         width: 22
-        height: 25
+        height: 41
       spriteId: c7fb1815b66b56c4dbeab92e0b5edd3a
     linkedCells: []
     tileCells: []
@@ -292,5 +313,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 32, y: 32}
+  canvasSize: {x: 32, y: 64}
   previousTextureSize: {x: 32, y: 64}
