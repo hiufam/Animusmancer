@@ -1,6 +1,9 @@
+using System;
+
 public class StateContext
 {
   public State state = null;
+  public Action<State> OnTransition;
   
   public StateContext(State state = null)
   {
@@ -17,6 +20,8 @@ public class StateContext
       state.OnEnter();
       this.state = state;
       this.state.SetContext(this);
+
+      OnTransition?.Invoke(state);
     }
   }
 
