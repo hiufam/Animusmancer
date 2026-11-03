@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagicProjectile
   lifeSpan: 2
-  sanityDamage: 1
+  sanityDamage: 3
   naturalDamage: 0
   speed: 10
   dir: {x: 0, y: 0}

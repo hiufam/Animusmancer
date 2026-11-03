@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum EntityType
@@ -19,6 +20,8 @@ public class EntityRoleComponent : MonoBehaviour
   private LayerMask friendlyLayer;
   
   private SpriteRenderer spriteRenderer;
+
+  public Action<EntityType> OnRoleChanged;
 
   public void Awake()
   {
@@ -42,6 +45,8 @@ public class EntityRoleComponent : MonoBehaviour
         ChangeCharateristics(friendlyLayer, friendlySprite);
         break;
     }
+
+    OnRoleChanged?.Invoke(entityType);
   }
 
   private void ChangeCharateristics(LayerMask layer, Sprite sprite)

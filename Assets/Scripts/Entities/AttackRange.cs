@@ -18,8 +18,8 @@ public class AttackRange : MonoBehaviour
   {
     cl = GetComponent<CircleCollider2D>();
 
-    enemyLayer = LayerMask.NameToLayer("Enemy");
-    friendlyLayer = LayerMask.NameToLayer("Friendly");
+    enemyLayer = LayerMask.GetMask("Enemy");
+    friendlyLayer = LayerMask.GetMask("Friendly");
   }
 
   private void OnTriggerEnter2D(Collider2D collision)
@@ -33,7 +33,7 @@ public class AttackRange : MonoBehaviour
 
   private void OnTriggerExit2D(Collider2D collision)
   {
-    if (target != null && collision.gameObject.GetEntityId() == target.GetEntityId())
+    if (target != null && collision.gameObject == target)
     {
       target = null;
       OnObjectLeaveRange?.Invoke(target);
@@ -51,6 +51,9 @@ public class AttackRange : MonoBehaviour
         ChangeCharateristics(enemyLayer);
         break;
     }
+
+    target = null;
+    OnObjectLeaveRange?.Invoke(target);
   }
 
   private void ChangeCharateristics(LayerMask layer)

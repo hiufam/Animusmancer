@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum RoleType
@@ -6,9 +7,9 @@ public enum RoleType
 }
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(SpriteRenderer))]
-public abstract class Entity : MonoBehaviour
+public abstract class Entity : MonoBehaviour, IDestructable
 {
-  public abstract EntityType EType { get; }
+  public EntityType EType { get; set; }
   public abstract RoleType RType { get; }
 
   [Header("Attributes")]
@@ -31,14 +32,20 @@ public abstract class Entity : MonoBehaviour
   public StateContext stateContext;
 
   // Components
-  [HideInInspector] public Rigidbody2D rb;
-  [HideInInspector] public Collider2D cl;
-  private EntityRoleComponent roleComponent;
-  private SanityComponent sanityComponent;
+  [HideInInspector] protected Rigidbody2D rb;
+  [HideInInspector] protected Collider2D cl;
+  protected EntityRoleComponent roleComponent;
+  protected SanityComponent sanityComponent;
+  protected HealthComponent healthComponent;
 
   public void Init(Vector2 pos)
   {
     transform.position = pos;
+
+    healthComponent.ResetHealth();
+    sanityComponent.ResetSanity();
+
+    SetRole(EntityType.Enemy);
   }
 
   private void Awake()
@@ -50,6 +57,7 @@ public abstract class Entity : MonoBehaviour
     
     roleComponent = GetComponent<EntityRoleComponent>(); 
     sanityComponent = GetComponent<SanityComponent>();
+    healthComponent = GetComponent<HealthComponent>();
 
     attackState = new AttackState(this);
     idleState = new IdleState(this);
@@ -58,23 +66,17 @@ public abstract class Entity : MonoBehaviour
     stateContext = new StateContext(idleState);
     
     sanityComponent.OnNoSanity += ToggleRole;
+    healthComponent.OnNoHealth += Destruct;
+
+    attackRange.OnObjectEnterRange += TargetEnterAttackRange;
+    attackRange.OnObjectLeaveRange += TargetLeaveAttackRange;
 
     // Debug
-    stateContext.OnTransition += DebugCheckState;
+    // stateContext.OnTransition += DebugCheckState;
   }
 
   private void Start()
   {
-    roleComponent.ChangeRole(EntityType.Enemy);
-    attackRange.ChangeRole(EntityType.Enemy);
-
-    stateContext.TransitionTo(moveState);
-    moveTarget = GameManager.Instance.tower.gameObject;
-
-    attackRange.OnObjectEnterRange += TransitToAttack;
-    attackRange.OnObjectLeaveRange += TransitToMove;
-
-    roleComponent.ChangeRole(EntityType.Enemy);
   }
 
   private void FixedUpdate()
@@ -82,28 +84,52 @@ public abstract class Entity : MonoBehaviour
     stateContext.FixedUpdateState();
   }
 
-  private void TransitToAttack(GameObject gameObject)
+  private void Update()
+  {
+    DebugCheckState(stateContext.state);
+    stateContext.UpdateState();
+  }
+
+  public abstract void Destruct();
+
+  public void SetMoveTarget(GameObject moveTarget)
+  {
+    this.moveTarget = moveTarget;
+  }
+
+  private void TargetEnterAttackRange(GameObject gameObject)
   {
     stateContext.TransitionTo(attackState);
+    attackTarget = gameObject;
   }
   
-  private void TransitToMove(GameObject gameObject)
+  private void TargetLeaveAttackRange(GameObject gameObject)
   {
-    stateContext.TransitionTo(moveState);
+    stateContext.TransitionTo(idleState);
+    attackTarget = null;
   }
 
   private void ToggleRole()
   {
     if (roleComponent.type == EntityType.Friendly)
     {
-      roleComponent.ChangeRole(EntityType.Enemy);
-      attackRange.ChangeRole(EntityType.Enemy);
+      SetRole(EntityType.Enemy);
     }
     else if (roleComponent.type == EntityType.Enemy)
     {
-      roleComponent.ChangeRole(EntityType.Friendly);
-      attackRange.ChangeRole(EntityType.Friendly);
+      SetRole(EntityType.Friendly);
     }
+  }
+
+  private void SetRole(EntityType type)
+  {
+    EType = type;
+
+    roleComponent.ChangeRole(type);
+    attackRange.ChangeRole(type);
+
+    moveTarget = null;
+    attackTarget = null;
   }
 
   private void DebugCheckState(State state)

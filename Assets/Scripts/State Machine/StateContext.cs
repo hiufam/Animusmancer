@@ -12,8 +12,7 @@ public class StateContext
 
   public void TransitionTo(State state)
   {
-    if (this.state != null)
-      state.OnExist();
+    this.state?.OnExist();
 
     if (state != null)
     {

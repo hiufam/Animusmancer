@@ -5,7 +5,6 @@ public class AttackState : State
 {
   public Entity entity;
 
-  private GameObject target;
   private HealthComponent targetHealthComponet;
 
   private Coroutine attackRoutine;
@@ -17,15 +16,6 @@ public class AttackState : State
 
   public override void OnEnter()
   {
-    target = entity.attackRange.target;
-
-    entity.attackTarget = target;
-  
-    if (target.TryGetComponent(out HealthComponent healthComponent))
-    {
-      targetHealthComponet = healthComponent;
-    }
-
     attackRoutine = entity.StartCoroutine(Attack());
   }
 
@@ -36,10 +26,7 @@ public class AttackState : State
       entity.StopCoroutine(attackRoutine);
     }
 
-    target = null;
     targetHealthComponet = null;
-
-    entity.attackTarget = null;
   }
 
   private IEnumerator Attack()
@@ -53,6 +40,11 @@ public class AttackState : State
       if (elapsedTime >= entity.attackInterval)
       {
         // Deal damage
+        if (!targetHealthComponet && entity.attackTarget && entity.attackTarget.TryGetComponent(out HealthComponent healthComponent))
+        {
+          targetHealthComponet = healthComponent;
+        }
+
         DealDamage(targetHealthComponet, entity.damage);
         elapsedTime = 0f;
       }
@@ -63,7 +55,7 @@ public class AttackState : State
 
   private void DealDamage(HealthComponent healthComponent, float damage)
   {
-    if (targetHealthComponet == null) return;
+    if (healthComponent == null) return;
     healthComponent.AffectHealth(-damage);
   }
 }

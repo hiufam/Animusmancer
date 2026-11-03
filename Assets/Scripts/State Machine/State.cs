@@ -7,8 +7,8 @@ public abstract class State
     this.stateContext = stateContext;
   }
 
-  public virtual void OnEnter() {}
-  public virtual void OnExist() {}
+  public abstract void OnEnter();
+  public abstract void OnExist();
   public virtual void OnFixedUpdate() {}
   public virtual void OnUpdate() {}
 }

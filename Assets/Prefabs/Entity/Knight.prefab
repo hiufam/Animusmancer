@@ -67,7 +67,7 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.4}
+  m_Offset: {x: 0, y: -0.2}
   m_Radius: 0.5
 --- !u!114 &2808259494759894417
 MonoBehaviour:
@@ -194,7 +194,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 1
+  m_LinearDamping: 10
   m_AngularDamping: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}
@@ -257,14 +257,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Knight
   speed: 3
-  attackInterval: 1
+  attackInterval: 0.2
   damage: 1
   attackRange: {fileID: 2808259494759894417}
   moveTarget: {fileID: 0}
   attackTarget: {fileID: 0}
   currentState: 
-  rb: {fileID: 0}
-  cl: {fileID: 0}
 --- !u!114 &-2961682760659230218
 MonoBehaviour:
   m_ObjectHideFlags: 0
