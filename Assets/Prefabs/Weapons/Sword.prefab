@@ -154,7 +154,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sword
   naturalDamage: 1
   sanityDamage: 0
-  knockbackForce: 0
+  knockbackForce: 400
+  bindTime: 0.5
   projectileOrigin: {fileID: 0}
   owner: {fileID: 0}
 --- !u!114 &3924898919197760427

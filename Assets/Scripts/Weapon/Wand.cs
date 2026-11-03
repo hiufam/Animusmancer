@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Wand : Weapon
 {
+  public override WeaponType WType => WeaponType.Wand;
+
   [Header("Objects")]
   public MagicProjectile magicProjectilePrefab;
 

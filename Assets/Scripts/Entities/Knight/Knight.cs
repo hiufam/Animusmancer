@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 
 public class Knight : Entity
@@ -13,6 +14,12 @@ public class Knight : Entity
   protected override void Awake()
   {
     base.Awake();
+
+    if (weapon.WType == WeaponType.Sword)
+    {
+      ((Sword)weapon).OnContact += WeaponContact;
+      // weapon.OnEndUse = OnEndWeaponUse;
+    }
   }
 
   protected override void Start()
@@ -30,13 +37,11 @@ public class Knight : Entity
     base.Update();
   }
 
-  public override void Attack()
+  public override void Attack(Vector2? initDir, Action OnEnd)
   {
-    base.Attack();
+    base.Attack(initDir, OnEnd);
 
-    RotateArm();
-
-    weapon.Use();
+    RotateArm(initDir);
     knightArm.Swing();
   }
 
@@ -53,14 +58,24 @@ public class Knight : Entity
     KnightsPool.Instance.pool.Release(this);
   }
 
-  private void RotateArm()
+  private void RotateArm(Vector2? initDir = null, float offset = 90)
   {
-    if (attackTarget)
-    {
-      Vector2 dir = attackTarget.transform.position - elbow.transform.position;
+    if (initDir == null && attackTarget == null) return;
+    Vector2 dir = initDir != null ? initDir.Value : attackTarget.transform.position - elbow.transform.position;
 
-      float angle = transform.localScale.x > 0 ? 180 + Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg : Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-      elbow.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
-    }
+    float angle = transform.localScale.x > 0 ? 
+      Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + offset + 180 : 
+      Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - offset;
+    elbow.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+  }
+
+  private bool WeaponContact(Collider2D collider2D)
+  {
+    // if (collider2D.TryGetComponent(out Entity entity))
+    // {
+    //   if (entity.gameObject != attackTarget) return false;
+    // }
+
+    return true;
   }
 }

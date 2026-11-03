@@ -11,28 +11,38 @@ public class AttackState : State
     this.entity = entity;
   }
 
+  private Vector2 attackDir;
+
   public override void OnEnter()
   {
-    if (!entity.gameObject.activeSelf) return;
-    
-    // Deal damage
+    if (!entity.gameObject.activeSelf) return;    
     attackRoutine = entity.StartCoroutine(Attack());
   }
 
   public override void OnExist()
   {
     if (!entity.gameObject.activeSelf) return;
+
     if (attackRoutine != null)
     {
       entity.StopCoroutine(attackRoutine);
     }
 
-    entity.ResetAttack();
+    entity.SetAttackTarget(null);
+  }
+
+  public override void OnUpdate()
+  {
+    base.OnUpdate();
+    if (entity.attackTarget)
+    {
+      attackDir = entity.attackTarget.transform.position - entity.transform.position;
+    }
   }
 
   private IEnumerator Attack()
   {
-    float elapsedTime = entity.attackInterval - 0.01f;
+    float elapsedTime = 0f;
 
     while (elapsedTime < entity.attackInterval)
     {
@@ -40,14 +50,16 @@ public class AttackState : State
 
       if (elapsedTime >= entity.attackInterval)
       {
-        entity.Attack();
-        
-        if (entity.attackTarget)
+        FlipObject(attackDir);
+        entity.Attack(attackDir, OnEnd: () =>
         {
-          Vector2 attackDir = entity.attackTarget.transform.position - entity.transform.position;
-          FlipObject(attackDir);
-        }
-    
+          entity.ResetAttack();
+          if (entity.attackTarget == null)
+          {
+            stateContext.TransitionTo(entity.idleState);
+          }
+        });
+      
         elapsedTime = 0f;
       }
 

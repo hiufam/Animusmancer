@@ -21,23 +21,37 @@ public class MoveState : State
 
   public override void OnEnter()
   {
+    if (!entity.gameObject.activeSelf) return;
     findMoveTargetRoutine = entity.StartCoroutine(FindMoveTarget());
   }
 
   public override void OnExist()
   {
+    if (!entity.gameObject.activeSelf) return;
     if (findMoveTargetRoutine != null)
     {
       entity.StopCoroutine(findMoveTargetRoutine);
     }
+
+    entity.SetMoveTarget(null);
   }
 
   public override void OnFixedUpdate()
   {
+    if (entity.isBinded) return;
+    
+    if (entity.attackTarget != null)
+    {
+      stateContext.TransitionTo(entity.attackState);
+      return;
+    }
+
     if (entity.moveTarget == null || !entity.moveTarget.activeSelf)
     {
       stateContext.TransitionTo(entity.idleState);
+      return;
     }
+
     Move(GetMoveDirection(entity.moveTarget.transform));
   }
 
@@ -50,10 +64,10 @@ public class MoveState : State
       return;
     } 
 
-    // Vector2 targetPosition = rb.position + entity.speed * Time.fixedDeltaTime * dir.normalized;
-    // rb.MovePosition(targetPosition);
+    Vector2 targetPosition = rb.position + entity.speed * Time.fixedDeltaTime * dir.normalized;
+    rb.MovePosition(targetPosition);
 
-    rb.linearVelocity = dir.normalized * entity.speed;
+    // rb.linearVelocity = dir.normalized * entity.speed;
 
     FlipObject(dir);
   }
@@ -77,7 +91,10 @@ public class MoveState : State
       elapsedTime += Time.deltaTime;
       if (elapsedTime >= entity.findEnemyInterval)
       {
-        entity.FindMoveTarget();
+        GameObject moveTarget = entity.FindMoveTarget();
+        entity.SetMoveTarget(moveTarget);
+
+        elapsedTime = 0f;
       }
 
       yield return null;

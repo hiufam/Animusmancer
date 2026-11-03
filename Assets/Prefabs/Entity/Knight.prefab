@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6594571463663731588, guid: 2fc3c44e423b76b4e935d8ad1f4b2be1, type: 3}
+  m_Sprite: {fileID: 467251680432482260, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -251,7 +251,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.2}
-  m_Radius: 0.3
+  m_Radius: 0.4
 --- !u!114 &2808259494759894417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -379,10 +379,10 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 2
-  m_LinearDamping: 1
+  m_LinearDamping: 5
   m_AngularDamping: 0.05
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: fd3f401f20c39bf42b0db2377c45e181, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -442,10 +442,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Knight
   speed: 3
-  attackInterval: 0.2
-  findEnemyInterval: 0.3
+  attackInterval: 0.5
+  findEnemyInterval: 0.1
   attackRange: {fileID: 2808259494759894417}
   weapon: {fileID: 7686220197053324131}
+  isBinded: 0
   moveTarget: {fileID: 0}
   attackTarget: {fileID: 0}
   currentState: 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -25,6 +26,7 @@ public abstract class Entity : MonoBehaviour, IDestructable
   protected Tower tower;
   
   [Header("Reading")]
+  public bool isBinded = false;
   public GameObject moveTarget;
   public GameObject attackTarget;
   public string currentState = "";
@@ -33,6 +35,7 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public AttackState attackState;
   public IdleState idleState;
   public MoveState moveState;
+  public StunState stunState;
   public StateContext stateContext;
 
   // Components
@@ -42,8 +45,13 @@ public abstract class Entity : MonoBehaviour, IDestructable
   protected SanityComponent sanityComponent;
   protected HealthComponent healthComponent;
 
+  protected Coroutine bindRoutine;
+
+  private Action OnEndWeaponUse; // Singular useage only 
+
   public void Init(Vector2 pos)
   {
+    isBinded = false;
     transform.position = pos;
 
     healthComponent.ResetHealth();
@@ -52,6 +60,13 @@ public abstract class Entity : MonoBehaviour, IDestructable
     ResetAttack();
 
     SetRole(EntityType.Enemy);
+
+    if (bindRoutine != null)
+    {
+      StopCoroutine(bindRoutine);
+    }
+
+    stateContext.TransitionTo(idleState);
   }
 
   protected virtual void Awake()
@@ -68,13 +83,17 @@ public abstract class Entity : MonoBehaviour, IDestructable
     attackState = new AttackState(this);
     idleState = new IdleState(this);
     moveState = new MoveState(this);
+    stunState = new StunState(this);
 
     stateContext = new StateContext(idleState);
+
     sanityComponent.OnNoSanity += ToggleRole;
     healthComponent.OnNoHealth += Destruct;
 
     attackRange.OnObjectEnterRange += TargetEnterAttackRange;
     attackRange.OnObjectLeaveRange += TargetLeaveAttackRange;
+
+    // weapon.OnEndUse += EndWeaponUse;
 
     // Debug
     stateContext.OnTransition += DebugCheckState;
@@ -91,29 +110,65 @@ public abstract class Entity : MonoBehaviour, IDestructable
   {
     stateContext.UpdateState();
   }
-  public virtual void Attack() {}
+  public virtual void Attack(Vector2? dir = null, Action OnEnd = null)
+  {
+    weapon.Use();
+    weapon.OnEndUse = OnEnd;
+  }
   public virtual void ResetAttack() {}
   public abstract void Destruct();
+
+  public void ReceiveDamage(float value)
+  {
+    if (!gameObject.activeSelf) return;
+    healthComponent.AffectHealth(-value);
+  }
+
+  public void ReceiveKnockback(Vector2 dir, float value)
+  {
+    if (!gameObject.activeSelf) return;
+    rb.AddForce(dir * value);
+  }
+
+  public void ReceiveBind(float value)
+  {
+    if (isBinded || !gameObject.activeSelf) return;
+    if (bindRoutine != null)
+    {
+      StopCoroutine(bindRoutine);
+    }
+
+    isBinded = true;
+
+    bindRoutine = StartCoroutine(Delay(value, () =>
+    {
+      isBinded = false;
+    }));
+  }
 
   public void SetMoveTarget(GameObject moveTarget)
   {
     this.moveTarget = moveTarget;
   }
+
+  public void SetAttackTarget(GameObject attackTarget)
+  {
+    this.attackTarget = attackTarget;
+  }
   
-  public void FindMoveTarget(bool findOpposite = true)
+  public GameObject FindMoveTarget(bool findOpposite = true)
   {
     // Main will use the detect range to find nearest
     
     // This should be secondary
     if (EType == EntityType.Enemy)
     {
-      SetMoveTarget(GameManager.Instance.tower.gameObject);  
-      stateContext.TransitionTo(moveState);
+      return GameManager.Instance.tower.gameObject;  
     }
     else if (EType == EntityType.Friendly)
     {
       List<Entity> entities = GameManager.Instance.tower.towerDetection.entities;
-      if (entities.Count == 0) return;
+      if (entities.Count == 0) return null;
 
       float minDistance = float.MaxValue;
       Entity closestTarget = null;
@@ -135,21 +190,20 @@ public abstract class Entity : MonoBehaviour, IDestructable
 
       if (closestTarget != null)
       {
-        SetMoveTarget(closestTarget.gameObject);
-        stateContext.TransitionTo(moveState);
+        return closestTarget.gameObject;
       }
     }
+
+    return null;
   }
 
   private void TargetEnterAttackRange(GameObject gameObject)
   {
-    stateContext.TransitionTo(attackState);
     attackTarget = gameObject;
   }
   
   private void TargetLeaveAttackRange(GameObject gameObject)
   {
-    stateContext.TransitionTo(idleState);
     attackTarget = null;
   }
 
@@ -196,5 +250,11 @@ public abstract class Entity : MonoBehaviour, IDestructable
     {
       currentState = "";
     } 
+  }
+
+  private IEnumerator Delay(float delay, Action action)
+  {
+    yield return new WaitForSeconds(delay);
+    action?.Invoke();
   }
 }
