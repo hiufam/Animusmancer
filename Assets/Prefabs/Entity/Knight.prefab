@@ -258,6 +258,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Knight
   speed: 3
   attackInterval: 0.2
+  findEnemyInterval: 0.3
   damage: 1
   attackRange: {fileID: 2808259494759894417}
   moveTarget: {fileID: 0}

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class MoveState : State
@@ -6,6 +7,8 @@ public class MoveState : State
 
   private readonly SpriteRenderer spriteRenderer;
   private readonly Rigidbody2D rb;
+
+  private Coroutine findMoveTargetRoutine;
 
   public MoveState(Entity entity)
   {
@@ -18,10 +21,15 @@ public class MoveState : State
 
   public override void OnEnter()
   {
+    findMoveTargetRoutine = entity.StartCoroutine(FindMoveTarget());
   }
 
   public override void OnExist()
   {
+    if (findMoveTargetRoutine != null)
+    {
+      entity.StopCoroutine(findMoveTargetRoutine);
+    }
   }
 
   public override void OnFixedUpdate()
@@ -51,5 +59,21 @@ public class MoveState : State
   private Vector2 GetMoveDirection(Transform targetTransform)
   {
     return (targetTransform.position - entity.transform.position).normalized;
+  }
+
+  private IEnumerator FindMoveTarget()
+  {
+    float elapsedTime = 0f;
+
+    while (elapsedTime < entity.findEnemyInterval)
+    {
+      elapsedTime += Time.deltaTime;
+      if (elapsedTime >= entity.findEnemyInterval)
+      {
+        entity.FindMoveTarget();
+      }
+
+      yield return null;
+    }
   }
 }

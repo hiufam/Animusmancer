@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum RoleType
@@ -15,6 +16,7 @@ public abstract class Entity : MonoBehaviour, IDestructable
   [Header("Attributes")]
   public float speed = 1f;
   public float attackInterval = 1f;
+  public float findEnemyInterval = 1f;
   public float damage = 1f;
   public AttackRange attackRange;
 
@@ -95,6 +97,47 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public void SetMoveTarget(GameObject moveTarget)
   {
     this.moveTarget = moveTarget;
+  }
+  
+  public void FindMoveTarget(bool findOpposite = true)
+  {
+    // Main will use the detect range to find nearest
+    
+    // This should be secondary
+    if (EType == EntityType.Enemy)
+    {
+      SetMoveTarget(GameManager.Instance.tower.gameObject);  
+      stateContext.TransitionTo(moveState);
+    }
+    else if (EType == EntityType.Friendly)
+    {
+      List<Entity> entities = GameManager.Instance.tower.towerDetection.entities;
+      if (entities.Count == 0) return;
+
+      float minDistance = float.MaxValue;
+      Entity closestTarget = null;
+
+      for (int i = 0; i < entities.Count; i++)
+      {
+        // Find nearest enemy
+        Entity cEntity = entities[i];
+        if (!cEntity.gameObject.activeSelf || (cEntity.EType == EType && findOpposite)) continue;
+      
+        float distance = Vector2.Distance(transform.position, cEntity.transform.position);
+
+        if (distance < minDistance)
+        {
+          minDistance = distance;
+          closestTarget = cEntity;
+        }
+      }
+
+      if (closestTarget != null)
+      {
+        SetMoveTarget(closestTarget.gameObject);
+        stateContext.TransitionTo(moveState);
+      }
+    }
   }
 
   private void TargetEnterAttackRange(GameObject gameObject)
