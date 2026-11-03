@@ -4,9 +4,6 @@ using UnityEngine;
 public class AttackState : State
 {
   public Entity entity;
-
-  private HealthComponent targetHealthComponet;
-
   private Coroutine attackRoutine;
 
   public AttackState(Entity entity)
@@ -16,22 +13,26 @@ public class AttackState : State
 
   public override void OnEnter()
   {
+    if (!entity.gameObject.activeSelf) return;
+    
+    // Deal damage
     attackRoutine = entity.StartCoroutine(Attack());
   }
 
   public override void OnExist()
   {
+    if (!entity.gameObject.activeSelf) return;
     if (attackRoutine != null)
     {
       entity.StopCoroutine(attackRoutine);
     }
 
-    targetHealthComponet = null;
+    entity.ResetAttack();
   }
 
   private IEnumerator Attack()
   {
-    float elapsedTime = 0f;
+    float elapsedTime = entity.attackInterval - 0.01f;
 
     while (elapsedTime < entity.attackInterval)
     {
@@ -39,13 +40,14 @@ public class AttackState : State
 
       if (elapsedTime >= entity.attackInterval)
       {
-        // Deal damage
-        if (!targetHealthComponet && entity.attackTarget && entity.attackTarget.TryGetComponent(out HealthComponent healthComponent))
+        entity.Attack();
+        
+        if (entity.attackTarget)
         {
-          targetHealthComponet = healthComponent;
+          Vector2 attackDir = entity.attackTarget.transform.position - entity.transform.position;
+          FlipObject(attackDir);
         }
-
-        DealDamage(targetHealthComponet, entity.damage);
+    
         elapsedTime = 0f;
       }
 
@@ -57,5 +59,10 @@ public class AttackState : State
   {
     if (healthComponent == null) return;
     healthComponent.AffectHealth(-damage);
+  }
+
+  private void FlipObject(Vector2 dir)
+  {
+    entity.gameObject.transform.localScale = new Vector3(dir.x > 0 ? -1 : 1, 1, 1);
   }
 }

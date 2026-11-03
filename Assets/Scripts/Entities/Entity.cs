@@ -17,8 +17,10 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public float speed = 1f;
   public float attackInterval = 1f;
   public float findEnemyInterval = 1f;
-  public float damage = 1f;
   public AttackRange attackRange;
+
+  [Header("Items")]
+  public Weapon weapon;
 
   protected Tower tower;
   
@@ -34,8 +36,8 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public StateContext stateContext;
 
   // Components
-  [HideInInspector] protected Rigidbody2D rb;
-  [HideInInspector] protected Collider2D cl;
+  [HideInInspector] public Rigidbody2D rb;
+  [HideInInspector] public Collider2D cl;
   protected EntityRoleComponent roleComponent;
   protected SanityComponent sanityComponent;
   protected HealthComponent healthComponent;
@@ -47,16 +49,18 @@ public abstract class Entity : MonoBehaviour, IDestructable
     healthComponent.ResetHealth();
     sanityComponent.ResetSanity();
 
+    ResetAttack();
+
     SetRole(EntityType.Enemy);
   }
 
-  private void Awake()
+  protected virtual void Awake()
   {
     tower = GameManager.Instance.tower;
 
     rb = GetComponent<Rigidbody2D>();
     cl = GetComponent<Collider2D>();
-    
+
     roleComponent = GetComponent<EntityRoleComponent>(); 
     sanityComponent = GetComponent<SanityComponent>();
     healthComponent = GetComponent<HealthComponent>();
@@ -66,7 +70,6 @@ public abstract class Entity : MonoBehaviour, IDestructable
     moveState = new MoveState(this);
 
     stateContext = new StateContext(idleState);
-    
     sanityComponent.OnNoSanity += ToggleRole;
     healthComponent.OnNoHealth += Destruct;
 
@@ -74,24 +77,22 @@ public abstract class Entity : MonoBehaviour, IDestructable
     attackRange.OnObjectLeaveRange += TargetLeaveAttackRange;
 
     // Debug
-    // stateContext.OnTransition += DebugCheckState;
+    stateContext.OnTransition += DebugCheckState;
   }
 
-  private void Start()
-  {
-  }
+  protected virtual void Start() { }
 
-  private void FixedUpdate()
+  protected virtual void FixedUpdate()
   {
     stateContext.FixedUpdateState();
   }
 
-  private void Update()
+  protected virtual void Update()
   {
-    DebugCheckState(stateContext.state);
     stateContext.UpdateState();
   }
-
+  public virtual void Attack() {}
+  public virtual void ResetAttack() {}
   public abstract void Destruct();
 
   public void SetMoveTarget(GameObject moveTarget)
@@ -170,6 +171,11 @@ public abstract class Entity : MonoBehaviour, IDestructable
 
     roleComponent.ChangeRole(type);
     attackRange.ChangeRole(type);
+
+    if (weapon && weapon.TryGetComponent(out EntityRoleComponent weaponRole))
+    {
+      weaponRole.ChangeRole(type, changeObjectLayer: false);
+    }
 
     moveTarget = null;
     attackTarget = null;

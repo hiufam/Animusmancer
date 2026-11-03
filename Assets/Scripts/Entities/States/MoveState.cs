@@ -50,15 +50,22 @@ public class MoveState : State
       return;
     } 
 
-    Vector2 targetPosition = rb.position + entity.speed * Time.fixedDeltaTime * dir.normalized;
-    rb.MovePosition(targetPosition);
+    // Vector2 targetPosition = rb.position + entity.speed * Time.fixedDeltaTime * dir.normalized;
+    // rb.MovePosition(targetPosition);
 
-    spriteRenderer.flipX = dir.x > 0;
+    rb.linearVelocity = dir.normalized * entity.speed;
+
+    FlipObject(dir);
   }
 
   private Vector2 GetMoveDirection(Transform targetTransform)
   {
     return (targetTransform.position - entity.transform.position).normalized;
+  }
+
+  private void FlipObject(Vector2 dir)
+  {
+    entity.gameObject.transform.localScale = new Vector3(dir.x > 0 ? -1 : 1, 1, 1);
   }
 
   private IEnumerator FindMoveTarget()

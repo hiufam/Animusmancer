@@ -2,6 +2,11 @@ using UnityEngine;
 
 public abstract class Weapon : MonoBehaviour
 {
+  [Header("Attributes")]
+  public float naturalDamage = 0f;
+  public float sanityDamage = 0f;
+  public float knockbackForce = 0f;
+
   [Header("Object")]
   public Transform projectileOrigin;
 
@@ -17,4 +22,5 @@ public abstract class Weapon : MonoBehaviour
   }
 
   public virtual void Use(Vector2? dir = null) {}
+  public virtual void EndUse() {}
 }
