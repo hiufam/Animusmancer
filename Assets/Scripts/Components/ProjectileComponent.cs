@@ -1,9 +1,12 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+// https://www.youtube.com/watch?v=6iS0qbSbKuw&t=752s
+// https://phys.libretexts.org/Bookshelves/University_Physics/Physics_(Boundless)/3%3A_Two-Dimensional_Kinematics/3.3%3A_Projectile_Motion
 public class ProjectileComponent : MonoBehaviour
 {
   [Header("Attributes")]
+  public bool rotateObject = true;
   public float downForce = 10f;
   public float groundThreshold = 0.1f;
   public UnityEvent OnGroundHit;
@@ -19,13 +22,15 @@ public class ProjectileComponent : MonoBehaviour
   public float timeTraveled = 0f;
   public float horizontalVelocityMagnitude;
   public float verticalVelocityMagnitude;
+  public float initAngle;
   public Vector2 initPosition;
 
   public void Initialize(Vector2 direction, float strength, float angle)
   {
-    initPosition = transform.position;
     timeTraveled = 0f;
     isGrounded = false;
+    initAngle = angle;
+    initPosition = transform.position;
 
     this.direction = direction;
     this.strength = strength;
@@ -36,13 +41,20 @@ public class ProjectileComponent : MonoBehaviour
 
   private void Update()
   {
-    Move();
     CheckGroundHit();
   }
 
+
+
+  private void FixedUpdate()
+  {
+    Move();
+  }
   private void Move()
   {
     timeTraveled += Time.deltaTime;
+
+    float prevX = actualObject.position.x;
 
     if (horizontalVelocityMagnitude != 0)
     {
@@ -50,13 +62,42 @@ public class ProjectileComponent : MonoBehaviour
       actualObject.position = (Vector2)actualObject.position + direction * groundDisplacement;
     }
 
+    float dx = actualObject.position.x - prevX;
+
     if (!isGrounded)
     {
+      float prevY = projectedObject.position.y;
+
       float heightDisplacement = verticalVelocityMagnitude * timeTraveled - 0.5f * downForce * Mathf.Pow(timeTraveled, 2);
-      projectedObject.position = new Vector2(actualObject.position.x, actualObject.position.y + heightDisplacement);
+
+      float newY = actualObject.position.y + heightDisplacement;
+
+      float dy = newY - prevY;
+
+      // Handle some edge case
+      if (dx == 0 || dy == 0)
+      {
+        Rotate(direction);
+      }
+      else
+      {
+        Rotate(new Vector2(dx, dy).normalized + direction);        
+      }
+
+      projectedObject.position = new Vector2(actualObject.position.x, newY);
     }
   }
-  
+
+  private void Rotate(Vector2 dir)
+  {
+    if (!rotateObject) return;
+
+    float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+    Quaternion rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+    projectedObject.rotation = rotation;
+    actualObject.rotation = rotation;
+  }
+
   private void CheckGroundHit()
   {
     if (projectedObject.position.y < actualObject.position.y && !isGrounded)
@@ -76,5 +117,6 @@ public class ProjectileComponent : MonoBehaviour
   public void Stick()
   {
     horizontalVelocityMagnitude = 0f;
+    verticalVelocityMagnitude = 0f;
   }
 }
