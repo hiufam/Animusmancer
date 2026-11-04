@@ -2,12 +2,17 @@ using UnityEngine;
 
 public class Arrow : MonoBehaviour
 {
+  [Header("Attributes")]
+  public float damage = 1f;
+
   [Header("Objects")]
   public ProjectileComponent projectileComponent;
+  public EntityRoleComponent entityRoleComponent;
 
-  public void Initialize(Vector2 direction, float strength, float angle)
+  public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle)
   {
     projectileComponent.Initialize(direction, strength, angle);
+    entityRoleComponent.ChangeRole(entityType);
   }
 
   public float GetDownForce()
@@ -17,6 +22,10 @@ public class Arrow : MonoBehaviour
 
   private void OnTriggerEnter2D(Collider2D collision)
   {
-    Destroy(gameObject);
+    if (collision.TryGetComponent(out HealthComponent healthComponent))
+    {
+      healthComponent.AffectHealth(-damage);
+      Destroy(gameObject);
+    }
   }
 }

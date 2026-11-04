@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 815154514267693174}
   - component: {fileID: -2492110681446973188}
   - component: {fileID: 2554727538975331889}
+  - component: {fileID: 1527040250140281034}
   m_Layer: 0
   m_Name: Arrow
   m_TagString: Untagged
@@ -154,6 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arrow
   projectileComponent: {fileID: 2554727538975331889}
+  entityRoleComponent: {fileID: 1527040250140281034}
 --- !u!114 &2554727538975331889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,6 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d23754e9f447904e9bba1e8a082722b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileComponent
+  rotateObject: 1
   downForce: 10
   groundThreshold: 0.1
   OnGroundHit:
@@ -191,7 +194,24 @@ MonoBehaviour:
   timeTraveled: 0
   horizontalVelocityMagnitude: 0
   verticalVelocityMagnitude: 0
+  initAngle: 0
   initPosition: {x: 0, y: 0}
+--- !u!114 &1527040250140281034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006021440243482834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b909c1aa769a04597b41ed3b531ba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityRoleComponent
+  enemySprite: {fileID: 1808834534281749378, guid: 75faeeb7249c9c94fa0b8d2f1932b434, type: 3}
+  friendlySprite: {fileID: 1808834534281749378, guid: 75faeeb7249c9c94fa0b8d2f1932b434, type: 3}
+  attackCollider: {fileID: 815154514267693174}
+  type: 0
 --- !u!1 &8435952432958898118
 GameObject:
   m_ObjectHideFlags: 0

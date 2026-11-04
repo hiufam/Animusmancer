@@ -12,7 +12,14 @@ public class Bow : Weapon
   [Header("Reading")]
   public float aimDistance = 0f;
   
+  private EntityRoleComponent entityRoleComponent;
+
   public override WeaponType WType => WeaponType.Bow;
+
+  private void Awake()
+  {
+    entityRoleComponent = GetComponent<EntityRoleComponent>();
+  }
 
   public override void Use(Vector2? dir = null)
   {
@@ -20,8 +27,15 @@ public class Bow : Weapon
 
     if (dir != null)
     {
-      InitializeArrow(dir.Value, strength, angle);
+      InitializeArrow(entityRoleComponent.type, dir.Value, strength, angle);
     }
+
+    EndUse();
+  }
+
+  public override void EndUse()
+  {
+    base.EndUse();
   }
 
   public void Prepare(float aimDistance)
@@ -32,9 +46,9 @@ public class Bow : Weapon
     strength = Mathf.Sqrt(aimDistance * arrowPrefab.GetDownForce() / Mathf.Sin(2 * angle));
   }
 
-  private void InitializeArrow(Vector2 direction, float strength, float angle)
+  private void InitializeArrow(EntityType entityType, Vector2 direction, float strength, float angle)
   {
     Arrow arrow = Instantiate(arrowPrefab, transform.position, Quaternion.identity);
-    arrow.Initialize(direction, strength, angle);
+    arrow.Initialize(entityType, direction, strength, angle);
   }
 }

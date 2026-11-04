@@ -121,6 +121,7 @@ public abstract class Entity : MonoBehaviour, IDestructable
   }
 
   public virtual void ResetAttack() {}
+  public virtual void StopAttack() {}
   public abstract void Destruct();
 
   public void ReceiveDamage(float value)

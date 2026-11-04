@@ -5,6 +5,7 @@ public class Archer : Entity
 {
   [Header("Objects")]
   public GameObject hand;
+  public GameObject elbow;
 
   public override RoleType RType => RoleType.Archer;
 
@@ -20,6 +21,8 @@ public class Archer : Entity
 
   public override void Attack(Vector2? dir = null, Action OnEnd = null)
   {
+    RotateArm(dir);
+
     if (attackTransform)
     {
       float distance = Vector2.Distance(attackTransform.position, transform.position);
@@ -32,7 +35,33 @@ public class Archer : Entity
     base.Attack(dir, OnEnd);
   }
 
+  public override void ResetAttack()
+  {
+    base.ResetAttack();
+
+    // knightArm.Reset();
+    // elbow.transform.rotation = Quaternion.identity;
+  }
+
+  public override void StopAttack()
+  {
+    base.StopAttack();
+    elbow.transform.rotation = Quaternion.identity;
+  }
+
   public override void Destruct()
   {
+    Destroy(gameObject);
+  }
+
+    private void RotateArm(Vector2? initDir = null, float offset = -30f)
+  {
+    if (initDir == null && attackTarget == null) return;
+    Vector2 dir = initDir != null ? initDir.Value : attackTarget.transform.position - elbow.transform.position;
+
+    float angle = transform.localScale.x > 0 ? 
+      Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + offset + 180 : 
+      Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - offset;
+    elbow.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
   }
 }

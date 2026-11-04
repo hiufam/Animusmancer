@@ -39,9 +39,10 @@ public class Knight : Entity
 
   public override void Attack(Vector2? initDir, Action OnEnd)
   {
+    RotateArm(initDir);
+
     base.Attack(initDir, OnEnd);
 
-    RotateArm(initDir);
     knightArm.Swing();
   }
 
@@ -50,6 +51,12 @@ public class Knight : Entity
     base.ResetAttack();
 
     // knightArm.Reset();
+    // elbow.transform.rotation = Quaternion.identity;
+  }
+
+  public override void StopAttack()
+  {
+    base.StopAttack();
     elbow.transform.rotation = Quaternion.identity;
   }
 
@@ -71,11 +78,6 @@ public class Knight : Entity
 
   private bool WeaponContact(Collider2D collider2D)
   {
-    // if (collider2D.TryGetComponent(out Entity entity))
-    // {
-    //   if (entity.gameObject != attackTarget) return false;
-    // }
-
     return true;
   }
 }

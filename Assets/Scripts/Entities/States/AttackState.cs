@@ -62,6 +62,8 @@ public class AttackState : State
           if (entity.attackTarget == null)
           {
             entity.SetAttackTransform(null);
+            entity.StopAttack();
+
             stateContext.TransitionTo(entity.idleState);
           }
         });

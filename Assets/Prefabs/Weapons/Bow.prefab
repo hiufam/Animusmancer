@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3496944957616121620}
   - component: {fileID: 6423129779151822212}
   - component: {fileID: 5602066252751024887}
+  - component: {fileID: 6346050454123427394}
   m_Layer: 0
   m_Name: Bow
   m_TagString: Untagged
@@ -80,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2645001638918858872, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -111,7 +112,22 @@ MonoBehaviour:
   projectileOrigin: {fileID: 0}
   owner: {fileID: 0}
   strength: 10
-  aimDistance: 0
   angle: 0.7853982
   arrowPrefab: {fileID: -2492110681446973188, guid: 6d1c63db44fd07b42a807bccb64aeef2, type: 3}
-  used: 0
+  aimDistance: 0
+--- !u!114 &6346050454123427394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7804464045792677317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b909c1aa769a04597b41ed3b531ba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityRoleComponent
+  enemySprite: {fileID: 2645001638918858872, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
+  friendlySprite: {fileID: 2645001638918858872, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
+  attackCollider: {fileID: 0}
+  type: 0
