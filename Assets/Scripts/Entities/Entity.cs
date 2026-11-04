@@ -6,6 +6,7 @@ using UnityEngine;
 public enum RoleType
 {
   Knight,
+  Archer,
 }
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(SpriteRenderer))]
@@ -29,6 +30,7 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public bool isBinded = false;
   public GameObject moveTarget;
   public GameObject attackTarget;
+  public Transform attackTransform;
   public string currentState = "";
 
   // State
@@ -110,11 +112,14 @@ public abstract class Entity : MonoBehaviour, IDestructable
   {
     stateContext.UpdateState();
   }
+
+  // Use weapon
   public virtual void Attack(Vector2? dir = null, Action OnEnd = null)
   {
-    weapon.Use();
+    weapon.Use(dir);
     weapon.OnEndUse = OnEnd;
   }
+
   public virtual void ResetAttack() {}
   public abstract void Destruct();
 
@@ -154,6 +159,11 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public void SetAttackTarget(GameObject attackTarget)
   {
     this.attackTarget = attackTarget;
+  }
+
+  public void SetAttackTransform(Transform attackTransform)
+  {
+    this.attackTransform = attackTransform;
   }
   
   public GameObject FindMoveTarget(bool findOpposite = true)

@@ -34,9 +34,13 @@ public class AttackState : State
   public override void OnUpdate()
   {
     base.OnUpdate();
+
     if (entity.attackTarget)
     {
-      attackDir = entity.attackTarget.transform.position - entity.transform.position;
+      Transform targetTransform = entity.attackTarget.transform;
+
+      attackDir = (targetTransform.position - entity.transform.position).normalized;
+      entity.SetAttackTransform(targetTransform); 
     }
   }
 
@@ -54,8 +58,10 @@ public class AttackState : State
         entity.Attack(attackDir, OnEnd: () =>
         {
           entity.ResetAttack();
+
           if (entity.attackTarget == null)
           {
+            entity.SetAttackTransform(null);
             stateContext.TransitionTo(entity.idleState);
           }
         });

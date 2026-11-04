@@ -49,7 +49,7 @@ public class Knight : Entity
   {
     base.ResetAttack();
 
-    knightArm.Reset();
+    // knightArm.Reset();
     elbow.transform.rotation = Quaternion.identity;
   }
 

@@ -5,6 +5,7 @@ public enum WeaponType
 {
   Sword,
   Wand,
+  Bow,
 }
 
 public abstract class Weapon : MonoBehaviour
