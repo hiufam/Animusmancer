@@ -1,15 +1,13 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AttackRange : MonoBehaviour
 {
   [HideInInspector] public CircleCollider2D cl;
 
-  public Action<GameObject> OnObjectEnterRange;
-  public Action<GameObject> OnObjectLeaveRange;
-
   [Header("Reading")]
-  public GameObject target;
+  public List<GameObject> targets;
 
   private LayerMask enemyLayer;
   private LayerMask friendlyLayer;
@@ -24,19 +22,19 @@ public class AttackRange : MonoBehaviour
 
   private void OnTriggerEnter2D(Collider2D collision)
   {
-    if (target == null)
+    GameObject target = collision.gameObject;
+    if (!targets.Contains(target))
     {
-      target = collision.gameObject;
-      OnObjectEnterRange?.Invoke(target);
+      targets.Add(target);  
     }
   }
 
   private void OnTriggerExit2D(Collider2D collision)
   {
-    if (target != null && collision.gameObject == target)
+    GameObject target = collision.gameObject;
+    if (targets.Contains(target))
     {
-      target = null;
-      OnObjectLeaveRange?.Invoke(target);
+      targets.Remove(target);  
     }
   }
   public void ChangeRole(EntityType entityType)
@@ -52,8 +50,7 @@ public class AttackRange : MonoBehaviour
         break;
     }
 
-    target = null;
-    OnObjectLeaveRange?.Invoke(target);
+    targets = new();
   }
 
   private void ChangeCharateristics(LayerMask layer)

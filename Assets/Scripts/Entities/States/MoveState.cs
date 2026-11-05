@@ -34,6 +34,7 @@ public class MoveState : State
     }
 
     entity.SetMoveTarget(null);
+    entity.moveVector = Vector2.zero;
   }
 
   public override void OnFixedUpdate()
@@ -64,7 +65,8 @@ public class MoveState : State
       return;
     } 
 
-    Vector2 targetPosition = rb.position + entity.speed * Time.fixedDeltaTime * dir.normalized;
+    entity.moveVector = entity.speed * dir.normalized;
+    Vector2 targetPosition = rb.position + entity.moveVector * Time.fixedDeltaTime;
     rb.MovePosition(targetPosition);
 
     // rb.linearVelocity = dir.normalized * entity.speed;

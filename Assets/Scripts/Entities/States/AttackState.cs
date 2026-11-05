@@ -55,19 +55,8 @@ public class AttackState : State
       if (elapsedTime >= entity.attackInterval)
       {
         FlipObject(attackDir);
-        entity.Attack(attackDir, OnEnd: () =>
-        {
-          entity.ResetAttack();
+        entity.Attack(attackDir, EndAttack);
 
-          if (entity.attackTarget == null)
-          {
-            entity.SetAttackPosition(null);
-            entity.StopAttack();
-
-            stateContext.TransitionTo(entity.idleState);
-          }
-        });
-      
         elapsedTime = 0f;
       }
 
@@ -79,6 +68,19 @@ public class AttackState : State
   {
     if (healthComponent == null) return;
     healthComponent.AffectHealth(-damage);
+  }
+
+  private void EndAttack()
+  {
+    entity.ResetAttack();
+
+    if (entity.attackTarget == null)
+    {
+      entity.SetAttackPosition(null);
+      entity.StopAttack();
+
+      stateContext.TransitionTo(entity.idleState);
+    }
   }
 
   private void FlipObject(Vector2 dir)

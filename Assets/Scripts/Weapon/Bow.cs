@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Bow : Weapon
@@ -38,12 +39,37 @@ public class Bow : Weapon
     base.EndUse();
   }
 
-  public void Prepare(float aimDistance)
+  public Vector2? Prepare(Vector2 initAttackPosition, float predictedTime = 1f, Entity entity = null)
   {
-    this.aimDistance = aimDistance;
+    if (entity != null)
+    {
+      Vector2 predictedBodyVelocity = entity.moveVector;
+      Vector2 predictedPosition = (Vector2)entity.transform.position + predictedBodyVelocity * predictedTime;
+      
+      
+      float distance = Vector2.Distance(predictedPosition, transform.position);
+      // Derived from range and time function 
+      // Hope this shit is correct
+      float predictedAngle = Mathf.Atan(0.5f * Mathf.Pow(predictedTime, 2) * arrowPrefab.GetDownForce() / distance);
+      
+      aimDistance = distance;
+      angle = predictedAngle;
 
-    // Prepare force
-    strength = Mathf.Sqrt(aimDistance * arrowPrefab.GetDownForce() / Mathf.Sin(2 * angle));
+      strength = predictedTime * arrowPrefab.GetDownForce() / (2 * Mathf.Sin(predictedAngle));
+
+      // Return aim angle
+      return (predictedPosition - (Vector2)transform.position).normalized;
+    }
+    else
+    {
+      float distance = Vector2.Distance(initAttackPosition, transform.position);
+
+      aimDistance = distance;
+
+      strength = Mathf.Sqrt(aimDistance * arrowPrefab.GetDownForce() / Mathf.Sin(2 * angle));
+      
+      return null;
+    }
   }
 
   private void InitializeArrow(EntityType entityType, Vector2 direction, float strength, float angle)

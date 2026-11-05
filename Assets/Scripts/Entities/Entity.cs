@@ -31,6 +31,7 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public GameObject moveTarget;
   public GameObject attackTarget;
   public Vector2? attackPosition;
+  public Vector2 moveVector;
   public string currentState = "";
 
   // State
@@ -92,9 +93,6 @@ public abstract class Entity : MonoBehaviour, IDestructable
     sanityComponent.OnNoSanity += ToggleRole;
     healthComponent.OnNoHealth += Destruct;
 
-    attackRange.OnObjectEnterRange += TargetEnterAttackRange;
-    attackRange.OnObjectLeaveRange += TargetLeaveAttackRange;
-
     // weapon.OnEndUse += EndWeaponUse;
 
     // Debug
@@ -110,18 +108,14 @@ public abstract class Entity : MonoBehaviour, IDestructable
 
   protected virtual void Update()
   {
+    attackTarget = FindAttackTarget();
     stateContext.UpdateState();
   }
 
   // Use weapon
-  public virtual void Attack(Vector2? dir = null, Action OnEnd = null)
-  {
-    weapon.Use(dir);
-    weapon.OnEndUse = OnEnd;
-  }
-
-  public virtual void ResetAttack() {}
-  public virtual void StopAttack() {}
+  public abstract void Attack(Vector2? dir = null, Action OnEnd = null);
+  public abstract void ResetAttack();
+  public abstract void StopAttack();
   public abstract void Destruct();
 
   public void ReceiveBind(float value)
@@ -153,6 +147,12 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public void SetAttackPosition(Vector2? attackPosition)
   {
     this.attackPosition = attackPosition;
+  }
+
+  public GameObject FindAttackTarget()
+  {
+    if (attackRange.targets.Count == 0) return null;
+    return attackRange.targets[0];
   }
   
   public GameObject FindMoveTarget(bool findOpposite = true)
@@ -197,16 +197,6 @@ public abstract class Entity : MonoBehaviour, IDestructable
     }
 
     return null;
-  }
-
-  private void TargetEnterAttackRange(GameObject gameObject)
-  {
-    attackTarget = gameObject;
-  }
-  
-  private void TargetLeaveAttackRange(GameObject gameObject)
-  {
-    attackTarget = null;
   }
 
   private void ToggleRole()

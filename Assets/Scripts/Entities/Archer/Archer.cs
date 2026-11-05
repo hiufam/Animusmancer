@@ -21,31 +21,23 @@ public class Archer : Entity
 
   public override void Attack(Vector2? dir = null, Action OnEnd = null)
   {
-    RotateArm(dir);
+    Vector2? value = PrepareWeapon(attackPosition);
+    Vector2? predictedDir = value != null ? value : dir; 
 
-    if (attackPosition != null)
-    {
-      float distance = Vector2.Distance(attackPosition.Value, transform.position);
-      if (weapon.WType == WeaponType.Bow)
-      {
-        ((Bow)weapon).Prepare(distance);
-      }
-    }
+    RotateArm(predictedDir);
 
-    base.Attack(dir, OnEnd);
+    weapon.Use(predictedDir);
+    weapon.OnEndUse = OnEnd;
   }
 
   public override void ResetAttack()
   {
-    base.ResetAttack();
-
     // knightArm.Reset();
     // elbow.transform.rotation = Quaternion.identity;
   }
 
   public override void StopAttack()
   {
-    base.StopAttack();
     elbow.transform.rotation = Quaternion.identity;
   }
 
@@ -63,5 +55,18 @@ public class Archer : Entity
       Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + offset + 180 : 
       Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - offset;
     elbow.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+  }
+
+  private Vector2? PrepareWeapon(Vector2? attackPosition)
+  {
+    if (weapon.WType != WeaponType.Bow || attackPosition == null) return null;
+    if (attackTarget != null && attackTarget.TryGetComponent(out Entity entity))
+    {
+      return ((Bow)weapon).Prepare(attackPosition.Value, predictedTime: 0.5f, entity);
+    }
+    else
+    {
+      return ((Bow)weapon).Prepare(attackPosition.Value);      
+    }
   }
 }

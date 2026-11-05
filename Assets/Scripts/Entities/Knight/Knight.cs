@@ -41,22 +41,20 @@ public class Knight : Entity
   {
     RotateArm(initDir);
 
-    base.Attack(initDir, OnEnd);
-
     knightArm.Swing();
+
+    weapon.Use(initDir);
+    weapon.OnEndUse = OnEnd;
   }
 
   public override void ResetAttack()
   {
-    base.ResetAttack();
-
     // knightArm.Reset();
     // elbow.transform.rotation = Quaternion.identity;
   }
 
   public override void StopAttack()
   {
-    base.StopAttack();
     elbow.transform.rotation = Quaternion.identity;
   }
 
