@@ -23,9 +23,9 @@ public class Archer : Entity
   {
     RotateArm(dir);
 
-    if (attackTransform)
+    if (attackPosition != null)
     {
-      float distance = Vector2.Distance(attackTransform.position, transform.position);
+      float distance = Vector2.Distance(attackPosition.Value, transform.position);
       if (weapon.WType == WeaponType.Bow)
       {
         ((Bow)weapon).Prepare(distance);

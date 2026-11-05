@@ -30,7 +30,7 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public bool isBinded = false;
   public GameObject moveTarget;
   public GameObject attackTarget;
-  public Transform attackTransform;
+  public Vector2? attackPosition;
   public string currentState = "";
 
   // State
@@ -150,9 +150,9 @@ public abstract class Entity : MonoBehaviour, IDestructable
     this.attackTarget = attackTarget;
   }
 
-  public void SetAttackTransform(Transform attackTransform)
+  public void SetAttackPosition(Vector2? attackPosition)
   {
-    this.attackTransform = attackTransform;
+    this.attackPosition = attackPosition;
   }
   
   public GameObject FindMoveTarget(bool findOpposite = true)

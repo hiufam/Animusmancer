@@ -40,7 +40,7 @@ public class AttackState : State
       Transform targetTransform = entity.attackTarget.transform;
 
       attackDir = (targetTransform.position - entity.transform.position).normalized;
-      entity.SetAttackTransform(targetTransform); 
+      entity.SetAttackPosition(targetTransform.position); 
     }
   }
 
@@ -61,7 +61,7 @@ public class AttackState : State
 
           if (entity.attackTarget == null)
           {
-            entity.SetAttackTransform(null);
+            entity.SetAttackPosition(null);
             entity.StopAttack();
 
             stateContext.TransitionTo(entity.idleState);
