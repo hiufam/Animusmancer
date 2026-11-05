@@ -290,7 +290,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da170bb30e26a60488179fe1313c946d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Archer
-  speed: 1
+  speed: 4
   attackInterval: 0.5
   findEnemyInterval: 0.1
   attackRange: {fileID: 2808259494759894417}

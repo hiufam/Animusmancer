@@ -8,8 +8,10 @@ public class ProjectileComponent : MonoBehaviour
   [Header("Attributes")]
   public bool rotateObject = true;
   public float downForce = 10f;
-  public float groundThreshold = 0.1f;
+  public float nearGroundThreshold = 0.1f;
   public UnityEvent OnGroundHit;
+  public UnityEvent OnNearGround;
+  public UnityEvent OnAboveGround;
 
   [Header("Objects")]
   public Transform actualObject;
@@ -42,9 +44,8 @@ public class ProjectileComponent : MonoBehaviour
   private void Update()
   {
     CheckGroundHit();
+    CheckNearGround();
   }
-
-
 
   private void FixedUpdate()
   {
@@ -107,6 +108,29 @@ public class ProjectileComponent : MonoBehaviour
 
       GroundHit();
     }
+  }
+
+  private void CheckNearGround()
+  {
+    if (isGrounded) return;
+    if (projectedObject.position.y - actualObject.position.y < nearGroundThreshold)
+    {
+      NearGround();
+    }
+    else
+    {
+      AboveGround();   
+    }
+  }
+
+  private void NearGround()
+  {
+    OnNearGround?.Invoke();
+  }
+
+  private void AboveGround()
+  {
+    OnAboveGround?.Invoke();
   }
 
   private void GroundHit()

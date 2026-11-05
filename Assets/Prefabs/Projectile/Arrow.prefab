@@ -154,6 +154,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3d867a09e7ad8a45bc4df73f7a7c26b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arrow
+  damage: 1
+  spriteRenderer: {fileID: 199651210196777564}
   projectileComponent: {fileID: 2554727538975331889}
   entityRoleComponent: {fileID: 1527040250140281034}
 --- !u!114 &2554727538975331889
@@ -170,13 +172,67 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileComponent
   rotateObject: 1
   downForce: 10
-  groundThreshold: 0.1
+  nearGroundThreshold: 0.5
   OnGroundHit:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2554727538975331889}
         m_TargetAssemblyTypeName: ProjectileComponent, Assembly-CSharp
         m_MethodName: Stick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: -2492110681446973188}
+        m_TargetAssemblyTypeName: Arrow, Assembly-CSharp
+        m_MethodName: Fade
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: -2492110681446973188}
+        m_TargetAssemblyTypeName: Arrow, Assembly-CSharp
+        m_MethodName: DisableCollider
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnNearGround:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -2492110681446973188}
+        m_TargetAssemblyTypeName: Arrow, Assembly-CSharp
+        m_MethodName: EnableCollider
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnAboveGround:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -2492110681446973188}
+        m_TargetAssemblyTypeName: Arrow, Assembly-CSharp
+        m_MethodName: DisableCollider
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

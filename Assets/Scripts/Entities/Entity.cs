@@ -124,18 +124,6 @@ public abstract class Entity : MonoBehaviour, IDestructable
   public virtual void StopAttack() {}
   public abstract void Destruct();
 
-  public void ReceiveDamage(float value)
-  {
-    if (!gameObject.activeSelf) return;
-    healthComponent.AffectHealth(-value);
-  }
-
-  public void ReceiveKnockback(Vector2 dir, float value)
-  {
-    if (!gameObject.activeSelf) return;
-    rb.AddForce(dir * value);
-  }
-
   public void ReceiveBind(float value)
   {
     if (isBinded || !gameObject.activeSelf) return;
@@ -174,6 +162,9 @@ public abstract class Entity : MonoBehaviour, IDestructable
     // This should be secondary
     if (EType == EntityType.Enemy)
     {
+      GameObject tower = GameManager.Instance.tower.gameObject;
+      if (!tower.activeSelf) return null;
+
       return GameManager.Instance.tower.gameObject;  
     }
     else if (EType == EntityType.Friendly)

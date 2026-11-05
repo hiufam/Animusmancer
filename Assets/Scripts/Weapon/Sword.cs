@@ -37,22 +37,19 @@ public class Sword : Weapon, ISword
     {
       if (collision.TryGetComponent(out Entity entity))
       {
-        Vector2 dir = (collision.transform.position - transform.position).normalized;
-
-        entity.ReceiveDamage(naturalDamage);
-        entity.ReceiveKnockback(dir, knockbackForce);
         entity.ReceiveBind(bindTime);
       }
-      // if (collision.TryGetComponent(out HealthComponent healthComponent))
-      // {
-      //   healthComponent.AffectHealth(-naturalDamage);
-      // }
 
-      // if (collision.TryGetComponent(out Rigidbody2D rb))
-      // {
-      //   Vector2 dir = (collision.transform.position - transform.position).normalized;
-      //   rb.AddForce(dir * knockbackForce);
-      // }
+      if (collision.TryGetComponent(out HealthComponent healthComponent))
+      {
+        healthComponent.AffectHealth(-naturalDamage);
+      }
+
+      if (collision.TryGetComponent(out Rigidbody2D rb))
+      {
+        Vector2 dir = (collision.transform.position - transform.position).normalized;
+        rb.AddForce(dir * knockbackForce);
+      }
     }
   }
 }
