@@ -163,7 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aabedb2f71e47be42b8876585f14e785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnightsPool
-  knightPrefab: {fileID: 3616561984074692928, guid: 90e3aaa200b223841af97c414607aa18, type: 3}
+  knightPrefab: {fileID: 8192421410279721407, guid: a57d7b1d76d6df44b9f15c3431476e9d, type: 3}
   instances: []
   maxSize: 999
 --- !u!1 &519420028
@@ -396,7 +396,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 000000003d1b59bcf73a63db
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
