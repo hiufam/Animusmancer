@@ -840,6 +840,7 @@ GameObject:
   - component: {fileID: 1938114262}
   - component: {fileID: 1938114263}
   - component: {fileID: 1938114264}
+  - component: {fileID: 1938114265}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -890,6 +891,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   spawnInterval: 1
   spawnRect: {fileID: 2124992823}
+--- !u!114 &1938114265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938114261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86065a50f23174348841e4444f575279, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AddonsManager
+  addonsList: []
 --- !u!1 &2089854161
 GameObject:
   m_ObjectHideFlags: 0

@@ -32,6 +32,12 @@ public class HealthComponent : MonoBehaviour
     OnHealthChange?.Invoke(null, health);
   }
 
+  public void SetMaxHealth(float value, bool revive = false)
+  {
+    SetHealth(Mathf.Min(value, health), revive);
+    maxHealth = value;
+  }
+
   public void SetHealth(float value, bool revive = false)
   {
     if (revive) 

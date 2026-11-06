@@ -290,12 +290,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da170bb30e26a60488179fe1313c946d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Archer
-  speed: 4
-  attackInterval: 0.5
   findEnemyInterval: 0.1
   attackRange: {fileID: 2808259494759894417}
+  originalAttributes:
+    maxHealth: 5
+    maxSanity: 3
+    attackSpeed: 0.5
+    speed: 4
+    damageIncrease: 0
+    sanityDamageIncrease: 0
   weapon: {fileID: 7161228098851268549}
   isBinded: 0
+  speed: 0
+  attackSpeed: 0
+  maxHealth: 0
+  maxSanity: 0
+  damageIncrease: 0
+  sanityDamageIncrease: 0
   moveTarget: {fileID: 0}
   attackTarget: {fileID: 0}
   moveVector: {x: 0, y: 0}

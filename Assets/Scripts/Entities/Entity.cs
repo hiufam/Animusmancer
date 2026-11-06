@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum RoleType
@@ -9,17 +10,27 @@ public enum RoleType
   Archer,
 }
 
+[Serializable]
+public struct OriginalAttributes
+{
+  public float maxHealth;
+  public float maxSanity;
+  public float attackSpeed;
+  public float speed;
+  public float damageIncrease;
+  public float sanityDamageIncrease;
+}
+
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(SpriteRenderer))]
-public abstract class Entity : MonoBehaviour, IDestructable
+public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 {
   public EntityType EType { get; set; }
   public abstract RoleType RType { get; }
 
   [Header("Attributes")]
-  public float speed = 1f;
-  public float attackInterval = 1f;
   public float findEnemyInterval = 1f;
   public AttackRange attackRange;
+  public OriginalAttributes originalAttributes;
 
   [Header("Items")]
   public Weapon weapon;
@@ -28,6 +39,13 @@ public abstract class Entity : MonoBehaviour, IDestructable
   
   [Header("Reading")]
   public bool isBinded = false;
+  public float speed = 1f;
+  public float attackSpeed = 1f;
+  public float maxHealth = 0f;
+  public float maxSanity = 0f;
+  public float damageIncrease = 0f;
+  public float sanityDamageIncrease = 0f;
+  public Addon[] addons;
   public GameObject moveTarget;
   public GameObject attackTarget;
   public Vector2? attackPosition;
@@ -45,32 +63,13 @@ public abstract class Entity : MonoBehaviour, IDestructable
   [HideInInspector] public Rigidbody2D rb;
   [HideInInspector] public Collider2D cl;
   protected EntityRoleComponent roleComponent;
+  protected EntityRoleComponent weaponRoleComponent;
   protected SanityComponent sanityComponent;
   protected HealthComponent healthComponent;
 
   protected Coroutine bindRoutine;
 
   private Action OnEndWeaponUse; // Singular useage only 
-
-  public void Init(Vector2 pos)
-  {
-    isBinded = false;
-    transform.position = pos;
-
-    healthComponent.ResetHealth();
-    sanityComponent.ResetSanity();
-
-    ResetAttack();
-
-    SetRole(EntityType.Enemy);
-
-    if (bindRoutine != null)
-    {
-      StopCoroutine(bindRoutine);
-    }
-
-    stateContext.TransitionTo(idleState);
-  }
 
   protected virtual void Awake()
   {
@@ -82,6 +81,7 @@ public abstract class Entity : MonoBehaviour, IDestructable
     roleComponent = GetComponent<EntityRoleComponent>(); 
     sanityComponent = GetComponent<SanityComponent>();
     healthComponent = GetComponent<HealthComponent>();
+    weaponRoleComponent = weapon == null ? null : weapon.GetComponent<EntityRoleComponent>();
 
     attackState = new AttackState(this);
     idleState = new IdleState(this);
@@ -112,6 +112,98 @@ public abstract class Entity : MonoBehaviour, IDestructable
     stateContext.UpdateState();
   }
 
+  public virtual void Initialize(Vector2 pos)
+  {
+    transform.position = pos;
+
+    RemoveBind();
+
+    ResetComponentsAttributes();
+    ResetAttack();
+    ResetRole();
+    ResetState();
+  }
+
+  public virtual void InitializeAttributes()
+  {
+    maxHealth = originalAttributes.maxHealth;
+    maxSanity = originalAttributes.maxSanity;
+    attackSpeed = originalAttributes.attackSpeed;
+    speed = originalAttributes.speed;
+    damageIncrease = originalAttributes.damageIncrease;
+    sanityDamageIncrease = originalAttributes.sanityDamageIncrease;
+  }
+
+  public virtual void ResetComponentsAttributes()
+  {
+    healthComponent.ResetHealth();
+    sanityComponent.ResetSanity();
+  }
+
+  public virtual void InitializeComponentsAttributes()
+  {
+    healthComponent.SetMaxHealth(maxHealth);
+    sanityComponent.SetMaxSanity(maxSanity);
+  }
+
+  public virtual AddonTargetType[] GetAddonTags()
+  {
+    AddonTargetType[] addonTargetTypes = new AddonTargetType[1];
+
+    switch (EType)
+    {
+      case EntityType.Enemy:
+        addonTargetTypes[0] = AddonTargetType.Enemy;
+        break;
+
+      case EntityType.Friendly:
+        addonTargetTypes[0] = AddonTargetType.Friendly;
+        break;
+    }
+
+    return addonTargetTypes;
+  }
+
+  public virtual void InitializeAddons(Addon[] addons)
+  {
+    if (addons == null) return;
+    for (int i = 0; i < addons.Length; i++)
+    {
+      Addon addon = addons[i];
+      List<FloatModifer> genericFloatModifers = addon.genericFloatModifers;
+    
+      genericFloatModifers.ForEach(modifer =>
+      {
+        switch (modifer.type)
+        {
+          case FloatAddonModifyType.Health: 
+            maxHealth += modifer.value;
+            break;
+
+          case FloatAddonModifyType.Sanity:
+            maxSanity += modifer.value;
+            break;
+          
+          case FloatAddonModifyType.AttackSpeed:
+            attackSpeed += modifer.value;
+            break;
+
+          case FloatAddonModifyType.Speed:
+            speed += modifer.value;
+            break;
+
+          case FloatAddonModifyType.Damage:
+            damageIncrease += modifer.value;
+            break;
+
+          case FloatAddonModifyType.SanityDamage:
+            sanityDamageIncrease += modifer.value;
+            break;
+        }
+      });
+    }
+  }
+
   // Use weapon
   public abstract void Attack(Vector2? dir = null, Action OnEnd = null);
   public abstract void ResetAttack();
@@ -132,6 +224,15 @@ public abstract class Entity : MonoBehaviour, IDestructable
     {
       isBinded = false;
     }));
+  }
+
+  public void RemoveBind()
+  {
+    isBinded = false;
+    if (bindRoutine != null)
+    {
+      StopCoroutine(bindRoutine);
+    }
   }
 
   public void SetMoveTarget(GameObject moveTarget)
@@ -211,20 +312,55 @@ public abstract class Entity : MonoBehaviour, IDestructable
     }
   }
 
+  private void ResetRole()
+  {
+    SetRole(EntityType.Enemy);
+  }
+
   private void SetRole(EntityType type)
   {
     EType = type;
 
+    RemoveTargets();
+
+    InitializeAttributes();
+    InitializeAddons(GetAddons());
+    InitializeComponentsAttributes();
+
     roleComponent.ChangeRole(type);
     attackRange.ChangeRole(type);
+    weaponRoleComponent.ChangeRole(type, changeObjectLayer: false);
+  }
 
-    if (weapon && weapon.TryGetComponent(out EntityRoleComponent weaponRole))
-    {
-      weaponRole.ChangeRole(type, changeObjectLayer: false);
-    }
+  private void ResetState()
+  {
+    stateContext.TransitionTo(idleState);
+  }
 
+  private void RemoveTargets()
+  {
     moveTarget = null;
     attackTarget = null;
+  }
+
+  private Addon[] GetAddons()
+  {
+    AddonTargetType[] tags = GetAddonTags();
+    List<Addon> addons = new();
+    
+    foreach (var tag in tags)
+    {
+      List<Addon> subAddons = AddonsManager.Instance.GetAddons(tag);
+      if (subAddons == null) continue;
+      foreach (var item in subAddons)
+      {
+        addons.Add(item);
+      }
+    }
+    Addon[] arr = addons.ToArray();
+    this.addons = arr;
+
+    return arr;
   }
 
   private void DebugCheckState(State state)

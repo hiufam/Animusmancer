@@ -48,11 +48,11 @@ public class AttackState : State
   {
     float elapsedTime = 0f;
 
-    while (elapsedTime < entity.attackInterval)
+    while (elapsedTime < entity.attackSpeed)
     {
       elapsedTime += Time.deltaTime;
 
-      if (elapsedTime >= entity.attackInterval)
+      if (elapsedTime >= entity.attackSpeed)
       {
         FlipObject(attackDir);
         entity.Attack(attackDir, EndAttack);

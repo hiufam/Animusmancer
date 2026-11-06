@@ -29,10 +29,10 @@ public class EnemyManager : MonoBehaviour
       if (elapsedTime >= spawnInterval)
       {
         Knight knight = KnightsPool.Instance.pool.Get();
-        knight.Init(PickSpawnPosition());
+        knight.Initialize(PickSpawnPosition());
 
         Archer archer = ArchersPool.Instance.pool.Get();
-        archer.Init(PickSpawnPosition());
+        archer.Initialize(PickSpawnPosition());
 
         elapsedTime = 0f;
       }

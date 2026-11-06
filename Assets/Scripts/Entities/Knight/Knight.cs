@@ -1,10 +1,24 @@
 
 using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+
+[Serializable]
+public struct KnightOriginalAttributes
+{
+  public float leaderChance;
+}
 
 public class Knight : Entity
 {
   public override RoleType RType => RoleType.Knight;
+
+  [Header("Knight Attributes")]
+  public KnightOriginalAttributes knightOriginalAttributes;
+
+  [Header("Knight Reading")]
+  public float leaderChance = 0.1f;
 
   [Header("Objects")]
   public KnightArm knightArm;
@@ -37,6 +51,27 @@ public class Knight : Entity
     base.Update();
   }
 
+  public override AddonTargetType[] GetAddonTags()
+  {
+    AddonTargetType[] entityAddonTargetTypes =  base.GetAddonTags();
+    AddonTargetType[] addonTargetTypes = new AddonTargetType[2];
+    
+    switch (EType)
+    {
+      case EntityType.Enemy:
+        addonTargetTypes[0] = AddonTargetType.EnemyKnight;
+        break;
+
+      case EntityType.Friendly:
+        addonTargetTypes[0] = AddonTargetType.FriendlyKnight;
+        break;
+    }
+
+    addonTargetTypes[1] = entityAddonTargetTypes[0];
+    
+    return addonTargetTypes;
+  }
+
   public override void Attack(Vector2? initDir, Action OnEnd)
   {
     RotateArm(initDir);
@@ -49,18 +84,56 @@ public class Knight : Entity
 
   public override void ResetAttack()
   {
-    // knightArm.Reset();
-    // elbow.transform.rotation = Quaternion.identity;
+    
   }
 
   public override void StopAttack()
   {
+    knightArm.Reset();
     elbow.transform.rotation = Quaternion.identity;
   }
 
   public override void Destruct()
   {
     KnightsPool.Instance.pool.Release(this);
+  }
+
+  public override void InitializeAttributes()
+  {
+    base.InitializeAttributes();
+
+    leaderChance = knightOriginalAttributes.leaderChance;
+  }
+
+  public override void InitializeAddons(Addon[] addons)
+  {
+    base.InitializeAddons(addons);
+    
+    if (addons == null) return;
+    for (int i = 0; i < addons.Length; i++)
+    {
+      Addon addon = addons[i];
+
+      List<KnightFloatModifer> knightFloatModifers = new();
+      if (addon.AddonTargetType == AddonTargetType.EnemyKnight && EType == EntityType.Enemy)
+      {
+        knightFloatModifers = ((EnemyKnightAddon)addon).knightFloatModifers;
+      }
+      if (addon.AddonTargetType == AddonTargetType.FriendlyKnight && EType == EntityType.Friendly)
+      {
+        knightFloatModifers = ((EnemyKnightAddon)addon).knightFloatModifers;
+      }
+    
+      knightFloatModifers.ForEach((modier) =>
+      {
+        switch (modier.type)
+        {
+          case KnightFloatAddonModifyType.leaderChance:
+            leaderChance += modier.value;
+            break;          
+        }
+      });
+    }
   }
 
   private void RotateArm(Vector2? initDir = null, float offset = 90)

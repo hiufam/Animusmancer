@@ -265,7 +265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackRange
   cl: {fileID: 0}
-  target: {fileID: 0}
+  targets: []
 --- !u!1 &3762068652562271008
 GameObject:
   m_ObjectHideFlags: 0
@@ -441,14 +441,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 681938f38b857eb4c8a49f86cc1381e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Knight
-  speed: 3
-  attackInterval: 0.5
   findEnemyInterval: 0.1
   attackRange: {fileID: 2808259494759894417}
+  originalAttributes:
+    maxHealth: 10
+    maxSanity: 3
+    attackSpeed: 0.5
+    speed: 3
+    damageIncrease: 0
+    sanityDamageIncrease: 0
   weapon: {fileID: 7686220197053324131}
   isBinded: 0
+  speed: 0
+  attackSpeed: 0
+  maxHealth: 0
+  maxSanity: 0
+  damageIncrease: 0
+  sanityDamageIncrease: 0
   moveTarget: {fileID: 0}
   attackTarget: {fileID: 0}
+  moveVector: {x: 0, y: 0}
   currentState: 
   rb: {fileID: 0}
   cl: {fileID: 0}
