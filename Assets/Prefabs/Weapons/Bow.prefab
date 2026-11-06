@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2645001638918858872, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -130,4 +130,5 @@ MonoBehaviour:
   enemySprite: {fileID: 2645001638918858872, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   friendlySprite: {fileID: 2645001638918858872, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   attackCollider: {fileID: 0}
+  spriteRenderer: {fileID: 6423129779151822212}
   type: 0

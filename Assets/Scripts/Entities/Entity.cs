@@ -21,7 +21,7 @@ public struct OriginalAttributes
   public float sanityDamageIncrease;
 }
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(SpriteRenderer))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 {
   public EntityType EType { get; set; }

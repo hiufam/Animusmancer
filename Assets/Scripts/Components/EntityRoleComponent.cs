@@ -15,6 +15,7 @@ public class EntityRoleComponent : MonoBehaviour
 
   [Header("Objects")]
   public Collider2D attackCollider;
+  public SpriteRenderer spriteRenderer;
 
   [Header("Reading")]
   public EntityType type;
@@ -24,14 +25,10 @@ public class EntityRoleComponent : MonoBehaviour
   private LayerMask enemyColliderLayer;
   private LayerMask friendlyColliderLayer;
 
-  private SpriteRenderer spriteRenderer;
-
   public Action<EntityType> OnRoleChanged;
 
   public void Awake()
   {
-    spriteRenderer = GetComponent<SpriteRenderer>();
-
     enemyLayer = LayerMask.NameToLayer("Enemy");
     enemyColliderLayer = LayerMask.GetMask("Enemy");
 
