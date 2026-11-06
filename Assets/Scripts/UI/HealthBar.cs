@@ -33,7 +33,7 @@ public class HealthBar : MonoBehaviour
     SetAlpha(0);
     fullWidth = fillBar.rect.width;
 
-    healthComponent.OnHealthChange += (_, value) => Change(value);
+    healthComponent.OnHealthChange += ChangeHealth;
   }
 
   public void Change(float amount)
@@ -58,6 +58,11 @@ public class HealthBar : MonoBehaviour
     ));
 
     barAdjustRountine = StartCoroutine(AdjustBarWidth(amount));
+  }
+
+  private void ChangeHealth(GameObject _, float value)
+  {
+    Change(value);
   }
 
   private IEnumerator AdjustBarWidth(float value)
