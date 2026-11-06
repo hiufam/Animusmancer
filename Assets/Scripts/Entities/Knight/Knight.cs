@@ -96,6 +96,11 @@ public class Knight : Entity
   public override void Destruct()
   {
     KnightsPool.Instance.pool.Release(this);
+
+    if (EType == EntityType.Enemy)
+    {
+      ExperienceManager.Instance.GainExp(exp);
+    }
   }
 
   public override void InitializeAttributes()

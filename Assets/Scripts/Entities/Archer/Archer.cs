@@ -43,7 +43,12 @@ public class Archer : Entity
 
   public override void Destruct()
   {
-    Destroy(gameObject);
+    ArchersPool.Instance.pool.Release(this);
+
+    if (EType == EntityType.Enemy)
+    {
+      ExperienceManager.Instance.GainExp(exp);
+    }
   }
 
     private void RotateArm(Vector2? initDir = null, float offset = -30f)

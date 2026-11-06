@@ -344,6 +344,7 @@ MonoBehaviour:
     speed: 4
     damageIncrease: 0
     sanityDamageIncrease: 0
+    exp: 1
   weapon: {fileID: 7161228098851268549}
   isBinded: 0
   speed: 0
@@ -352,6 +353,7 @@ MonoBehaviour:
   maxSanity: 0
   damageIncrease: 0
   sanityDamageIncrease: 0
+  exp: 0
   addons: []
   moveTarget: {fileID: 0}
   attackTarget: {fileID: 0}

@@ -19,6 +19,7 @@ public struct OriginalAttributes
   public float speed;
   public float damageIncrease;
   public float sanityDamageIncrease;
+  public float exp;
 }
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
@@ -45,6 +46,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public float maxSanity = 0f;
   public float damageIncrease = 0f;
   public float sanityDamageIncrease = 0f;
+  public float exp = 0f;
   public Addon[] addons;
   public GameObject moveTarget;
   public GameObject attackTarget;
@@ -132,6 +134,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     speed = originalAttributes.speed;
     damageIncrease = originalAttributes.damageIncrease;
     sanityDamageIncrease = originalAttributes.sanityDamageIncrease;
+    exp = originalAttributes.exp;
   }
 
   public virtual void ResetComponentsAttributes()
@@ -309,6 +312,9 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     else if (roleComponent.type == EntityType.Enemy)
     {
       SetRole(EntityType.Friendly);
+
+      // NOTE: NEED TO CHANGE THIS ASAP ASAP ASAP
+      ExperienceManager.Instance.GainExp(1f);
     }
   }
 
