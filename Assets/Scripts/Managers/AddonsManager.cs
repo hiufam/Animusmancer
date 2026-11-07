@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -10,17 +11,37 @@ public class AddOnItem
   public List<Addon> addons;
 }
 
+[Serializable]
+public struct TierSum
+{
+  public int[] sum;
+}
+
+[Serializable]
+public struct TiersPick
+{
+  public int maxTier;
+  public TierSum[] tierSums;
+}
+
 public class AddonsManager : MonoBehaviour
 {
   [Header("Attributes")]
+  public int maxTiersSum = 4;
+  public int minTiersSum = 2;
   public List<AddOnItem> addonsList = new();
 
   [Header("UI")]
-  public Plaque plaque;
+  public Plaque[] plaques;
+
+  [Header("Reading")]
+  public TiersPick[] tiersPicks;
 
   public static AddonsManager Instance { get; private set; }
 
+  private readonly Dictionary<AddonStatusType, Addon[]>[] addonsPlaques = new Dictionary<AddonStatusType, Addon[]>[3]; // Hardcoded value
   private readonly Dictionary<AddonTargetType, Addon[]> addonsDictionary = new();
+  private readonly Dictionary<int, Dictionary<AddonStatusType, List<Addon>>> addonsTierStatusDictionary = new(); // Tier -> Status
 
   private void Awake()
   {
@@ -31,13 +52,9 @@ public class AddonsManager : MonoBehaviour
 
   private void Start()
   {
-    InsertAddon(AddonTargetType.Enemy, addonsDictionary[AddonTargetType.Enemy][0]);
-    InsertAddon(AddonTargetType.Enemy, addonsDictionary[AddonTargetType.Enemy][0]);
-    InsertAddon(AddonTargetType.Enemy, addonsDictionary[AddonTargetType.Enemy][1]);
-
-    InsertAddon(AddonTargetType.EnemyKnight, addonsDictionary[AddonTargetType.EnemyKnight][0]);
-
-    InsertAddon(AddonTargetType.Friendly, addonsDictionary[AddonTargetType.Friendly][0]);
+    PopulateTiersPicks();
+  
+    GetRandomAddons();
   }
 
   public List<Addon> GetAddons(AddonTargetType type)
@@ -68,10 +85,160 @@ public class AddonsManager : MonoBehaviour
     }
   }
 
+  public Dictionary<AddonStatusType, Addon[]> RerollAddons(int index, int amount = 2, int totalTiers = 2)
+  {
+    if (index < 0 || index > addonsPlaques.Length) return null;
+
+    Dictionary<AddonStatusType, Addon[]> dict = new()
+    {
+      { AddonStatusType.Positive, PickRandomAddons(AddonStatusType.Positive, amount, totalTiers) },
+      { AddonStatusType.Negative, PickRandomAddons(AddonStatusType.Negative, amount, totalTiers) }
+    };
+
+    addonsPlaques[index] = dict;
+
+    plaques[index].InsertAddons(dict[AddonStatusType.Positive], dict[AddonStatusType.Negative]);
+
+    return dict;
+  }
+
+  public Dictionary<AddonStatusType, Addon[]>[] GetRandomAddons(int amount = 2, int totalTiers = 2)
+  {
+    for (int i = 0; i < Mathf.Min(plaques.Length, 3); i++)
+    {
+      Dictionary<AddonStatusType, Addon[]> dict = new()
+      {
+        { AddonStatusType.Positive, PickRandomAddons(AddonStatusType.Positive, amount, totalTiers) },
+        { AddonStatusType.Negative, PickRandomAddons(AddonStatusType.Negative, amount, totalTiers) }
+      };
+
+      addonsPlaques[i] = dict;
+
+      plaques[i].InsertAddons(dict[AddonStatusType.Positive], dict[AddonStatusType.Negative]);
+    }
+
+    return addonsPlaques;
+  }
+
+  // WARNING: will split out error if there are no data for existing tiers
+  public Addon[] PickRandomAddons(AddonStatusType addonStatusType, int amount = 2, int totalTiers = 2)
+  {
+    Addon[] addons = new Addon[2];
+
+    TiersPick tiersPick = Array.Find(tiersPicks, (i) => i.maxTier == totalTiers);
+    if (tiersPicks == null) return addons;
+  
+    int randomTierSumIndex = UnityEngine.Random.Range(0, tiersPick.tierSums.Length);
+    TierSum tierSum = tiersPick.tierSums[randomTierSumIndex];
+  
+    Dictionary<int, List<int>> pickedAddonIndicesByTier = new();
+
+    for (int i = 0; i < amount; i++)
+    {
+      int tier = tierSum.sum[i];
+      if (tier == 0) continue;
+
+      List<int> pickedAddonIndices;
+      if (!pickedAddonIndicesByTier.ContainsKey(tier))
+      {
+        pickedAddonIndices = new();
+        pickedAddonIndicesByTier.Add(tier, pickedAddonIndices);
+      }
+      else
+      {
+        pickedAddonIndices = pickedAddonIndicesByTier[tier];
+      }
+
+      Addon[] sameTierAndStatusAddonsArray = addonsTierStatusDictionary[tier][addonStatusType].ToArray();
+      addons[i] = PickRandomAddon(sameTierAndStatusAddonsArray, pickedAddonIndices);
+    }
+
+    return addons;
+  }
+
+  
+  // Quick pair find. Should expand it bro
+  private void PopulateTiersPicks()
+  {
+    tiersPicks = new TiersPick[maxTiersSum - minTiersSum + 1];
+
+    for (int i = minTiersSum; i <= maxTiersSum; i++)
+    {
+      int tierSum = i;
+      int middle = (int)Mathf.Ceil((tierSum + 1f) / 2f);
+      
+      tiersPicks[i - minTiersSum].tierSums = new TierSum[middle];
+      tiersPicks[i - minTiersSum].maxTier = tierSum;
+
+      for (int j = 0; j < middle; j++)
+      {
+        int[] sum = new int[2];
+        int oppositeValue = tierSum - j;
+
+        sum[0] = j;
+        sum[1] = oppositeValue;
+
+        tiersPicks[i - minTiersSum].tierSums[j] = new()
+        {
+          sum = sum
+        };
+      }
+    }
+  }
+
+  private Addon PickRandomAddon(Addon[] addons, List<int> pickedAddonIndices)
+  {
+    if (pickedAddonIndices.Count == addons.Length) return null;
+    
+    // List of indices
+    List<int> remainingAddonIndices = new();
+    for (int i = 0; i < addons.Length; i++)
+    {
+      if (pickedAddonIndices.Contains(i)) continue;
+      remainingAddonIndices.Add(i);
+    }
+
+    int randomIndex = UnityEngine.Random.Range(0, remainingAddonIndices.Count);
+    int addonIndex = remainingAddonIndices[randomIndex];
+
+    pickedAddonIndices.Add(addonIndex);
+
+    return addons[addonIndex];
+  }
+
   private void LoadAddon(AddonTargetType type, string path)
   {
     Addon[] addOns = Resources.LoadAll<Addon>("Addons/" + path); 
     addonsDictionary.Add(type, addOns);
+
+    for (int i = 0; i < addOns.Length; i++)
+    {
+      Addon addon = addOns[i];
+      
+      Dictionary<AddonStatusType, List<Addon>> statusDic;
+      if (!addonsTierStatusDictionary.ContainsKey(addon.tier))
+      {
+        statusDic = new();
+        addonsTierStatusDictionary.Add(addon.tier, statusDic);
+      }
+      else
+      {
+        statusDic = addonsTierStatusDictionary[addon.tier];
+      }
+
+      List<Addon> addonsByStatus;
+      if (!statusDic.ContainsKey(addon.StatusType))
+      {
+        addonsByStatus = new();
+        statusDic.Add(addon.StatusType, addonsByStatus);
+      }
+      else
+      {
+        addonsByStatus = statusDic[addon.StatusType];
+      }
+
+      addonsByStatus.Add(addon);
+    }
   }
 
   private void LoadAddons()
@@ -79,5 +246,6 @@ public class AddonsManager : MonoBehaviour
     LoadAddon(AddonTargetType.Enemy, "Enemy");
     LoadAddon(AddonTargetType.EnemyKnight, "Enemy Knight");
     LoadAddon(AddonTargetType.Friendly, "Friendly");
+    LoadAddon(AddonTargetType.FriendlyKnight, "Friendly Knight");
   }
 }

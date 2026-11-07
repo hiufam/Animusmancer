@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -16,18 +17,28 @@ public class Plaque : MonoBehaviour
     RemoveAddons();
   }
 
+  public void Reroll()
+  {
+    Plaque[] plaques = AddonsManager.Instance.plaques;
+    AddonsManager.Instance.RerollAddons(Array.IndexOf(plaques, this));
+  }
+
   public void InsertAddons(Addon[] positiveAddons, Addon[] negativeAddons)
   {
     RemoveAddons();
 
     for (int i = 0; i < Mathf.Min(maxPositionAddons, positiveAddons.Length); i++)
     {
+      if (positiveAddons[i] == null) continue;
+
       positiveAddonsDisplay[i].SetText(ParseAddon(positiveAddons[i]));
       positiveAddonsDisplay[i].gameObject.SetActive(true);
     }
 
     for (int i = 0; i < Mathf.Min(maxNegativeAddons, negativeAddons.Length); i++)
     {
+      if (negativeAddons[i] == null) continue;
+
       negativeAddonsDisplay[i].SetText(ParseAddon(negativeAddons[i]));
       negativeAddonsDisplay[i].gameObject.SetActive(true);
     }
@@ -50,24 +61,73 @@ public class Plaque : MonoBehaviour
   {
     string description  = "";
 
+    // Too lazy to refactor this shit. God prays it does not break
     switch (addon.AddonType)
     {
       case AddonType.EntityFloat:
         EntityFloatAddon entityFloatAddon = (EntityFloatAddon)addon;
-        print(entityFloatAddon.entityFloatModifers.Count);
         entityFloatAddon.entityFloatModifers.ForEach((modifer) =>
         {
           description += ParseEntityFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
         });
+
+        switch (addon.AddonTargetType)
+        {
+          case AddonTargetType.EnemyKnight:
+            EnemyKnightAddon enemyKnightAddon = (EnemyKnightAddon)addon;
+            enemyKnightAddon.knightFloatModifers.ForEach((modifer) =>
+            {
+              description += ParseKnightFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
+            });
+            break;
+
+          case AddonTargetType.FriendlyKnight:
+            FriendlyKnightAddon friendlyKnightAddon = (FriendlyKnightAddon)addon;
+            friendlyKnightAddon.knightFloatModifers.ForEach((modifer) =>
+            {
+              description += ParseKnightFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
+            });
+            break;
+        }
         break;
     }
 
     return description;
   }
 
+  private string ParseKnightFloatAddon(AddonTargetType targetType, KnightFloatAddonModifyType modifyType, float value)
+  {
+    string operationString = value >= 0 ? "Gain" : "Lose";
+    string opeartionIcon = value >= 0 ? "+" : "-"; 
+    string target = "";
+    string modify = "";
+    string formattedValue = value.ToString();
+
+    switch (targetType)
+    {
+      case AddonTargetType.EnemyKnight: 
+        target = "Enemy Knights";
+        break;
+
+      case AddonTargetType.FriendlyKnight: 
+        target = "Friendly Knights";
+        break;
+    }
+
+    switch (modifyType)
+    {
+      case KnightFloatAddonModifyType.leaderChance: 
+        modify = "Leader Chance";
+        formattedValue = (value * 100).ToString() + "%";
+        break;
+    }
+
+    return string.Format("{0} {1} {2}{3} {4}", target, operationString, opeartionIcon, formattedValue, modify);
+  }
+
   private string ParseEntityFloatAddon(AddonTargetType targetType, EntityFloatAddonModifyType modifyType, float value)
   {
-    string operationString = value >= 0 ? "Gains" : "Loses";
+    string operationString = value >= 0 ? "Gain" : "Lose";
     string opeartionIcon = value >= 0 ? "+" : "-"; 
     string target = "";
     string modify = "";
@@ -79,27 +139,27 @@ public class Plaque : MonoBehaviour
         break;
 
       case AddonTargetType.Enemy: 
-        target = "Enemy";
+        target = "All Enemies";
         break;
 
       case AddonTargetType.EnemyKnight: 
-        target = "Enemy Knight";
+        target = "Enemy Knights";
         break;
 
       case AddonTargetType.EnemyArcher: 
-        target = "Enemy Archer";
+        target = "Enemy Archers";
         break;
 
       case AddonTargetType.Friendly: 
-        target = "Friendly";
+        target = "All Friendlies";
         break;
 
       case AddonTargetType.FriendlyArcher: 
-        target = "Friendly Archer";
+        target = "Friendly Archers";
         break;
 
       case AddonTargetType.FriendlyKnight: 
-        target = "Friendly Knight";
+        target = "Friendly Knights";
         break;
     }
 

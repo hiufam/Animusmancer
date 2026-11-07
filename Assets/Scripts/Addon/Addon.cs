@@ -7,6 +7,13 @@ public enum AddonType
   EntityFloat,
 }
 
+public enum AddonStatusType
+{
+  Neutral,
+  Positive,
+  Negative,
+}
+
 public enum AddonTargetType
 {
   Player,
@@ -50,6 +57,7 @@ public struct KnightFloatModifer
 public abstract class Addon : ScriptableObject
 {
   public abstract AddonType AddonType { get; }
+  public abstract AddonStatusType StatusType { get; }
   public abstract AddonTargetType AddonTargetType { get; }
   public int tier;
 }
