@@ -126,7 +126,7 @@ public class Knight : Entity
       }
       if (addon.AddonTargetType == AddonTargetType.FriendlyKnight && EType == EntityType.Friendly)
       {
-        knightFloatModifers = ((EnemyKnightAddon)addon).knightFloatModifers;
+        knightFloatModifers = ((FriendlyKnightAddon)addon).knightFloatModifers;
       }
     
       knightFloatModifers.ForEach((modier) =>

@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -52,9 +50,58 @@ public class AddonsManager : MonoBehaviour
 
   private void Start()
   {
+    HidePlaques();
     PopulateTiersPicks();
-  
+
+    ExperienceManager.Instance.OnLevelup += GeneratePlaques;
+  }
+
+  public void GeneratePlaques()
+  {
     GetRandomAddons();
+    ShowPlaques();
+  }
+
+  public void ChoosePlaque(int index)
+  {
+    if (index < 0 || index > addonsPlaques.Length) return;
+
+    Dictionary<AddonStatusType, Addon[]> dict = addonsPlaques[index];
+    
+    Addon[] positiveAddons = dict[AddonStatusType.Positive];
+    Addon[] negativeAddons = dict[AddonStatusType.Negative];
+
+    for (int i = 0; i < positiveAddons.Length; i++)
+    {
+      Addon positiveAddon = positiveAddons[i];
+      InsertAddon(positiveAddon);
+    }
+
+    for (int i = 0; i < negativeAddons.Length; i++)
+    {
+      Addon negativeAddon = negativeAddons[i];
+      InsertAddon(negativeAddon);
+    }
+
+    HidePlaques();
+  }
+
+  public void ShowPlaques()
+  {
+    for (int i = 0; i < plaques.Length; i++)
+    {
+      Plaque plaque = plaques[i];
+      plaque.Show();
+    }
+  }
+
+  public void HidePlaques()
+  {
+    for (int i = 0; i < plaques.Length; i++)
+    {
+      Plaque plaque = plaques[i];
+      plaque.Hide();
+    }
   }
 
   public List<Addon> GetAddons(AddonTargetType type)
@@ -64,8 +111,11 @@ public class AddonsManager : MonoBehaviour
     return addOnItem.addons;
   }
 
-  public void InsertAddon(AddonTargetType type, Addon addon)
+  public void InsertAddon(Addon addon)
   {
+    if (addon == null) return;
+
+    AddonTargetType type = addon.AddonTargetType;
     AddOnItem addOnItem = addonsList.Find((i) => i.type == type);
     
     if (addOnItem == null)

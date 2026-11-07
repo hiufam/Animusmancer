@@ -1,8 +1,9 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class Plaque : MonoBehaviour
+public class Plaque : MonoBehaviour, IPointerClickHandler
 {
   [Header("Attributes")]
   public int maxPositionAddons = 2;
@@ -12,14 +13,35 @@ public class Plaque : MonoBehaviour
   public TextMeshProUGUI[] positiveAddonsDisplay;
   public TextMeshProUGUI[] negativeAddonsDisplay;
 
-  public void Awake()
+  private Plaque[] plaques;
+
+  private void Awake()
   {
     RemoveAddons();
   }
 
+  private void Start()
+  {
+    plaques = AddonsManager.Instance.plaques;
+  }
+
+  public void Hide()
+  {
+    gameObject.SetActive(false);
+  }
+
+  public void Show()
+  {
+    gameObject.SetActive(true);
+  }
+
+  public void Choose()
+  {
+    AddonsManager.Instance.ChoosePlaque(Array.IndexOf(plaques, this));
+  }
+
   public void Reroll()
   {
-    Plaque[] plaques = AddonsManager.Instance.plaques;
     AddonsManager.Instance.RerollAddons(Array.IndexOf(plaques, this));
   }
 
@@ -191,5 +213,10 @@ public class Plaque : MonoBehaviour
     }
 
     return string.Format("{0} {1} {2}{3} {4}", target, operationString, opeartionIcon, value, modify);
+  }
+
+  public void OnPointerClick(PointerEventData eventData)
+  {
+    Choose();
   }
 }

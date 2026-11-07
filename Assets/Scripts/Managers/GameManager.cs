@@ -16,4 +16,14 @@ public class GameManager : MonoBehaviour
   {
     this.tower = tower;
   }
+
+  public void PauseGame()
+  {
+    Time.timeScale = 0f;
+  }
+  
+  public void UnPauseGame()
+  {
+    Time.timeScale = 1f;
+  }
 }
