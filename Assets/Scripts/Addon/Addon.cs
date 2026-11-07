@@ -4,7 +4,7 @@ using UnityEngine;
 
 public enum AddonType
 {
-  Entity,
+  EntityFloat,
 }
 
 public enum AddonTargetType
@@ -18,7 +18,7 @@ public enum AddonTargetType
   FriendlyArcher,
 }
 
-public enum FloatAddonModifyType
+public enum EntityFloatAddonModifyType
 {
   Health,
   Sanity,
@@ -34,9 +34,9 @@ public enum KnightFloatAddonModifyType
 }
 
 [Serializable]
-public struct FloatModifer
+public struct EntityFloatModifer
 {
-  public FloatAddonModifyType type;
+  public EntityFloatAddonModifyType type;
   public float value;
 }
 

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Health
   m_EditorClassIdentifier: Assembly-CSharp::FriendlyAddon
   tier: 2
-  genericFloatModifers:
+  entityFloatModifers:
   - type: 0
     value: 1

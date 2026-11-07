@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
-public abstract class EntityAddon : Addon
+public abstract class EntityFloatAddon : Addon
 {
-  public override AddonType AddonType => AddonType.Entity;
-  public List<FloatModifer> genericFloatModifers;
+  public override AddonType AddonType => AddonType.EntityFloat;
+  public List<EntityFloatModifer> entityFloatModifers;
 }

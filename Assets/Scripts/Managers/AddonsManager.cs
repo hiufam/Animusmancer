@@ -13,7 +13,11 @@ public class AddOnItem
 public class AddonsManager : MonoBehaviour
 {
   [Header("Attributes")]
-  public List<AddOnItem> addonsList = new();  
+  public List<AddOnItem> addonsList = new();
+
+  [Header("UI")]
+  public Plaque plaque;
+
   public static AddonsManager Instance { get; private set; }
 
   private readonly Dictionary<AddonTargetType, Addon[]> addonsDictionary = new();

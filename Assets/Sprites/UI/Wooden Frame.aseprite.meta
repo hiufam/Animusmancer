@@ -153,14 +153,14 @@ ScriptedImporter:
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
-    border: {x: 10, y: 10, z: 10, w: 20}
+    border: {x: 10, y: 12, z: 10, w: 20}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
       y: 4
       width: 42
-      height: 53
+      height: 55
     spriteID: 6d5336fd934ca50499eed825749f098a
     spriteBone: []
     spriteOutline: []
@@ -189,9 +189,9 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 11
-        y: 11
+        y: 9
         width: 42
-        height: 53
+        height: 55
       spriteId: 09144e69d5e15ff4791d1ee41ec81bdf
     linkedCells: []
     tileCells: []

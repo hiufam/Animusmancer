@@ -174,34 +174,34 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     {
       Addon addon = addons[i];
 
-      if (addon.AddonType != AddonType.Entity) continue;
-      List<FloatModifer> genericFloatModifers = ((EntityAddon)addon).genericFloatModifers;
+      if (addon.AddonType != AddonType.EntityFloat) continue;
+      List<EntityFloatModifer> entityFloatModifers = ((EntityFloatAddon)addon).entityFloatModifers;
     
-      genericFloatModifers.ForEach(modifer =>
+      entityFloatModifers.ForEach(modifer =>
       {
         switch (modifer.type)
         {
-          case FloatAddonModifyType.Health: 
+          case EntityFloatAddonModifyType.Health: 
             maxHealth += modifer.value;
             break;
 
-          case FloatAddonModifyType.Sanity:
+          case EntityFloatAddonModifyType.Sanity:
             maxSanity += modifer.value;
             break;
           
-          case FloatAddonModifyType.AttackSpeed:
+          case EntityFloatAddonModifyType.AttackSpeed:
             attackSpeed += modifer.value;
             break;
 
-          case FloatAddonModifyType.Speed:
+          case EntityFloatAddonModifyType.Speed:
             speed += modifer.value;
             break;
 
-          case FloatAddonModifyType.Damage:
+          case EntityFloatAddonModifyType.Damage:
             damageIncrease += modifer.value;
             break;
 
-          case FloatAddonModifyType.SanityDamage:
+          case EntityFloatAddonModifyType.SanityDamage:
             sanityDamageIncrease += modifer.value;
             break;
         }
