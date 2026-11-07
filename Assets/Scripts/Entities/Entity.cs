@@ -173,7 +173,9 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     for (int i = 0; i < addons.Length; i++)
     {
       Addon addon = addons[i];
-      List<FloatModifer> genericFloatModifers = addon.genericFloatModifers;
+
+      if (addon.AddonType != AddonType.Entity) continue;
+      List<FloatModifer> genericFloatModifers = ((EntityAddon)addon).genericFloatModifers;
     
       genericFloatModifers.ForEach(modifer =>
       {

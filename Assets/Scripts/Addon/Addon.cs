@@ -2,6 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum AddonType
+{
+  Entity,
+}
+
 public enum AddonTargetType
 {
   Player,
@@ -44,7 +49,7 @@ public struct KnightFloatModifer
 
 public abstract class Addon : ScriptableObject
 {
+  public abstract AddonType AddonType { get; }
   public abstract AddonTargetType AddonTargetType { get; }
   public int tier;
-  public List<FloatModifer> genericFloatModifers;
 }
