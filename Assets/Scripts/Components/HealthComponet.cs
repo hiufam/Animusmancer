@@ -11,6 +11,7 @@ public class HealthComponent : MonoBehaviour
 
   public Action OnNoHealth;
   public Action OnHealthGain;
+  public Action OnHealthReset;
   public Action<GameObject> OnHealthLose;
   public Action<GameObject, float> OnHealthChange;
 
@@ -29,7 +30,7 @@ public class HealthComponent : MonoBehaviour
     isDead = false;
     health = maxHealth;
 
-    OnHealthChange?.Invoke(null, health);
+    OnHealthReset?.Invoke();
   }
 
   public void SetMaxHealth(float value, bool revive = false)
@@ -44,8 +45,6 @@ public class HealthComponent : MonoBehaviour
       isDead = false;
 
     health = value;
-
-    OnHealthChange?.Invoke(null, health);
   }
 
   public void AffectHealth(float value, GameObject affectHealthSource = null, bool ignoreInvulnerbility = false)

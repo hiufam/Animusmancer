@@ -1401,13 +1401,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   spawnInterval: 1
-  enableArcherSpawningAt: 4
+  attributesUpdateInterval: 1
+  enableArcherSpawningAt: 20
   enableKnightSpawningAt: 0
+  originalKnightSpawnAttributes:
+    spawnInterval: 1
+    spawnCount: 1
+  originalArcherSpawnAttributes:
+    spawnInterval: 1
+    spawnCount: 1
   spawnRect: {fileID: 2124992823}
-  knightSpawnInterval: 1
-  knightsSpawnCount: 1
-  archerSpawnInterval: 1
-  archerSpawnCount: 1
+  newKnightSpawnAttributes:
+    spawnInterval: 1
+    spawnCount: 1
+  newArcherSpawnAttributes:
+    spawnInterval: 1
+    spawnCount: 1
+  addons: []
 --- !u!114 &1938114265
 MonoBehaviour:
   m_ObjectHideFlags: 0
