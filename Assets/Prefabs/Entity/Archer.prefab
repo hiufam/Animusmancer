@@ -336,11 +336,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Archer
   findEnemyInterval: 0.1
+  baseAttackSpeed: 0.5
   attackRange: {fileID: 2808259494759894417}
   originalAttributes:
     maxHealth: 5
     maxSanity: 3
-    attackSpeed: 0.5
+    attackSpeed: 0
     speed: 4
     damageIncrease: 0
     sanityDamageIncrease: 0

@@ -47,16 +47,18 @@ public class AttackState : State
   private IEnumerator Attack()
   {
     float elapsedTime = 0f;
+    float currentAttackSpeed = entity.GetAttackSpeed();
 
-    while (elapsedTime < entity.attackSpeed)
+    while (elapsedTime < currentAttackSpeed)
     {
       elapsedTime += Time.deltaTime;
 
-      if (elapsedTime >= entity.attackSpeed)
+      if (elapsedTime >= currentAttackSpeed)
       {
         FlipObject(attackDir);
         entity.Attack(attackDir, EndAttack);
 
+        currentAttackSpeed = entity.GetAttackSpeed();
         elapsedTime = 0f;
       }
 

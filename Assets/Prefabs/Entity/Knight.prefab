@@ -711,11 +711,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Knight
   findEnemyInterval: 0.1
+  baseAttackSpeed: 0.5
   attackRange: {fileID: 2307183133817794635}
   originalAttributes:
     maxHealth: 10
     maxSanity: 3
-    attackSpeed: 0.5
+    attackSpeed: 0
     speed: 3
     damageIncrease: 0
     sanityDamageIncrease: 0

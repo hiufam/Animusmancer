@@ -30,6 +30,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
   [Header("Attributes")]
   public float findEnemyInterval = 1f;
+  public float baseAttackSpeed = 0.5f;
+  public float attackSpeedIncreaseFactor = 2; // The smaller the faster I believe
   public AttackRange attackRange;
   public OriginalAttributes originalAttributes;
 
@@ -253,6 +255,11 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public void SetAttackPosition(Vector2? attackPosition)
   {
     this.attackPosition = attackPosition;
+  }
+
+  public float GetAttackSpeed()
+  {
+    return baseAttackSpeed * (attackSpeedIncreaseFactor / (attackSpeedIncreaseFactor + attackSpeed));
   }
 
   public GameObject FindAttackTarget()
