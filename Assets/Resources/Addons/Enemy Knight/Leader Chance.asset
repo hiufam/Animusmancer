@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46862d0704b2541499e4fab0235f988b, type: 3}
   m_Name: Leader Chance
   m_EditorClassIdentifier: Assembly-CSharp::EnemyKnightAddon
-  tier: 1
-  genericFloatModifers: []
+  tier: 3
+  entityFloatModifers: []
   knightFloatModifers:
   - type: 0
-    value: 0.01
+    value: 0.02

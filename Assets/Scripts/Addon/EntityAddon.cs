@@ -1,4 +1,36 @@
+using System;
 using System.Collections.Generic;
+
+public enum EntityFloatAddonModifyType
+{
+  Health,
+  Sanity,
+  AttackSpeed,
+  Speed,
+  Damage,
+  SanityDamage,
+}
+
+[Serializable]
+public struct EntityFloatModifer
+{
+  public EntityFloatAddonModifyType type;
+  public float value;
+}
+
+
+public enum KnightFloatAddonModifyType
+{
+  leaderChance,
+}
+
+[Serializable]
+public struct KnightFloatModifer
+{
+  public KnightFloatAddonModifyType type;
+  public float value;
+}
+
 
 public abstract class EntityFloatAddon : Addon
 {

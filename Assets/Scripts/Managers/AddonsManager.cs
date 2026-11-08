@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [Serializable]
@@ -28,6 +29,7 @@ public class AddonsManager : MonoBehaviour
   public int maxTiersSum = 4;
   public int minTiersSum = 2;
   public List<AddOnItem> addonsList = new();
+  public int[] plaquesTiers = new int[3];
 
   [Header("UI")]
   public Plaque[] plaques;
@@ -158,8 +160,8 @@ public class AddonsManager : MonoBehaviour
     {
       Dictionary<AddonStatusType, Addon[]> dict = new()
       {
-        { AddonStatusType.Positive, PickRandomAddons(AddonStatusType.Positive, amount, totalTiers) },
-        { AddonStatusType.Negative, PickRandomAddons(AddonStatusType.Negative, amount, totalTiers) }
+        { AddonStatusType.Positive, PickRandomAddons(AddonStatusType.Positive, amount, plaquesTiers[i]) },
+        { AddonStatusType.Negative, PickRandomAddons(AddonStatusType.Negative, amount, plaquesTiers[i]) }
       };
 
       addonsPlaques[i] = dict;
@@ -199,7 +201,10 @@ public class AddonsManager : MonoBehaviour
         pickedAddonIndices = pickedAddonIndicesByTier[tier];
       }
 
-      Addon[] sameTierAndStatusAddonsArray = addonsTierStatusDictionary[tier][addonStatusType].ToArray();
+      Addon[] sameTierAndStatusAddonsArray = addonsTierStatusDictionary[tier][addonStatusType].
+        Where(i => i.IsEnabled()).
+        ToArray();
+
       addons[i] = PickRandomAddon(sameTierAndStatusAddonsArray, pickedAddonIndices);
     }
 
@@ -297,5 +302,6 @@ public class AddonsManager : MonoBehaviour
     LoadAddon(AddonTargetType.EnemyKnight, "Enemy Knight");
     LoadAddon(AddonTargetType.Friendly, "Friendly");
     LoadAddon(AddonTargetType.FriendlyKnight, "Friendly Knight");
+    LoadAddon(AddonTargetType.Spawner, "Spawner");
   }
 }

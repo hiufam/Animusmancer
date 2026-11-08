@@ -1,10 +1,9 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum AddonType
 {
   EntityFloat,
+  SpawnerFloat,
 }
 
 public enum AddonStatusType
@@ -17,6 +16,7 @@ public enum AddonStatusType
 public enum AddonTargetType
 {
   Player,
+  Spawner,
   Enemy,
   Friendly,
   EnemyKnight,
@@ -25,39 +25,14 @@ public enum AddonTargetType
   FriendlyArcher,
 }
 
-public enum EntityFloatAddonModifyType
-{
-  Health,
-  Sanity,
-  AttackSpeed,
-  Speed,
-  Damage,
-  SanityDamage,
-}
-
-public enum KnightFloatAddonModifyType
-{
-  leaderChance,
-}
-
-[Serializable]
-public struct EntityFloatModifer
-{
-  public EntityFloatAddonModifyType type;
-  public float value;
-}
-
-[Serializable]
-public struct KnightFloatModifer
-{
-  public KnightFloatAddonModifyType type;
-  public float value;
-}
-
 public abstract class Addon : ScriptableObject
 {
   public abstract AddonType AddonType { get; }
   public abstract AddonStatusType StatusType { get; }
   public abstract AddonTargetType AddonTargetType { get; }
   public int tier;
+  public virtual bool IsEnabled()
+  {
+    return true;
+  }
 }

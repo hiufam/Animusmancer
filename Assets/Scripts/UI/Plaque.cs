@@ -42,7 +42,12 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
 
   public void Reroll()
   {
-    AddonsManager.Instance.RerollAddons(Array.IndexOf(plaques, this));
+    int index = Array.IndexOf(plaques, this);
+
+    AddonsManager.Instance.RerollAddons(
+      index: index,
+      totalTiers: AddonsManager.Instance.plaquesTiers[index]
+    );
   }
 
   public void InsertAddons(Addon[] positiveAddons, Addon[] negativeAddons)
@@ -111,6 +116,14 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
             });
             break;
         }
+        break;
+
+      case AddonType.SpawnerFloat:
+        SpawnerAddon spawnerAddon = (SpawnerAddon)addon;
+        spawnerAddon.spawnerFloatModifers.ForEach((modifer) =>
+        {
+          description += ParseSpawnerFloatAddon(spawnerAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
+        });
         break;
     }
 
@@ -214,6 +227,39 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
 
     return string.Format("{0} {1} {2}{3} {4}", target, operationString, opeartionIcon, value, modify);
   }
+
+  private string ParseSpawnerFloatAddon(AddonTargetType targetType, SpawnerFloatAddonModifyType modifyType, float value)
+  {
+    string operationString = value >= 0 ? "Gains" : "Loses";
+    string opeartionIcon = value >= 0 ? "+" : "-"; 
+    string target = "Enemy";
+    string modify = "";
+    string formattedValue = value.ToString();
+
+    switch (modifyType)
+    {      
+      case SpawnerFloatAddonModifyType.KnightsSpawnCount: 
+        modify = "Knight Spawn Count";
+        break;
+
+     case SpawnerFloatAddonModifyType.KnightSpawnrate: 
+        modify = "Knight Spawn Rate";
+        break;
+
+      case SpawnerFloatAddonModifyType.ArchersSpawnCount: 
+        modify = "Archer Spawn Count";
+        formattedValue = (value * 100).ToString() + "%";
+        break;
+    
+     case SpawnerFloatAddonModifyType.ArcherSpawnrate: 
+        modify = "Archer Spawn Rate";
+        formattedValue = (value * 100).ToString() + "%";
+        break;
+    }
+
+    return string.Format("{0} {1} {2}{3} {4}", target, operationString, opeartionIcon, formattedValue, modify);
+  }
+
 
   public void OnPointerClick(PointerEventData eventData)
   {

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 474d28509c3c01444bfcdf08c5e48744, type: 3}
   m_Name: Damage
   m_EditorClassIdentifier: Assembly-CSharp::FriendlyKnightAddon
-  tier: 1
+  tier: 2
   entityFloatModifers:
   - type: 4
     value: 1
