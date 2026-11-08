@@ -1,25 +1,43 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+
+[Serializable]
+public class SpawnAttributes
+{
+  public float spawnInterval = 1f;
+  public int spawnCount = 1;
+
+  public SpawnAttributes ShallowCopy()
+  {
+    return (SpawnAttributes)MemberwiseClone();
+  }
+}
 
 public class EnemyManager : MonoBehaviour, IAddonRecipent
 {
   [Header("Attributes")]
   public float spawnInterval = 1f;
+  public float attributesUpdateInterval = 1f;
   public float enableArcherSpawningAt = 5;
   public float enableKnightSpawningAt = 0;
+  public SpawnAttributes originalKnightSpawnAttributes;
+  public SpawnAttributes originalArcherSpawnAttributes;
 
   [Header("Objects")]
   public RectTransform spawnRect;
 
   [Header("Reading")]
-  public float knightSpawnInterval = 1f;
-  public int knightsSpawnCount = 1;
-  public float archerSpawnInterval = 1f;
-  public int archerSpawnCount = 1;
+  public SpawnAttributes newKnightSpawnAttributes;
+  public SpawnAttributes newArcherSpawnAttributes;
+  public Addon[] addons = new Addon[0];
   public bool IsArcherSpawningEnabled() => ExperienceManager.Instance.currentLevel >= enableArcherSpawningAt;
   public bool IsKnightSpawningEnabled() => ExperienceManager.Instance.currentLevel >= enableKnightSpawningAt;
+
+  private Coroutine spawnKnightRoutine;
+  private Coroutine spawnArcherRoutine;
 
   public static EnemyManager Instance;
 
@@ -35,23 +53,33 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
 
   private void StartSpawner()
   {
-    StartCoroutine(Spawn(knightsSpawnCount, knightSpawnInterval, IsKnightSpawningEnabled, SpawnKnight));
-    StartCoroutine(Spawn(archerSpawnCount, archerSpawnInterval, IsArcherSpawningEnabled, SpawnArcher));
+    StartCoroutine(UpdateAttributes());
+    StartSpawnKnight();
+    StartSpawnArcher();
   }
 
-  private IEnumerator Spawn(int amount, float spawnInterval, Func<bool> IsEnabled, Action spawn)
+  private void ResetSpawner()
+  {
+    StopSpawnKnight();
+    StopSpawnArcher();
+
+    StartSpawnKnight();
+    StartSpawnArcher();
+  }
+
+  private IEnumerator Spawn(SpawnAttributes spawnAttributes, Func<bool> IsEnabled, Action spawn)
   {
     float elapsedTime = 0f;
 
-    while (elapsedTime < spawnInterval)
+    while (elapsedTime < spawnAttributes.spawnInterval)
     {
       if ((IsEnabled?.Invoke()).Value)
       {
         elapsedTime += Time.deltaTime;
 
-        if (elapsedTime >= spawnInterval)
+        if (elapsedTime >= spawnAttributes.spawnInterval)
         {
-          for (int i = 0; i < amount; i++)
+          for (int i = 0; i < spawnAttributes.spawnCount; i++)
           {
             spawn?.Invoke();
           }
@@ -63,13 +91,40 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
     }
   }
 
-  private void SpawnKnight()
+  private void StartSpawnKnight()
+  {
+    spawnKnightRoutine = StartCoroutine(Spawn(newKnightSpawnAttributes, IsKnightSpawningEnabled, GetKnight));
+  }
+
+  private void StopSpawnKnight()
+  {
+    if (spawnKnightRoutine != null)
+    {
+      StopCoroutine(spawnKnightRoutine);
+    }
+  }
+
+  private void StartSpawnArcher()
+  {
+    spawnArcherRoutine = StartCoroutine(Spawn(newArcherSpawnAttributes, IsArcherSpawningEnabled, GetArcher));
+  }
+
+  private void StopSpawnArcher()
+  {
+    if (spawnArcherRoutine != null)
+    {
+      StopCoroutine(spawnArcherRoutine);
+    }
+  }
+
+
+  private void GetKnight()
   {
     Knight knight = KnightsPool.Instance.pool.Get();
     knight.Initialize(PickSpawnPosition());    
   }
 
-  private void SpawnArcher()
+  private void GetArcher()
   {
     Archer archer = ArchersPool.Instance.pool.Get();
     archer.Initialize(PickSpawnPosition());    
@@ -102,6 +157,63 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
     }
   }
 
+  private IEnumerator UpdateAttributes()
+  {
+    float elapsedTime = 0f;
+
+    while (elapsedTime < attributesUpdateInterval)
+    {
+      elapsedTime += Time.deltaTime;
+
+      if (elapsedTime >= attributesUpdateInterval)
+      {
+        ApplyAddons();
+        elapsedTime = 0f;
+      }
+
+      yield return null;
+    }
+  }
+
+  private void ApplyAddons()
+  {
+    int currentAddonsCount = addons.Length;
+
+    Addon[] newAddons = GetAddons();
+
+    int newAddonsCount = newAddons.Length;
+
+    if (currentAddonsCount != newAddonsCount)
+    {
+      newKnightSpawnAttributes = originalKnightSpawnAttributes.ShallowCopy();
+      newArcherSpawnAttributes = originalKnightSpawnAttributes.ShallowCopy();
+
+      InitializeAddons(newAddons);
+      ResetSpawner();
+    }
+
+    addons = newAddons;
+  }
+
+  private Addon[] GetAddons()
+  {
+    AddonTargetType[] tags = GetAddonTags();
+    List<Addon> addons = new();
+    
+    foreach (var tag in tags)
+    {
+      List<Addon> subAddons = AddonsManager.Instance.GetAddons(tag);
+      if (subAddons == null) continue;
+      foreach (var item in subAddons)
+      {
+        addons.Add(item);
+      }
+    }
+    Addon[] arr = addons.ToArray();
+
+    return arr;
+  }
+
   public AddonTargetType[] GetAddonTags()
   {
     AddonTargetType[] addonTargetTypes = new AddonTargetType[1]
@@ -126,19 +238,19 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
         switch (modifer.type)
         {
           case SpawnerFloatAddonModifyType.KnightsSpawnCount: 
-            knightsSpawnCount += (int)modifer.value;
+            newKnightSpawnAttributes.spawnCount += (int)modifer.value;
             break;
 
           case SpawnerFloatAddonModifyType.ArchersSpawnCount: 
-            archerSpawnCount += (int)modifer.value;
+            newArcherSpawnAttributes.spawnCount += (int)modifer.value;
             break;          
 
           case SpawnerFloatAddonModifyType.KnightSpawnrate:
-            knightSpawnInterval -= modifer.value;
+            newKnightSpawnAttributes.spawnInterval -= modifer.value;
             break;
           
           case SpawnerFloatAddonModifyType.ArcherSpawnrate:
-            archerSpawnInterval -= modifer.value;
+            newArcherSpawnAttributes.spawnInterval -= modifer.value;
             break;
         }
       });

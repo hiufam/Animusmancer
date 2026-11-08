@@ -244,11 +244,11 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
 
      case SpawnerFloatAddonModifyType.KnightSpawnrate: 
         modify = "Knight Spawn Rate";
+        formattedValue = (value * 100).ToString() + "%";
         break;
 
       case SpawnerFloatAddonModifyType.ArchersSpawnCount: 
         modify = "Archer Spawn Count";
-        formattedValue = (value * 100).ToString() + "%";
         break;
     
      case SpawnerFloatAddonModifyType.ArcherSpawnrate: 
