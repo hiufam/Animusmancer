@@ -8,6 +8,7 @@ public enum RoleType
 {
   Knight,
   Archer,
+  Bomber,
 }
 
 [Serializable]
@@ -46,8 +47,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   
   [Header("Reading")]
   public bool isBinded = false;
-  public float speedIncrease = 1f;
-  public float attackSpeedIncrease = 1f;
+  public float speedIncrease = 0f;
+  public float attackSpeedIncrease = 0f;
   public float maxHealthIncrease = 0f;
   public float maxSanityIncrease = 0f;
   public float damageIncrease = 0f;

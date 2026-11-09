@@ -9,9 +9,16 @@ public class ProjectileComponent : MonoBehaviour
   public bool rotateObject = true;
   public float downForce = 10f;
   public float nearGroundThreshold = 0.1f;
+
+  [Header("Bounce Attributes")]
+  public float bounceForce = 1f;
+  public float bounceForceReductionStep = 0.1f;
+
+  [Header("Events")]
   public UnityEvent OnGroundHit;
   public UnityEvent OnNearGround;
   public UnityEvent OnAboveGround;
+  public UnityEvent OnBounceEnd;
 
   [Header("Objects")]
   public Transform actualObject;
@@ -19,6 +26,7 @@ public class ProjectileComponent : MonoBehaviour
 
   [Header("Reading")]
   public Vector2 direction;
+  public float bouncedTimes = 0f;
   public float strength;
   public bool isGrounded = false;
   public float timeTraveled = 0f;
@@ -30,6 +38,7 @@ public class ProjectileComponent : MonoBehaviour
   public void Initialize(Vector2 direction, float strength, float angle)
   {
     timeTraveled = 0f;
+    bouncedTimes = 0;
     isGrounded = false;
     initAngle = angle;
     initPosition = transform.position;
@@ -142,5 +151,23 @@ public class ProjectileComponent : MonoBehaviour
   {
     horizontalVelocityMagnitude = 0f;
     verticalVelocityMagnitude = 0f;
+  }
+
+  public void Bounce()
+  {
+    if (horizontalVelocityMagnitude == 0) return;
+
+    isGrounded = false;
+    timeTraveled = 0f;
+
+    if (verticalVelocityMagnitude == 0)
+    {
+      horizontalVelocityMagnitude = 0;
+      OnBounceEnd?.Invoke();
+    }
+
+    verticalVelocityMagnitude = Mathf.Max(0, bounceForce - bounceForceReductionStep * bouncedTimes);
+
+    bouncedTimes += 1;
   }
 }

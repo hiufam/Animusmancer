@@ -1,0 +1,48 @@
+using UnityEngine;
+
+public class BombAttackRange : MonoBehaviour
+{
+  private Bomb bomb;
+  private CircleCollider2D cl;
+
+  private void Awake()
+  {
+    cl = GetComponent<CircleCollider2D>();
+  }
+
+  private void Start()
+  {
+    EnableCollider();
+  }
+
+  private void OnTriggerEnter2D(Collider2D collision)
+  {
+    if (collision.TryGetComponent(out HealthComponent healthComponent))
+    {
+      healthComponent.AffectHealth(-bomb.damage - bomb.increasedDamage);
+      bomb.Destruct();
+    }
+
+    if (collision.TryGetComponent(out Rigidbody2D rb))
+    {
+      Vector2 dir = (collision.transform.position - transform.position).normalized;
+      rb.AddForce(dir * bomb.knockbackForce);
+    }
+  }
+
+  public void Initialize(Bomb bomb)
+  {
+    this.bomb = bomb;
+  }
+
+  public void EnableCollider()
+  {
+    cl.enabled = true;
+  }
+
+  public void DisableCollider()
+  {
+    cl.enabled = false;    
+  }
+  
+}
