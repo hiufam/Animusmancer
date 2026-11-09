@@ -337,21 +337,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Archer
   findEnemyInterval: 0.1
   baseAttackSpeed: 0.5
+  baseSpeed: 4
+  baseMaxHealth: 5
+  baseSanity: 3
+  attackSpeedIncreaseFactor: 4
+  speedIncreaseFactor: 10
   attackRange: {fileID: 2808259494759894417}
   originalAttributes:
-    maxHealth: 5
-    maxSanity: 3
-    attackSpeed: 0
-    speed: 4
+    maxHealthIncrease: 0
+    maxSanityIncrease: 0
+    attackSpeedIncrease: 0
+    speedIncrease: 0
     damageIncrease: 0
     sanityDamageIncrease: 0
     exp: 1
   weapon: {fileID: 7161228098851268549}
   isBinded: 0
-  speed: 0
-  attackSpeed: 0
-  maxHealth: 0
-  maxSanity: 0
+  speedIncrease: 0
+  attackSpeedIncrease: 0
+  maxHealthIncrease: 0
+  maxSanityIncrease: 0
   damageIncrease: 0
   sanityDamageIncrease: 0
   exp: 0

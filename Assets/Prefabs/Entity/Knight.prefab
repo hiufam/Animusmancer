@@ -712,21 +712,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Knight
   findEnemyInterval: 0.1
   baseAttackSpeed: 0.5
+  baseSpeed: 3
+  baseMaxHealth: 8
+  baseSanity: 3
+  attackSpeedIncreaseFactor: 4
+  speedIncreaseFactor: 10
   attackRange: {fileID: 2307183133817794635}
   originalAttributes:
-    maxHealth: 10
-    maxSanity: 3
-    attackSpeed: 0
-    speed: 3
+    maxHealthIncrease: 0
+    maxSanityIncrease: 0
+    attackSpeedIncrease: 0
+    speedIncrease: 0
     damageIncrease: 0
     sanityDamageIncrease: 0
     exp: 1
   weapon: {fileID: 4126079314245550807}
   isBinded: 0
-  speed: 0
-  attackSpeed: 0
-  maxHealth: 0
-  maxSanity: 0
+  speedIncrease: 0
+  attackSpeedIncrease: 0
+  maxHealthIncrease: 0
+  maxSanityIncrease: 0
   damageIncrease: 0
   sanityDamageIncrease: 0
   exp: 0

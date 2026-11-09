@@ -200,27 +200,27 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
 
     switch (modifyType)
     {
-      case EntityFloatAddonModifyType.Health: 
+      case EntityFloatAddonModifyType.HealthIncrease: 
         modify = "Health";
         break;
 
-      case EntityFloatAddonModifyType.Sanity: 
+      case EntityFloatAddonModifyType.SanityIncrease: 
         modify = "Sanity";
         break;
 
-      case EntityFloatAddonModifyType.AttackSpeed: 
+      case EntityFloatAddonModifyType.AttackSpeedIncrease: 
         modify = "Attack Speed";
         break;
 
-      case EntityFloatAddonModifyType.Speed: 
+      case EntityFloatAddonModifyType.SpeedIncrease:
         modify = "Speed";
         break;
 
-      case EntityFloatAddonModifyType.Damage: 
+      case EntityFloatAddonModifyType.DamageIncrease: 
         modify = "Damage";
         break;
 
-      case EntityFloatAddonModifyType.SanityDamage: 
+      case EntityFloatAddonModifyType.SanityDamageIncrease: 
         modify = "Sanity Damage";
         break;
     }

@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 public enum EntityFloatAddonModifyType
 {
-  Health,
-  Sanity,
-  AttackSpeed,
-  Speed,
-  Damage,
-  SanityDamage,
+  HealthIncrease,
+  SanityIncrease,
+  AttackSpeedIncrease,
+  SpeedIncrease,
+  DamageIncrease,
+  SanityDamageIncrease,
 }
 
 [Serializable]

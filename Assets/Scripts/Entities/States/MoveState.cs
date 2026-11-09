@@ -65,7 +65,7 @@ public class MoveState : State
       return;
     } 
 
-    entity.moveVector = entity.speed * dir.normalized;
+    entity.moveVector = entity.GetSpeed() * dir.normalized;
     Vector2 targetPosition = rb.position + entity.moveVector * Time.fixedDeltaTime;
     rb.MovePosition(targetPosition);
 

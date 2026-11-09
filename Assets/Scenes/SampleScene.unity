@@ -1401,7 +1401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   spawnInterval: 1
   attributesUpdateInterval: 1
-  enableArcherSpawningAt: 20
+  enableArcherSpawningAt: 4
   enableKnightSpawningAt: 0
   originalKnightSpawnAttributes:
     spawnInterval: 1

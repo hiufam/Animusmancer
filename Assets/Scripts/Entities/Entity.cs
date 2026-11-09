@@ -13,10 +13,10 @@ public enum RoleType
 [Serializable]
 public struct OriginalAttributes
 {
-  public float maxHealth;
-  public float maxSanity;
-  public float attackSpeed;
-  public float speed;
+  public float maxHealthIncrease;
+  public float maxSanityIncrease;
+  public float attackSpeedIncrease;
+  public float speedIncrease;
   public float damageIncrease;
   public float sanityDamageIncrease;
   public float exp;
@@ -31,7 +31,11 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   [Header("Attributes")]
   public float findEnemyInterval = 1f;
   public float baseAttackSpeed = 0.5f;
-  public float attackSpeedIncreaseFactor = 2; // The smaller the faster I believe
+  public float baseSpeed = 1f;
+  public float baseMaxHealth = 5f;
+  public float baseSanity = 3f;
+  public float attackSpeedIncreaseFactor = 2f; // The smaller the faster I believe
+  public float speedIncreaseFactor = 2f;
   public AttackRange attackRange;
   public OriginalAttributes originalAttributes;
 
@@ -42,10 +46,10 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   
   [Header("Reading")]
   public bool isBinded = false;
-  public float speed = 1f;
-  public float attackSpeed = 1f;
-  public float maxHealth = 0f;
-  public float maxSanity = 0f;
+  public float speedIncrease = 1f;
+  public float attackSpeedIncrease = 1f;
+  public float maxHealthIncrease = 0f;
+  public float maxSanityIncrease = 0f;
   public float damageIncrease = 0f;
   public float sanityDamageIncrease = 0f;
   public float exp = 0f;
@@ -130,10 +134,10 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
   public virtual void InitializeAttributes()
   {
-    maxHealth = originalAttributes.maxHealth;
-    maxSanity = originalAttributes.maxSanity;
-    attackSpeed = originalAttributes.attackSpeed;
-    speed = originalAttributes.speed;
+    maxHealthIncrease = originalAttributes.maxHealthIncrease;
+    maxSanityIncrease = originalAttributes.maxSanityIncrease;
+    attackSpeedIncrease = originalAttributes.attackSpeedIncrease;
+    speedIncrease = originalAttributes.speedIncrease;
     damageIncrease = originalAttributes.damageIncrease;
     sanityDamageIncrease = originalAttributes.sanityDamageIncrease;
     exp = originalAttributes.exp;
@@ -147,8 +151,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
   public virtual void InitializeComponentsAttributes()
   {
-    healthComponent.SetMaxHealth(maxHealth);
-    sanityComponent.SetMaxSanity(maxSanity);
+    healthComponent.SetMaxHealth(baseMaxHealth + maxHealthIncrease);
+    sanityComponent.SetMaxSanity(baseSanity + maxSanityIncrease);
   }
 
   public virtual AddonTargetType[] GetAddonTags()
@@ -183,27 +187,27 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
       {
         switch (modifer.type)
         {
-          case EntityFloatAddonModifyType.Health: 
-            maxHealth += modifer.value;
+          case EntityFloatAddonModifyType.HealthIncrease: 
+            maxHealthIncrease += modifer.value;
             break;
 
-          case EntityFloatAddonModifyType.Sanity:
-            maxSanity += modifer.value;
+          case EntityFloatAddonModifyType.SanityIncrease:
+            maxSanityIncrease += modifer.value;
             break;
           
-          case EntityFloatAddonModifyType.AttackSpeed:
-            attackSpeed += modifer.value;
+          case EntityFloatAddonModifyType.AttackSpeedIncrease:
+            attackSpeedIncrease += modifer.value;
             break;
 
-          case EntityFloatAddonModifyType.Speed:
-            speed += modifer.value;
+          case EntityFloatAddonModifyType.SpeedIncrease:
+            speedIncrease += modifer.value;
             break;
 
-          case EntityFloatAddonModifyType.Damage:
+          case EntityFloatAddonModifyType.DamageIncrease:
             damageIncrease += modifer.value;
             break;
 
-          case EntityFloatAddonModifyType.SanityDamage:
+          case EntityFloatAddonModifyType.SanityDamageIncrease:
             sanityDamageIncrease += modifer.value;
             break;
         }
@@ -257,9 +261,14 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     this.attackPosition = attackPosition;
   }
 
+  public float GetSpeed()
+  {
+    return baseSpeed * (1 + speedIncrease / speedIncreaseFactor);
+  }
+
   public float GetAttackSpeed()
   {
-    return baseAttackSpeed * (attackSpeedIncreaseFactor / (attackSpeedIncreaseFactor + attackSpeed));
+    return baseAttackSpeed * (attackSpeedIncreaseFactor / (attackSpeedIncreaseFactor + attackSpeedIncrease));
   }
 
   public GameObject FindAttackTarget()
