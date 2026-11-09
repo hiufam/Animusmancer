@@ -56,7 +56,7 @@ public class AttackState : State
       if (elapsedTime >= currentAttackSpeed)
       {
         FlipObject(attackDir);
-        entity.Attack(attackDir, EndAttack);
+        entity.Attack(attackDir, entity.damageIncrease, entity.sanityDamageIncrease, OnEnd: EndAttack);
 
         currentAttackSpeed = entity.GetAttackSpeed();
         elapsedTime = 0f;

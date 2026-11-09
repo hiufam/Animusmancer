@@ -72,13 +72,13 @@ public class Knight : Entity
     return addonTargetTypes;
   }
 
-  public override void Attack(Vector2? initDir, Action OnEnd)
+  public override void Attack(Vector2? initDir, float increasedDamage, float increasedSanityDamage, Action OnEnd)
   {
     RotateArm(initDir);
 
     knightArm.Swing();
 
-    weapon.Use(initDir);
+    weapon.Use(initDir, increasedDamage, increasedSanityDamage);
     weapon.OnEndUse = OnEnd;
   }
 

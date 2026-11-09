@@ -6,6 +6,7 @@ public class Arrow : MonoBehaviour, IDestructable
 {
   [Header("Attributes")]
   public float damage = 1f;
+  public float increasedDamage = 0f;
 
   [Header("Objects")]
   public SpriteRenderer spriteRenderer;
@@ -23,7 +24,7 @@ public class Arrow : MonoBehaviour, IDestructable
   {
     if (collision.TryGetComponent(out HealthComponent healthComponent))
     {
-      healthComponent.AffectHealth(-damage);
+      healthComponent.AffectHealth(-damage - increasedDamage);
       Destroy(gameObject);
     }
   }

@@ -19,9 +19,9 @@ public class Sword : Weapon, ISword
     cl.enabled = false;
   }
 
-  public override void Use(Vector2? dir = null)
+  public override void Use(Vector2? dir = null, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
-    base.Use(dir);
+    base.Use(dir, increasedDamage, increasedSanityDamage);
     cl.enabled = true;
   }
 
@@ -42,7 +42,7 @@ public class Sword : Weapon, ISword
 
       if (collision.TryGetComponent(out HealthComponent healthComponent))
       {
-        healthComponent.AffectHealth(-naturalDamage);
+        healthComponent.AffectHealth(-naturalDamage - increasedDamage);
       }
 
       if (collision.TryGetComponent(out Rigidbody2D rb))

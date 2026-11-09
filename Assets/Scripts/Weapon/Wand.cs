@@ -7,9 +7,9 @@ public class Wand : Weapon
   [Header("Objects")]
   public MagicProjectile magicProjectilePrefab;
 
-  public override void Use(Vector2? dir)
+  public override void Use(Vector2? dir = null, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
-    base.Use();
+    base.Use(dir, increasedDamage, increasedSanityDamage);
 
     Vector2 spawnPos = projectileOrigin != null ? projectileOrigin.position : transform.position;
     MagicProjectile magicProjectile = Instantiate(magicProjectilePrefab, spawnPos, Quaternion.identity);

@@ -22,13 +22,13 @@ public class Bow : Weapon
     entityRoleComponent = GetComponent<EntityRoleComponent>();
   }
 
-  public override void Use(Vector2? dir = null)
+  public override void Use(Vector2? dir = null, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
-    base.Use(dir);
+    base.Use(dir, increasedDamage, increasedSanityDamage);
 
     if (dir != null)
     {
-      InitializeArrow(entityRoleComponent.type, dir.Value, strength, angle);
+      InitializeArrow(entityRoleComponent.type, dir.Value, strength, angle, increasedDamage);
     }
 
     EndUse();
@@ -72,9 +72,11 @@ public class Bow : Weapon
     }
   }
 
-  private void InitializeArrow(EntityType entityType, Vector2 direction, float strength, float angle)
+  private void InitializeArrow(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0)
   {
     Arrow arrow = Instantiate(arrowPrefab, transform.position, Quaternion.identity);
+    
+    arrow.increasedDamage = increasedDamage;
     arrow.Initialize(entityType, direction, strength, angle);
   }
 }

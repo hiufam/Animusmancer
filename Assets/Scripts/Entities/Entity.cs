@@ -216,7 +216,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   }
 
   // Use weapon
-  public abstract void Attack(Vector2? dir = null, Action OnEnd = null);
+  public abstract void Attack(Vector2? dir = null, float increasedDamage = 0, float increasedSanityDamage = 0, Action OnEnd = null);
   public abstract void ResetAttack();
   public abstract void StopAttack();
   public abstract void Destruct();

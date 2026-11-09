@@ -19,14 +19,14 @@ public class Archer : Entity
     }
   }
 
-  public override void Attack(Vector2? dir = null, Action OnEnd = null)
+  public override void Attack(Vector2? initDir, float increasedDamage, float increasedSanityDamage, Action OnEnd)
   {
     Vector2? value = PrepareWeapon(attackPosition);
-    Vector2? predictedDir = value != null ? value : dir; 
+    Vector2? predictedDir = value != null ? value : initDir; 
 
     RotateArm(predictedDir);
 
-    weapon.Use(predictedDir);
+    weapon.Use(predictedDir, increasedDamage, increasedSanityDamage);
     weapon.OnEndUse = OnEnd;
   }
 
