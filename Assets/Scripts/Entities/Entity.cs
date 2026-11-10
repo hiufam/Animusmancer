@@ -352,6 +352,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     InitializeAddons(GetAddons());
     InitializeComponentsAttributes();
 
+    sanityComponent.ResetSanity();
     roleComponent.ChangeRole(type);
     attackRange.ChangeRole(type);
     weaponRoleComponent.ChangeRole(type, changeObjectLayer: false);
