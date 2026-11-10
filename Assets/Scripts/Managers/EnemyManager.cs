@@ -24,10 +24,12 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
   public float enableKnightSpawningAt = 0;
   public float enableArcherSpawningAt = 5;
   public float enableBomberSpawningAt = 1;
+  public float enableWizardSpawningAt = 1;
 
   public SpawnAttributes originalKnightSpawnAttributes;
   public SpawnAttributes originalArcherSpawnAttributes;
   public SpawnAttributes originalBomberSpawnAttributes;
+  public SpawnAttributes originalWizardSpawnAttributes;
 
   [Header("Objects")]
   public RectTransform spawnRect;
@@ -36,14 +38,17 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
   public SpawnAttributes newKnightSpawnAttributes;
   public SpawnAttributes newArcherSpawnAttributes;
   public SpawnAttributes newBomberSpawnAttributes;
+  public SpawnAttributes newWizardSpawnAttributes;
   public Addon[] addons = new Addon[0];
   public bool IsArcherSpawningEnabled() => ExperienceManager.Instance.currentLevel >= enableArcherSpawningAt;
   public bool IsKnightSpawningEnabled() => ExperienceManager.Instance.currentLevel >= enableKnightSpawningAt;
   public bool IsBomberSpawningEnabled() => ExperienceManager.Instance.currentLevel >= enableBomberSpawningAt;
+  public bool IsWizardSpawningEnabled() => ExperienceManager.Instance.currentLevel >= enableWizardSpawningAt;
 
   private Coroutine spawnKnightRoutine;
   private Coroutine spawnArcherRoutine;
   private Coroutine spawnBomberRoutine;
+  private Coroutine spawnWizardRoutine;
 
   public static EnemyManager Instance;
 
@@ -76,6 +81,7 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
     StartSpawnKnight();
     StartSpawnArcher();
     StartSpawnBomber();
+    StartSpawnWizard();
   }
 
   private void StopSpawner()
@@ -83,6 +89,7 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
     StopSpawnKnight();
     StopSpawnArcher();
     StopSpawnBomber();
+    StopSpawnWizard();
   }
 
   private IEnumerator Spawn(SpawnAttributes spawnAttributes, Func<bool> IsEnabled, Action spawn)
@@ -148,6 +155,20 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
     }
   }
 
+  private void StartSpawnWizard()
+  {
+    spawnWizardRoutine = StartCoroutine(Spawn(newWizardSpawnAttributes, IsWizardSpawningEnabled, GetWizard));
+  }
+
+  private void StopSpawnWizard()
+  {
+    if (spawnWizardRoutine != null)
+    {
+      StopCoroutine(spawnWizardRoutine);
+    }
+  }
+
+
   private void GetBomber()
   {
     Bomber bomber = BombersPool.Instance.pool.Get();
@@ -164,6 +185,12 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
   {
     Archer archer = ArchersPool.Instance.pool.Get();
     archer.Initialize(PickSpawnPosition());    
+  }
+
+  private void GetWizard()
+  {
+    Wizard wizard = WizardPool.Instance.pool.Get();
+    wizard.Initialize(PickSpawnPosition());    
   }
   
   private Vector2 PickSpawnPosition()
@@ -232,8 +259,9 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
   private void ResetAttributes()
   {
     newKnightSpawnAttributes = originalKnightSpawnAttributes.ShallowCopy();
-    newArcherSpawnAttributes = originalKnightSpawnAttributes.ShallowCopy();
+    newArcherSpawnAttributes = originalArcherSpawnAttributes.ShallowCopy();
     newBomberSpawnAttributes = originalBomberSpawnAttributes.ShallowCopy();
+    newWizardSpawnAttributes = originalWizardSpawnAttributes.ShallowCopy();
   }
 
   private Addon[] GetAddons()

@@ -9,6 +9,7 @@ public enum RoleType
   Knight,
   Archer,
   Bomber,
+  Wizard,
 }
 
 [Serializable]

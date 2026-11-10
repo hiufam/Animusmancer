@@ -15,6 +15,7 @@ public class EntityRoleComponent : MonoBehaviour
 
   [Header("Objects")]
   public Collider2D attackCollider;
+  public Collider2D impactCollider;
   public SpriteRenderer spriteRenderer;
 
   [Header("Reading")]
@@ -67,6 +68,12 @@ public class EntityRoleComponent : MonoBehaviour
     {
       attackCollider.includeLayers = oppositeLayer;
       attackCollider.excludeLayers = ~oppositeLayer;
+    }
+
+    if (impactCollider != null)
+    {
+      impactCollider.includeLayers = oppositeLayer;
+      impactCollider.excludeLayers = ~oppositeLayer;
     }
   }
 }

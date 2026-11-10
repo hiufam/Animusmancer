@@ -2,22 +2,22 @@ using UnityEngine;
 
 public class MagicProjectile : Projectile
 {
-  [Header("Attributes")]
-  public float speed = 10f;
-  public Vector2 dir = Vector2.zero;
+  [Header("Magic Attributes")]
+  public float initalSpeed = 10f;
 
   public void FixedUpdate()
   {
-    Move(dir);
+    Move(direction);
   }
 
-  public void Init(Vector2 dir)
+  public void Init(Vector2 direction)
   {
-    this.dir = dir;
+    this.direction = direction;
+    this.speed = initalSpeed;
   }
 
-  private void Move(Vector2 dir)
+  private void Move(Vector2 direction)
   {
-    transform.position = speed * Time.fixedDeltaTime * dir + (Vector2)transform.position; 
+    transform.position = speed * Time.fixedDeltaTime * direction + (Vector2)transform.position; 
   }
 }

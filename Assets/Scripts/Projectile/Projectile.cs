@@ -4,11 +4,18 @@ using UnityEngine;
 public abstract class Projectile : MonoBehaviour, IDestructable
 {
   [Header("Attributes")]
+  public bool dealImpactDamage = true;
   public float lifeSpan = 2f;
   public float sanityDamage = 0f;
   public float naturalDamage = 0f;
+  public float increasedDamage = 0f;
+  public float increasedSanityDamage = 0f;
 
-  private Collider2D cl;
+  [Header("Reading")]
+  public float speed = 0f;
+  public Vector2 direction = Vector2.zero;
+
+  protected Collider2D cl;
 
   private LayerMask friendlyMask;
   private LayerMask enemyMask;
@@ -23,7 +30,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
 
   private void Start()
   {
-    SetRole();
+    // SetRole();
     StartDecay();
   }
 
@@ -41,7 +48,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
     }
   }
 
-  public void Destruct()
+  public virtual void Destruct()
   {
     Destroy(gameObject);
   }
@@ -50,8 +57,11 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   {
     GameObject go = collision.gameObject;
 
-    DealSanityDamage(go);
-    DealDamage(go);
+    if (dealImpactDamage)
+    {
+      DealSanityDamage(go);
+      DealDamage(go);
+    }
 
     Destruct();
   }
@@ -71,7 +81,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   {
     if (gameObject.TryGetComponent(out SanityComponent sanityComponent))
     {
-      sanityComponent.AffectSanity(-sanityDamage);
+      sanityComponent.AffectSanity(-(sanityDamage + increasedSanityDamage));
     }
   }
 
@@ -79,7 +89,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   {
     if (gameObject.TryGetComponent(out HealthComponent healthComponent))
     {
-      healthComponent.AffectHealth(-naturalDamage);
+      healthComponent.AffectHealth(-(naturalDamage + increasedDamage));
     }
   }
 }

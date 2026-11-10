@@ -248,6 +248,7 @@ MonoBehaviour:
   enemySprite: {fileID: 3879531561910559560, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   friendlySprite: {fileID: 3879531561910559560, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   attackCollider: {fileID: 3299206141075905352}
+  impactCollider: {fileID: 4513404410080096110}
   spriteRenderer: {fileID: 5882019724522682992}
   type: 0
 --- !u!114 &8033499264011358526
@@ -262,7 +263,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b60dbfee3fa781f439a1536430c55ac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bomb
-  damage: 1
+  dealImpactDamage: 0
+  lifeSpan: 5
+  sanityDamage: 0
+  naturalDamage: 1
   increasedDamage: 0
   knockbackForce: 500
   debrisParticles: {fileID: 6802837730232427229, guid: 1a0b69d11d2b66647a411c77c9547c93, type: 3}

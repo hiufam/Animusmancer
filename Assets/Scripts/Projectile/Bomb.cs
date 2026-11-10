@@ -2,11 +2,9 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Bomb : MonoBehaviour, IDestructable
+public class Bomb : Projectile
 {
-  [Header("Attributes")]
-  public float damage = 1f;
-  public float increasedDamage = 0f;
+  [Header("Bomb Attributes")]
   public float knockbackForce = 450f;
 
   [Header("Particles")]
@@ -19,15 +17,11 @@ public class Bomb : MonoBehaviour, IDestructable
   public ProjectileComponent projectileComponent;
   public EntityRoleComponent entityRoleComponent;
 
-  private Collider2D cl;
-
-  private void Awake()
-  {
-    cl = GetComponent<Collider2D>();
-  }
-
   public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle)
   {
+    this.direction = direction;
+    this.speed = strength;
+
     attackRange.Initialize(this);
     projectileComponent.Initialize(direction, strength, angle);
 
@@ -69,7 +63,7 @@ public class Bomb : MonoBehaviour, IDestructable
     debrisParticles.SpawnDebrisParcticles(transform.position);
   }
 
-  public void Destruct()
+  public override void Destruct()
   {
     SpawnExplosionParticles();
     SpawnDebrisParticles();

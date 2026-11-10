@@ -154,7 +154,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3d867a09e7ad8a45bc4df73f7a7c26b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arrow
-  damage: 1
+  lifeSpan: 5
+  sanityDamage: 0
+  naturalDamage: 1
   increasedDamage: 0
   spriteRenderer: {fileID: 199651210196777564}
   projectileComponent: {fileID: 2554727538975331889}

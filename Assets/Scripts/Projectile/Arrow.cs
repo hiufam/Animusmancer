@@ -2,35 +2,18 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Arrow : MonoBehaviour, IDestructable
+public class Arrow : Projectile
 {
-  [Header("Attributes")]
-  public float damage = 1f;
-  public float increasedDamage = 0f;
-
   [Header("Objects")]
   public SpriteRenderer spriteRenderer;
   public ProjectileComponent projectileComponent;
   public EntityRoleComponent entityRoleComponent;
 
-  private Collider2D cl;
-
-  private void Awake()
-  {
-    cl = GetComponent<Collider2D>();
-  }
-
-  private void OnTriggerEnter2D(Collider2D collision)
-  {
-    if (collision.TryGetComponent(out HealthComponent healthComponent))
-    {
-      healthComponent.AffectHealth(-damage - increasedDamage);
-      Destroy(gameObject);
-    }
-  }
-
   public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle)
   {
+    this.direction = direction;
+    this.speed = strength;
+
     projectileComponent.Initialize(direction, strength, angle);
     entityRoleComponent.ChangeRole(entityType);
   }
@@ -58,7 +41,7 @@ public class Arrow : MonoBehaviour, IDestructable
     ));
   }
 
-  public void Destruct()
+  public override void Destruct()
   {
     Destroy(gameObject);
   }

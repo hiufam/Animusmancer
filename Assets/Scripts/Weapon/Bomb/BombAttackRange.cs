@@ -19,7 +19,7 @@ public class BombAttackRange : MonoBehaviour
   {
     if (collision.TryGetComponent(out HealthComponent healthComponent))
     {
-      healthComponent.AffectHealth(-bomb.damage - bomb.increasedDamage);
+      healthComponent.AffectHealth(-(bomb.naturalDamage - bomb.increasedDamage));
       bomb.Destruct();
     }
 
