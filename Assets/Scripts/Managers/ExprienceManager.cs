@@ -24,7 +24,7 @@ public class ExperienceManager : MonoBehaviour
   public float fullWidth;
   public float TargetWidth => fullWidth * exp / GetExpRequirement();
 
-  public Action OnLevelup;
+  public Action<int> OnLevelup;
 
   private void Awake()
   {
@@ -62,6 +62,6 @@ public class ExperienceManager : MonoBehaviour
   public void LevelUp()
   {
     currentLevel += 1;
-    OnLevelup?.Invoke();
+    OnLevelup?.Invoke(currentLevel);
   }
 }

@@ -58,8 +58,10 @@ public class AddonsManager : MonoBehaviour
     ExperienceManager.Instance.OnLevelup += GeneratePlaques;
   }
 
-  public void GeneratePlaques()
+  public void GeneratePlaques(int level)
   {
+    if (level % 2 == 0) return;
+
     GetRandomAddons();
     ShowPlaques();
   }
