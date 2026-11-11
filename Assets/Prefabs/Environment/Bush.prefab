@@ -144,3 +144,10 @@ MonoBehaviour:
   sprites:
   - {fileID: 8991289852124941799, guid: 7ac6e780d1e22c74da3cb9019a0d32ea, type: 3}
   - {fileID: -3786442275583749676, guid: 5f2b8d3b4e9128c4199cb68927791a20, type: 3}
+  contactIntensity:
+    x: 0.2
+    y: 0.6
+  contactMagnitude:
+    x: 1
+    y: 1.5
+  recovery: 0.4
