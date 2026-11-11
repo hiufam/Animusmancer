@@ -50,6 +50,26 @@ public class Archer : Entity
       ExperienceManager.Instance.GainExp(exp);
     }
   }
+  public override AddonTargetType[] GetAddonTags()
+  {
+    AddonTargetType[] entityAddonTargetTypes =  base.GetAddonTags();
+    AddonTargetType[] addonTargetTypes = new AddonTargetType[2];
+    
+    switch (EType)
+    {
+      case EntityType.Enemy:
+        addonTargetTypes[0] = AddonTargetType.EnemyArcher;
+        break;
+
+      case EntityType.Friendly:
+        addonTargetTypes[0] = AddonTargetType.FriendlyArcher;
+        break;
+    }
+
+    addonTargetTypes[1] = entityAddonTargetTypes[0];
+    
+    return addonTargetTypes;
+  }
 
     private void RotateArm(Vector2? initDir = null, float offset = -30f)
   {

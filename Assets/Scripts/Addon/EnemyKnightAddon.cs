@@ -8,4 +8,8 @@ public class EnemyKnightAddon : EntityFloatAddon
   public override AddonTargetType AddonTargetType => AddonTargetType.EnemyKnight;
   public List<KnightFloatModifer> knightFloatModifers;
 
+  public override bool IsEnabled()
+  {
+    return EnemyManager.Instance.IsKnightSpawningEnabled();
+  }
 }

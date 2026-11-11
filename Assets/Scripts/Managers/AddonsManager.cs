@@ -58,9 +58,26 @@ public class AddonsManager : MonoBehaviour
     ExperienceManager.Instance.OnLevelup += GeneratePlaques;
   }
 
+  public Addon[] GetAddonsByTags(AddonTargetType[] tags)
+  {
+    List<Addon> addons = new();
+    
+    foreach (var tag in tags)
+    {
+      List<Addon> subAddons = GetAddons(tag);
+      if (subAddons == null) continue;
+      foreach (var item in subAddons)
+      {
+        addons.Add(item);
+      }
+    }
+    Addon[] arr = addons.ToArray();
+    return arr;
+  }
+
   public void GeneratePlaques(int level)
   {
-    if (level % 2 == 0) return;
+    // if (level % 2 == 0) return;
 
     GetRandomAddons();
     ShowPlaques();
@@ -302,8 +319,10 @@ public class AddonsManager : MonoBehaviour
   {
     LoadAddon(AddonTargetType.Enemy, "Enemy");
     LoadAddon(AddonTargetType.EnemyKnight, "Enemy Knight");
+    LoadAddon(AddonTargetType.EnemyArcher, "Enemy Archer");
     LoadAddon(AddonTargetType.Friendly, "Friendly");
     LoadAddon(AddonTargetType.FriendlyKnight, "Friendly Knight");
+    LoadAddon(AddonTargetType.FriendlyArcher, "Friendly Archer");
     LoadAddon(AddonTargetType.Spawner, "Spawner");
   }
 }

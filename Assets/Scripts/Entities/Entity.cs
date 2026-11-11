@@ -373,21 +373,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   private Addon[] GetAddons()
   {
     AddonTargetType[] tags = GetAddonTags();
-    List<Addon> addons = new();
-    
-    foreach (var tag in tags)
-    {
-      List<Addon> subAddons = AddonsManager.Instance.GetAddons(tag);
-      if (subAddons == null) continue;
-      foreach (var item in subAddons)
-      {
-        addons.Add(item);
-      }
-    }
-    Addon[] arr = addons.ToArray();
-    this.addons = arr;
-
-    return arr;
+    addons =  AddonsManager.Instance.GetAddonsByTags(tags);
+    return addons;
   }
 
   private void DebugCheckState(State state)

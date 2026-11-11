@@ -135,7 +135,7 @@ public class Knight : Entity
         {
           case KnightFloatAddonModifyType.leaderChance:
             leaderChance += modier.value;
-            break;          
+            break;
         }
       });
     }
