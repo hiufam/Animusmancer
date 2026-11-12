@@ -17,10 +17,11 @@ public class BombAttackRange : MonoBehaviour
 
   private void OnTriggerEnter2D(Collider2D collision)
   {
+    if (!gameObject.activeSelf) return;
+
     if (collision.TryGetComponent(out HealthComponent healthComponent))
     {
-      healthComponent.AffectHealth(-(bomb.naturalDamage - bomb.increasedDamage));
-      bomb.Destruct();
+      healthComponent.AffectHealth(-(bomb.naturalDamage + bomb.increasedDamage));
     }
 
     if (collision.TryGetComponent(out Rigidbody2D rb))

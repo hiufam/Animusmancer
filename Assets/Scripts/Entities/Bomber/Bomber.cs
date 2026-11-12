@@ -49,6 +49,27 @@ public class Bomber : Entity
     }
   }
 
+  public override AddonTargetType[] GetAddonTags()
+  {
+    AddonTargetType[] entityAddonTargetTypes =  base.GetAddonTags();
+    AddonTargetType[] addonTargetTypes = new AddonTargetType[2];
+    
+    switch (EType)
+    {
+      case EntityType.Enemy:
+        addonTargetTypes[0] = AddonTargetType.EnemyBomber;
+        break;
+
+      case EntityType.Friendly:
+        addonTargetTypes[0] = AddonTargetType.FriendlyBomber;
+        break;
+    }
+
+    addonTargetTypes[1] = entityAddonTargetTypes[0];
+    
+    return addonTargetTypes;
+  }
+
     private void RotateArm(Vector2? initDir = null, float offset = -30f)
   {
     if (initDir == null && attackTarget == null) return;

@@ -55,6 +55,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
 
   private void OnTriggerEnter2D(Collider2D collision)
   {
+    if (!gameObject.activeSelf) return;
     GameObject go = collision.gameObject;
 
     if (dealImpactDamage)

@@ -23,6 +23,8 @@ public enum AddonTargetType
   FriendlyKnight,
   EnemyArcher,
   FriendlyArcher,
+  EnemyBomber,
+  FriendlyBomber,
 }
 
 public abstract class Addon : ScriptableObject

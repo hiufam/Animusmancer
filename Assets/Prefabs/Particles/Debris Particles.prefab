@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebrisParticles
   explosionDebrisPrefab: {fileID: 5606158602813459048, guid: 1df3096961363724c8957c669b6d20ba, type: 3}
   radius: 2
-  amount: 4
+  amount: 3
   force:
     x: 3
     y: 4
