@@ -14,18 +14,26 @@ public class Bomb : Projectile
   [Header("Objects")]
   public BombAttackRange attackRange;
   public SpriteRenderer spriteRenderer;
+  public SpriteRenderer actualSpriteRenderer;
   public ProjectileComponent projectileComponent;
   public EntityRoleComponent entityRoleComponent;
 
+  [Header("Bomb Reading")]
+  public bool exploded = false;
+
+  private Color transparent = new Color(255, 255, 255, 0);
+
   public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle)
   {
+    this.exploded = false;
     this.direction = direction;
     this.speed = strength;
 
     attackRange.Initialize(this);
-    projectileComponent.Initialize(direction, strength, angle);
+    attackRange.DisableCollider();
 
-    entityRoleComponent.ChangeRole(entityType);    
+    projectileComponent.Initialize(direction, strength, angle);
+    entityRoleComponent.ChangeRole(entityType);
   }
 
   public float GetDownForce()
@@ -36,21 +44,23 @@ public class Bomb : Projectile
   public void EnableCollider()
   {
     cl.enabled = true;
-    attackRange.EnableCollider();
   }
 
   public void DisableCollider()
   {
     cl.enabled = false;
-    attackRange.DisableCollider();
   }
 
-  public void Fade()
+  public void ShowSprite()
   {
-    StartCoroutine(Decay(
-      OnDecayStep: SetAlpha,
-      OnEnd: Destruct
-    ));
+    spriteRenderer.color = Color.white;
+    actualSpriteRenderer.color = Color.white;
+  }
+
+  public void HideSprite()
+  {
+    spriteRenderer.color = transparent;
+    actualSpriteRenderer.color = transparent;
   }
 
   public void SpawnExplosionParticles()
@@ -65,30 +75,21 @@ public class Bomb : Projectile
 
   public override void Destruct()
   {
+    if (exploded) return;
+
+    exploded = true;
+    attackRange.EnableCollider();
+
+    HideSprite();
     SpawnExplosionParticles();
     SpawnDebrisParticles();
-    Destroy(gameObject);
+
+    StartCoroutine(Deplay(action: () => Destroy(gameObject)));
   }
 
-  private void SetAlpha(float alpha)
+  private IEnumerator Deplay(float delay = 0.1f, Action action = null)
   {
-    Color color = spriteRenderer.color;
-    color.a = alpha;
-    spriteRenderer.color = color;
-  }
-
-  private IEnumerator Decay(float decayTime = 2f, Action<float> OnDecayStep = null, Action OnEnd = null)
-  {
-    float elapsedTime = 0f;
-
-    while (elapsedTime < decayTime)
-    {
-      elapsedTime = Mathf.Min(elapsedTime + Time.deltaTime, decayTime);
-
-      OnDecayStep?.Invoke((decayTime - elapsedTime) / decayTime);
-      yield return null;
-    }
-
-    OnEnd?.Invoke();
+    yield return new WaitForSeconds(delay);
+    action?.Invoke();
   }
 }

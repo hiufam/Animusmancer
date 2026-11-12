@@ -10,11 +10,6 @@ public class BombAttackRange : MonoBehaviour
     cl = GetComponent<CircleCollider2D>();
   }
 
-  private void Start()
-  {
-    EnableCollider();
-  }
-
   private void OnTriggerEnter2D(Collider2D collision)
   {
     if (!gameObject.activeSelf) return;
@@ -27,6 +22,13 @@ public class BombAttackRange : MonoBehaviour
     if (collision.TryGetComponent(out Rigidbody2D rb))
     {
       Vector2 dir = (collision.transform.position - transform.position).normalized;
+      if (dir == Vector2.zero)
+      {
+        float x = UnityEngine.Random.Range(-1, 1);
+        float y = UnityEngine.Random.Range(-1, 1);
+      
+        dir = new Vector2(x, y).normalized;
+      }
       rb.AddForce(dir * bomb.knockbackForce);
     }
   }
