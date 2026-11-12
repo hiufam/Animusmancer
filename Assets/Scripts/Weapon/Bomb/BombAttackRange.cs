@@ -24,8 +24,8 @@ public class BombAttackRange : MonoBehaviour
       Vector2 dir = (collision.transform.position - transform.position).normalized;
       if (dir == Vector2.zero)
       {
-        float x = UnityEngine.Random.Range(-1, 1);
-        float y = UnityEngine.Random.Range(-1, 1);
+        float x = UnityEngine.Random.Range(-1f, 1f);
+        float y = UnityEngine.Random.Range(-1f, 1f);
       
         dir = new Vector2(x, y).normalized;
       }
