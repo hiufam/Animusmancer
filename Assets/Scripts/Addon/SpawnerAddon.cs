@@ -40,6 +40,13 @@ public class SpawnerAddon : Addon
       {
         return false;     
       }
+
+      if (!EnemyManager.Instance.IsKnightSpawningEnabled() && (
+        modifier.type == SpawnerFloatAddonModifyType.KnightsSpawnCount || 
+        modifier.type == SpawnerFloatAddonModifyType.KnightSpawnrate))
+      {
+        return false;     
+      }
     }
 
     return true;
