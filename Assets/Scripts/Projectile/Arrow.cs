@@ -9,10 +9,12 @@ public class Arrow : Projectile
   public ProjectileComponent projectileComponent;
   public EntityRoleComponent entityRoleComponent;
 
-  public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle)
+  public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
     this.direction = direction;
     this.speed = strength;
+    this.increasedDamage = increasedDamage;
+    this.increasedSanityDamage = increasedSanityDamage;
 
     projectileComponent.Initialize(direction, strength, angle);
     entityRoleComponent.ChangeRole(entityType);

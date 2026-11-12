@@ -14,10 +14,12 @@ public class StaffProjectile : Projectile
     Move(direction);
   }
 
-  public void Initialize(EntityType entityType, Vector2 direction)
+  public void Initialize(EntityType entityType, Vector2 direction, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
     this.direction = direction;
     this.speed = initalSpeed;
+    this.increasedDamage = increasedDamage;
+    this.increasedSanityDamage = increasedSanityDamage;
 
     entityRoleComponent.ChangeRole(entityType);
   }

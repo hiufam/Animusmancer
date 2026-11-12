@@ -321,10 +321,12 @@ public class AddonsManager : MonoBehaviour
     LoadAddon(AddonTargetType.EnemyKnight, "Enemy Knight");
     LoadAddon(AddonTargetType.EnemyArcher, "Enemy Archer");
     LoadAddon(AddonTargetType.EnemyBomber, "Enemy Bomber");
+    LoadAddon(AddonTargetType.EnemyWizard, "Enemy Wizard");
     LoadAddon(AddonTargetType.Friendly, "Friendly");
     LoadAddon(AddonTargetType.FriendlyKnight, "Friendly Knight");
     LoadAddon(AddonTargetType.FriendlyArcher, "Friendly Archer");
     LoadAddon(AddonTargetType.FriendlyBomber, "Friendly Bomber");
+    LoadAddon(AddonTargetType.FriendlyWizard, "Friendly Wizard");
     LoadAddon(AddonTargetType.Spawner, "Spawner");
   }
 }

@@ -20,7 +20,7 @@ public class Staff : Weapon
 
     if (dir != null)
     {
-      InitializeStaffProjectile(entityRoleComponent.type, dir.Value);
+      InitializeStaffProjectile(entityRoleComponent.type, dir.Value, increasedDamage, increasedSanityDamage);
     }
 
     EndUse();
@@ -31,10 +31,9 @@ public class Staff : Weapon
     base.EndUse();
   }
 
-  private void InitializeStaffProjectile(EntityType entityType, Vector2 direction)
+  private void InitializeStaffProjectile(EntityType entityType, Vector2 direction, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
     StaffProjectile staffProjectile = Instantiate(staffProjectilePrefab, transform.position, Quaternion.identity);
-    
-    staffProjectile.Initialize(entityType, direction);
+    staffProjectile.Initialize(entityType, direction, increasedDamage, increasedSanityDamage);
   }
 }

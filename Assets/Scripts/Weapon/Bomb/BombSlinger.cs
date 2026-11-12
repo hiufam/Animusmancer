@@ -27,7 +27,7 @@ public class BombSlinger : Weapon
 
     if (dir != null)
     {
-      InitializeBomb(entityRoleComponent.type, dir.Value, strength, angle, increasedDamage);
+      InitializeBomb(entityRoleComponent.type, dir.Value, strength, angle, increasedDamage, increasedSanityDamage);
     }
 
     EndUse();
@@ -71,11 +71,9 @@ public class BombSlinger : Weapon
     }
   }
 
-  private void InitializeBomb(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0)
+  private void InitializeBomb(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
-    Bomb arrow = Instantiate(bombPrefab, transform.position, Quaternion.identity);
-    
-    arrow.increasedDamage = increasedDamage;
-    arrow.Initialize(entityType, direction, strength, angle);
+    Bomb arrow = Instantiate(bombPrefab, transform.position, Quaternion.identity);    
+    arrow.Initialize(entityType, direction, strength, angle, increasedDamage, increasedSanityDamage);
   }
 }

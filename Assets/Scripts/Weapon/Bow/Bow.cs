@@ -28,7 +28,7 @@ public class Bow : Weapon
 
     if (dir != null)
     {
-      InitializeArrow(entityRoleComponent.type, dir.Value, strength, angle, increasedDamage);
+      InitializeArrow(entityRoleComponent.type, dir.Value, strength, angle, increasedDamage, increasedSanityDamage);
     }
 
     EndUse();
@@ -72,11 +72,9 @@ public class Bow : Weapon
     }
   }
 
-  private void InitializeArrow(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0)
+  private void InitializeArrow(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
     Arrow arrow = Instantiate(arrowPrefab, transform.position, Quaternion.identity);
-    
-    arrow.increasedDamage = increasedDamage;
-    arrow.Initialize(entityType, direction, strength, angle);
+    arrow.Initialize(entityType, direction, strength, angle, increasedDamage, increasedSanityDamage);
   }
 }

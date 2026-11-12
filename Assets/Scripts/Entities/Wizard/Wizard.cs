@@ -21,12 +21,8 @@ public class Wizard : Entity
 
   public override void Attack(Vector2? initDir, float increasedDamage, float increasedSanityDamage, Action OnEnd)
   {
-    Vector2? value = PrepareWeapon(attackPosition);
-    Vector2? predictedDir = value != null ? value : initDir; 
-
     // RotateArm(predictedDir);
-
-    weapon.Use(predictedDir, increasedDamage, increasedSanityDamage);
+    weapon.Use(initDir, increasedSanityDamage: increasedSanityDamage);
     weapon.OnEndUse = OnEnd;
   }
 
@@ -51,6 +47,27 @@ public class Wizard : Entity
     }
   }
 
+  public override AddonTargetType[] GetAddonTags()
+  {
+    AddonTargetType[] entityAddonTargetTypes =  base.GetAddonTags();
+    AddonTargetType[] addonTargetTypes = new AddonTargetType[2];
+    
+    switch (EType)
+    {
+      case EntityType.Enemy:
+        addonTargetTypes[0] = AddonTargetType.EnemyWizard;
+        break;
+
+      case EntityType.Friendly:
+        addonTargetTypes[0] = AddonTargetType.FriendlyWizard;
+        break;
+    }
+
+    addonTargetTypes[1] = entityAddonTargetTypes[0];
+    
+    return addonTargetTypes;
+  }
+
     private void RotateArm(Vector2? initDir = null, float offset = -30f)
   {
     if (initDir == null && attackTarget == null) return;
@@ -60,18 +77,5 @@ public class Wizard : Entity
       Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + offset + 180 : 
       Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - offset;
     elbow.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
-  }
-
-  private Vector2? PrepareWeapon(Vector2? attackPosition)
-  {
-    if (weapon.WType != WeaponType.Bow || attackPosition == null) return null;
-    if (attackTarget != null && attackTarget.TryGetComponent(out Entity entity))
-    {
-      return ((Bow)weapon).Prepare(attackPosition.Value, predictedTime: 0.5f, entity);
-    }
-    else
-    {
-      return ((Bow)weapon).Prepare(attackPosition.Value);      
-    }
   }
 }

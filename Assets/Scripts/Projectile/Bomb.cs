@@ -23,11 +23,13 @@ public class Bomb : Projectile
 
   private Color transparent = new Color(255, 255, 255, 0);
 
-  public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle)
+  public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
     this.exploded = false;
     this.direction = direction;
     this.speed = strength;
+    this.increasedDamage = increasedDamage;
+    this.increasedSanityDamage = increasedSanityDamage;
 
     attackRange.Initialize(this);
     attackRange.DisableCollider();

@@ -189,6 +189,10 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
         target = "Enemy Bombers";
         break;
 
+      case AddonTargetType.EnemyWizard: 
+        target = "Enemy Wizard";
+        break;
+
       case AddonTargetType.Friendly: 
         target = "All Friendlies";
         break;
@@ -203,6 +207,10 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
 
       case AddonTargetType.FriendlyBomber: 
         target = "Friendly Bombers";
+        break;
+
+      case AddonTargetType.FriendlyWizard: 
+        target = "Friendly Wizard";
         break;
     }
 
