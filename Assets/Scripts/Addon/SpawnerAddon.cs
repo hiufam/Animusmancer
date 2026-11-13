@@ -7,11 +7,15 @@ using UnityEngine.Events;
 public enum SpawnerFloatAddonModifyType
 {
   EnemiesSpawnCount,
-  KnightsSpawnCount,
-  ArchersSpawnCount,
   EnemySpawnrate,
-  ArcherSpawnrate,
+  KnightsSpawnCount,
   KnightSpawnrate,
+  ArchersSpawnCount,
+  ArcherSpawnrate,
+  BomberSpawnCount,
+  BomberSpawnRate,
+  WizardSpawnCount,
+  WizardSpawnRate,
 }
 
 [Serializable]
@@ -32,8 +36,15 @@ public class SpawnerAddon : Addon
   {
     for (int i = 0; i < spawnerFloatModifers.Count; i++)
     {
-      SpawnerFloatModifer modifier = spawnerFloatModifers[i];
-    
+      SpawnerFloatModifer modifier = spawnerFloatModifers[i];    
+
+      if (!EnemyManager.Instance.IsKnightSpawningEnabled() && (
+        modifier.type == SpawnerFloatAddonModifyType.KnightsSpawnCount || 
+        modifier.type == SpawnerFloatAddonModifyType.KnightSpawnrate))
+      {
+        return false;     
+      }
+
       if (!EnemyManager.Instance.IsArcherSpawningEnabled() && (
         modifier.type == SpawnerFloatAddonModifyType.ArchersSpawnCount || 
         modifier.type == SpawnerFloatAddonModifyType.ArcherSpawnrate))
@@ -41,9 +52,15 @@ public class SpawnerAddon : Addon
         return false;     
       }
 
-      if (!EnemyManager.Instance.IsKnightSpawningEnabled() && (
-        modifier.type == SpawnerFloatAddonModifyType.KnightsSpawnCount || 
-        modifier.type == SpawnerFloatAddonModifyType.KnightSpawnrate))
+      if (!EnemyManager.Instance.IsBomberSpawningEnabled() && (
+        modifier.type == SpawnerFloatAddonModifyType.BomberSpawnCount || 
+        modifier.type == SpawnerFloatAddonModifyType.BomberSpawnRate))
+      {
+        return false;     
+      }
+      if (!EnemyManager.Instance.IsWizardSpawningEnabled() && (
+        modifier.type == SpawnerFloatAddonModifyType.WizardSpawnCount || 
+        modifier.type == SpawnerFloatAddonModifyType.WizardSpawnRate))
       {
         return false;     
       }

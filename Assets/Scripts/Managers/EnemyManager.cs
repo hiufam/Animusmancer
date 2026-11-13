@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -297,6 +296,8 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
   {
     float knightSpawnIntervalIncreased = 0f;
     float archerSpawnIntervalIncreased = 0f;
+    float bomberSpawnIntervalIncreased = 0f;
+    float wizardSpawnIntervalIncreased = 0f;
 
     for (int i = 0; i < addons.Length; i++)
     {
@@ -318,6 +319,14 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
             newArcherSpawnAttributes.spawnCount += (int)modifer.value;
             break;          
 
+          case SpawnerFloatAddonModifyType.BomberSpawnCount: 
+            newBomberSpawnAttributes.spawnCount += (int)modifer.value;
+            break;       
+
+          case SpawnerFloatAddonModifyType.WizardSpawnCount: 
+            newWizardSpawnAttributes.spawnCount += (int)modifer.value;
+            break;       
+
           case SpawnerFloatAddonModifyType.KnightSpawnrate:
             knightSpawnIntervalIncreased += modifer.value;
             break;
@@ -325,12 +334,22 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
           case SpawnerFloatAddonModifyType.ArcherSpawnrate:
             archerSpawnIntervalIncreased += modifer.value;
             break;
+
+          case SpawnerFloatAddonModifyType.BomberSpawnRate:
+            bomberSpawnIntervalIncreased += modifer.value;
+            break;
+
+          case SpawnerFloatAddonModifyType.WizardSpawnRate:
+            wizardSpawnIntervalIncreased += modifer.value;
+            break;
         }
       });
     }
 
     newKnightSpawnAttributes.spawnInterval = GetSpawnInterval(newKnightSpawnAttributes.spawnInterval, knightSpawnIntervalIncreased);
     newArcherSpawnAttributes.spawnInterval = GetSpawnInterval(newArcherSpawnAttributes.spawnInterval, archerSpawnIntervalIncreased);
+    newBomberSpawnAttributes.spawnInterval = GetSpawnInterval(newBomberSpawnAttributes.spawnInterval, bomberSpawnIntervalIncreased);
+    newWizardSpawnAttributes.spawnInterval = GetSpawnInterval(newWizardSpawnAttributes.spawnInterval, wizardSpawnIntervalIncreased);
   }
 
   public float GetSpawnInterval(float basedValue, float increasedValue)

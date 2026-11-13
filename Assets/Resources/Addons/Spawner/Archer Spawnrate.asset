@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerAddon
   tier: 4
   spawnerFloatModifers:
-  - type: 4
+  - type: 5
     value: 1

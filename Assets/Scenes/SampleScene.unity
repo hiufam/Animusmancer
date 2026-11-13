@@ -13436,10 +13436,10 @@ MonoBehaviour:
   spawnInterval: 1
   spawnIntervalIncreaseFactor: 0.08
   attributesUpdateInterval: 1
-  enableKnightSpawningAt: 1
-  enableArcherSpawningAt: 1
-  enableBomberSpawningAt: 30
-  enableWizardSpawningAt: 30
+  enableKnightSpawningAt: 30
+  enableArcherSpawningAt: 30
+  enableBomberSpawningAt: 1
+  enableWizardSpawningAt: 1
   originalKnightSpawnAttributes:
     spawnInterval: 1
     spawnCount: 1
@@ -13447,10 +13447,10 @@ MonoBehaviour:
     spawnInterval: 1.2
     spawnCount: 1
   originalBomberSpawnAttributes:
-    spawnInterval: 1.3
+    spawnInterval: 1.5
     spawnCount: 1
   originalWizardSpawnAttributes:
-    spawnInterval: 1.4
+    spawnInterval: 2
     spawnCount: 1
   spawnRect: {fileID: 2124992823}
   newKnightSpawnAttributes:

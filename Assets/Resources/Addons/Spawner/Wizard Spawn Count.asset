@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e829445e15a7974da37e6b035b7376c, type: 3}
-  m_Name: Knight Spawn Count 1
+  m_Name: Wizard Spawn Count
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerAddon
   tier: 4
   spawnerFloatModifers:
-  - type: 1
+  - type: 8
     value: 1

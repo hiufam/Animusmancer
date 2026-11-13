@@ -86,7 +86,7 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
 
   private string ParseAddon(Addon addon)
   {
-    string description  = "";
+    string description = "";
 
     // Too lazy to refactor this shit. God prays it does not break
     switch (addon.AddonType)
@@ -133,25 +133,25 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
   private string ParseKnightFloatAddon(AddonTargetType targetType, KnightFloatAddonModifyType modifyType, float value)
   {
     string operationString = value >= 0 ? "Gain" : "Lose";
-    string opeartionIcon = value >= 0 ? "+" : "-"; 
+    string opeartionIcon = value >= 0 ? "+" : "-";
     string target = "";
     string modify = "";
     string formattedValue = value.ToString();
 
     switch (targetType)
     {
-      case AddonTargetType.EnemyKnight: 
+      case AddonTargetType.EnemyKnight:
         target = "Enemy Knights";
         break;
 
-      case AddonTargetType.FriendlyKnight: 
+      case AddonTargetType.FriendlyKnight:
         target = "Friendly Knights";
         break;
     }
 
     switch (modifyType)
     {
-      case KnightFloatAddonModifyType.leaderChance: 
+      case KnightFloatAddonModifyType.leaderChance:
         modify = "Leader Chance";
         formattedValue = (value * 100).ToString() + "%";
         break;
@@ -163,68 +163,68 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
   private string ParseEntityFloatAddon(AddonTargetType targetType, EntityFloatAddonModifyType modifyType, float value)
   {
     string operationString = value >= 0 ? "Gain" : "Lose";
-    string opeartionIcon = value >= 0 ? "+" : "-"; 
+    string opeartionIcon = value >= 0 ? "+" : "-";
     string target = "";
     string modify = "";
 
     switch (targetType)
     {
-      case AddonTargetType.Player: 
+      case AddonTargetType.Player:
         target = "Player";
         break;
 
-      case AddonTargetType.Enemy: 
+      case AddonTargetType.Enemy:
         target = "All Enemies";
         break;
 
-      case AddonTargetType.EnemyKnight: 
+      case AddonTargetType.EnemyKnight:
         target = "Enemy Knights";
         break;
 
-      case AddonTargetType.EnemyArcher: 
+      case AddonTargetType.EnemyArcher:
         target = "Enemy Archers";
         break;
 
-      case AddonTargetType.EnemyBomber: 
+      case AddonTargetType.EnemyBomber:
         target = "Enemy Bombers";
         break;
 
-      case AddonTargetType.EnemyWizard: 
+      case AddonTargetType.EnemyWizard:
         target = "Enemy Wizard";
         break;
 
-      case AddonTargetType.Friendly: 
+      case AddonTargetType.Friendly:
         target = "All Friendlies";
         break;
 
-      case AddonTargetType.FriendlyArcher: 
+      case AddonTargetType.FriendlyArcher:
         target = "Friendly Archers";
         break;
 
-      case AddonTargetType.FriendlyKnight: 
+      case AddonTargetType.FriendlyKnight:
         target = "Friendly Knights";
         break;
 
-      case AddonTargetType.FriendlyBomber: 
+      case AddonTargetType.FriendlyBomber:
         target = "Friendly Bombers";
         break;
 
-      case AddonTargetType.FriendlyWizard: 
+      case AddonTargetType.FriendlyWizard:
         target = "Friendly Wizard";
         break;
     }
 
     switch (modifyType)
     {
-      case EntityFloatAddonModifyType.HealthIncrease: 
+      case EntityFloatAddonModifyType.HealthIncrease:
         modify = "Health";
         break;
 
-      case EntityFloatAddonModifyType.SanityIncrease: 
+      case EntityFloatAddonModifyType.SanityIncrease:
         modify = "Sanity";
         break;
 
-      case EntityFloatAddonModifyType.AttackSpeedIncrease: 
+      case EntityFloatAddonModifyType.AttackSpeedIncrease:
         modify = "Attack Speed";
         break;
 
@@ -232,11 +232,11 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
         modify = "Speed";
         break;
 
-      case EntityFloatAddonModifyType.DamageIncrease: 
+      case EntityFloatAddonModifyType.DamageIncrease:
         modify = "Damage";
         break;
 
-      case EntityFloatAddonModifyType.SanityDamageIncrease: 
+      case EntityFloatAddonModifyType.SanityDamageIncrease:
         modify = "Sanity Damage";
         break;
     }
@@ -247,29 +247,49 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
   private string ParseSpawnerFloatAddon(AddonTargetType targetType, SpawnerFloatAddonModifyType modifyType, float value)
   {
     string operationString = value >= 0 ? "Gains" : "Loses";
-    string opeartionIcon = value >= 0 ? "+" : "-"; 
+    string opeartionIcon = value >= 0 ? "+" : "-";
     string target = "Enemy";
     string modify = "";
     string formattedValue = value.ToString();
 
     switch (modifyType)
-    {      
-      case SpawnerFloatAddonModifyType.KnightsSpawnCount: 
+    {
+      case SpawnerFloatAddonModifyType.KnightsSpawnCount:
         modify = "Knight Spawn Count";
         break;
 
-     case SpawnerFloatAddonModifyType.KnightSpawnrate: 
+      case SpawnerFloatAddonModifyType.KnightSpawnrate:
         modify = "Knight Spawn Rate";
         opeartionIcon = "";
         formattedValue = "Increased";
         break;
 
-      case SpawnerFloatAddonModifyType.ArchersSpawnCount: 
+      case SpawnerFloatAddonModifyType.ArchersSpawnCount:
         modify = "Archer Spawn Count";
         break;
-    
-     case SpawnerFloatAddonModifyType.ArcherSpawnrate: 
+
+      case SpawnerFloatAddonModifyType.ArcherSpawnrate:
         modify = "Archer Spawn Rate";
+        opeartionIcon = "";
+        formattedValue = "Increased";
+        break;
+
+      case SpawnerFloatAddonModifyType.BomberSpawnCount:
+        modify = "Bomber Spawn Count";
+        break;
+
+      case SpawnerFloatAddonModifyType.BomberSpawnRate:
+        modify = "Bomber Spawn Rate";
+        opeartionIcon = "";
+        formattedValue = "Increased";
+        break;
+      
+      case SpawnerFloatAddonModifyType.WizardSpawnCount:
+        modify = "Wizard Spawn Count";
+        break;
+
+      case SpawnerFloatAddonModifyType.WizardSpawnRate:
+        modify = "Wizard Spawn Rate";
         opeartionIcon = "";
         formattedValue = "Increased";
         break;
