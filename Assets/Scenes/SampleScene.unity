@@ -7912,35 +7912,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -218
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -106
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5725240779730317209, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_Name
@@ -8048,7 +8048,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1214956984
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13118,35 +13118,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -218
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -106
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5725240779730317209, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_Name
@@ -13436,8 +13436,8 @@ MonoBehaviour:
   spawnInterval: 1
   spawnIntervalIncreaseFactor: 0.08
   attributesUpdateInterval: 1
-  enableKnightSpawningAt: 30
-  enableArcherSpawningAt: 30
+  enableKnightSpawningAt: 1
+  enableArcherSpawningAt: 1
   enableBomberSpawningAt: 1
   enableWizardSpawningAt: 1
   originalKnightSpawnAttributes:
@@ -14738,35 +14738,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 936902355471876920, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -218
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -106
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5725240779730317209, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_Name

@@ -77,7 +77,7 @@ public class AddonsManager : MonoBehaviour
 
   public void GeneratePlaques(int level)
   {
-    // if (level % 2 == 0) return;
+    if (level % 2 == 0) return;
 
     GetRandomAddons();
     ShowPlaques();

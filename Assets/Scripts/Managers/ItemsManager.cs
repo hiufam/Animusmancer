@@ -135,7 +135,7 @@ public class ItemsManager : MonoBehaviour
 
   private void LoadItems()
   {
-    LoadItem(ItemType.Player, "Player");
+    LoadItem(ItemType.Wand, "Wand");
 
     LoadAvailableItems();
   }

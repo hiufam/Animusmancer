@@ -10,7 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63a5ecbd18f2253449013db96057695d, type: 3}
-  m_Name: Damage
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerItem
-  PItype: 1
+  m_Name: Firerate
+  m_EditorClassIdentifier: Assembly-CSharp::WandItem
+  icon: {fileID: 4285856162611674440, guid: a158222aebd3ac04385c15b798ace7c1, type: 3}
+  PItype: 0
   value: 1

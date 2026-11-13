@@ -40,6 +40,7 @@ public class Scroll : MonoBehaviour, IPointerClickHandler
     string desc = ParseItem(item);
 
     description.SetText(desc);
+    icon.sprite = item.icon;
   }
 
   public string ParseItem(Item item)
@@ -49,9 +50,9 @@ public class Scroll : MonoBehaviour, IPointerClickHandler
 
     switch (item.IType)
     {
-      case ItemType.Player:
-        target = "Player";
-        modifedValue = ParsePlayerItem((PlayerItem)item);
+      case ItemType.Wand:
+        target = "Wand";
+        modifedValue = WandItem((WandItem)item);
         break;
     }
 
@@ -59,28 +60,28 @@ public class Scroll : MonoBehaviour, IPointerClickHandler
     return desc;
   }
 
-  public string ParsePlayerItem(PlayerItem playerItem)
+  public string WandItem(WandItem WandItem)
   {
-    string opString = playerItem.value >= 0 ? "Gains" : "Loses";
-    string op = playerItem.value >= 0 ? "+" : "-";
+    string opString = WandItem.value >= 0 ? "Gains" : "Loses";
+    string op = WandItem.value >= 0 ? "+" : "-";
     string target = "";
-    string value = playerItem.value.ToString();
+    string value = WandItem.value.ToString();
 
-    switch (playerItem.PItype)
+    switch (WandItem.PItype)
     {
-      case PlayerItemType.AttackSpeed:
+      case WandItemType.AttackSpeed:
         target = "Attack Speed";
         break;
       
-      case PlayerItemType.LifeSteal:
+      case WandItemType.LifeSteal:
         target = "Life Steal";
         break;
       
-      case PlayerItemType.SanityDamage:
+      case WandItemType.SanityDamage:
         target = "Sanity Damage";
         break;
       
-      case PlayerItemType.Penetration:
+      case WandItemType.Penetration:
         target = "Penetration";
         break;
     }

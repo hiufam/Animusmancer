@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum ItemType
 {
-  Player,
+  Wand,
   Tower,
   Entity,
   Misc,
@@ -11,5 +11,6 @@ public enum ItemType
 
 public abstract class Item : ScriptableObject
 {
+  public Sprite icon;
   public abstract ItemType IType { get; }
 }
