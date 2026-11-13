@@ -392,8 +392,8 @@ MonoBehaviour:
   baseSpeed: 4
   baseMaxHealth: 4
   baseSanity: 5
-  attackSpeedIncreaseFactor: 4
-  speedIncreaseFactor: 10
+  attackSpeedIncreaseFactor: 0.08
+  speedIncreaseFactor: 0.1
   attackRange: {fileID: 2808259494759894417}
   originalAttributes:
     maxHealthIncrease: 0
@@ -405,6 +405,8 @@ MonoBehaviour:
     exp: 0
   weapon: {fileID: 892232487693177741}
   isBinded: 0
+  speed: 0
+  attackSpeed: 0
   speedIncrease: 0
   attackSpeedIncrease: 0
   maxHealthIncrease: 0

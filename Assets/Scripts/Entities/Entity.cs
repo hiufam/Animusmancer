@@ -48,6 +48,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   
   [Header("Reading")]
   public bool isBinded = false;
+  public float speed;
+  public float attackSpeed;
   public float speedIncrease = 0f;
   public float attackSpeedIncrease = 0f;
   public float maxHealthIncrease = 0f;
@@ -265,12 +267,21 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
   public float GetSpeed()
   {
-    return baseSpeed * (1 + speedIncrease / speedIncreaseFactor);
+    float s = baseSpeed * (1 + speedIncrease * speedIncreaseFactor);
+
+    this.speed = s;
+
+    return s;
   }
 
   public float GetAttackSpeed()
   {
-    return baseAttackSpeed * (attackSpeedIncreaseFactor / (attackSpeedIncreaseFactor + attackSpeedIncrease));
+    float mul = attackSpeedIncrease * attackSpeedIncreaseFactor;
+    float s = baseAttackSpeed * (1 - (mul / (1 + mul)));
+
+    this.attackSpeed = s;
+
+    return s;
   }
 
   public GameObject FindAttackTarget()

@@ -340,8 +340,8 @@ MonoBehaviour:
   baseSpeed: 4
   baseMaxHealth: 5
   baseSanity: 3
-  attackSpeedIncreaseFactor: 4
-  speedIncreaseFactor: 10
+  attackSpeedIncreaseFactor: 0.08
+  speedIncreaseFactor: 0.1
   attackRange: {fileID: 2808259494759894417}
   originalAttributes:
     maxHealthIncrease: 0
@@ -353,6 +353,8 @@ MonoBehaviour:
     exp: 1
   weapon: {fileID: 7161228098851268549}
   isBinded: 0
+  speed: 0
+  attackSpeed: 0
   speedIncrease: 0
   attackSpeedIncrease: 0
   maxHealthIncrease: 0
@@ -418,6 +420,7 @@ MonoBehaviour:
   enemySprite: {fileID: -1867802402133407632, guid: 08b8d48916cc4a54394ed233af5e60df, type: 3}
   friendlySprite: {fileID: 6234972977148714978, guid: 8ebf66424747425479d66a69d123f2f7, type: 3}
   attackCollider: {fileID: 0}
+  impactCollider: {fileID: 0}
   spriteRenderer: {fileID: 6992693024061445204}
   type: 0
 --- !u!1 &4418929131391288606
