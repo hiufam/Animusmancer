@@ -260,7 +260,8 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
 
      case SpawnerFloatAddonModifyType.KnightSpawnrate: 
         modify = "Knight Spawn Rate";
-        formattedValue = (value * 100).ToString() + "%";
+        opeartionIcon = "";
+        formattedValue = "Increased";
         break;
 
       case SpawnerFloatAddonModifyType.ArchersSpawnCount: 
@@ -269,7 +270,8 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
     
      case SpawnerFloatAddonModifyType.ArcherSpawnrate: 
         modify = "Archer Spawn Rate";
-        formattedValue = (value * 100).ToString() + "%";
+        opeartionIcon = "";
+        formattedValue = "Increased";
         break;
     }
 

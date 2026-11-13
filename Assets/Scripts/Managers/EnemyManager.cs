@@ -20,6 +20,7 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
 {
   [Header("Attributes")]
   public float spawnInterval = 1f;
+  public float spawnIntervalIncreaseFactor = 0.08f;
   public float attributesUpdateInterval = 1f;
   public float enableKnightSpawningAt = 0;
   public float enableArcherSpawningAt = 5;
@@ -294,6 +295,9 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
 
   public void InitializeAddons(Addon[] addons)
   {
+    float knightSpawnIntervalIncreased = 0f;
+    float archerSpawnIntervalIncreased = 0f;
+
     for (int i = 0; i < addons.Length; i++)
     {
       Addon addon = addons[i];
@@ -315,14 +319,25 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
             break;          
 
           case SpawnerFloatAddonModifyType.KnightSpawnrate:
-            newKnightSpawnAttributes.spawnInterval -= modifer.value;
+            knightSpawnIntervalIncreased += modifer.value;
             break;
           
           case SpawnerFloatAddonModifyType.ArcherSpawnrate:
-            newArcherSpawnAttributes.spawnInterval -= modifer.value;
+            archerSpawnIntervalIncreased += modifer.value;
             break;
         }
       });
     }
+
+    newKnightSpawnAttributes.spawnInterval = GetSpawnInterval(newKnightSpawnAttributes.spawnInterval, knightSpawnIntervalIncreased);
+    newArcherSpawnAttributes.spawnInterval = GetSpawnInterval(newArcherSpawnAttributes.spawnInterval, archerSpawnIntervalIncreased);
+  }
+
+  public float GetSpawnInterval(float basedValue, float increasedValue)
+  {
+    float mul = increasedValue * spawnIntervalIncreaseFactor;
+    float s = basedValue * (1 - (mul / (1 + mul)));
+
+    return s;
   }
 }

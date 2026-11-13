@@ -15,4 +15,4 @@ MonoBehaviour:
   tier: 4
   spawnerFloatModifers:
   - type: 5
-    value: 0.01
+    value: 1
