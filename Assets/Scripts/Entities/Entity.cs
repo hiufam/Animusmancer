@@ -43,8 +43,6 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
   [Header("Items")]
   public Weapon weapon;
-
-  protected Tower tower;
   
   [Header("Reading")]
   public bool isBinded = false;
@@ -57,12 +55,12 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public float damageIncrease = 0f;
   public float sanityDamageIncrease = 0f;
   public float exp = 0f;
+  public string currentState = "";
   public Addon[] addons;
   public GameObject moveTarget;
   public GameObject attackTarget;
   public Vector2? attackPosition;
   public Vector2 moveVector;
-  public string currentState = "";
 
   // State
   public AttackState attackState;
@@ -74,11 +72,12 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   // Components
   [HideInInspector] public Rigidbody2D rb;
   [HideInInspector] public Collider2D cl;
-  protected EntityRoleComponent roleComponent;
-  protected EntityRoleComponent weaponRoleComponent;
-  protected SanityComponent sanityComponent;
-  protected HealthComponent healthComponent;
+  [HideInInspector] public EntityRoleComponent roleComponent;
+  [HideInInspector] public EntityRoleComponent weaponRoleComponent;
+  [HideInInspector] public SanityComponent sanityComponent;
+  [HideInInspector] public HealthComponent healthComponent;
 
+  protected Tower tower;
   protected Coroutine bindRoutine;
 
   private Action OnEndWeaponUse; // Singular useage only 
@@ -346,6 +345,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
       // NOTE: NEED TO CHANGE THIS ASAP ASAP ASAP
       ExperienceManager.Instance.GainExp(1f);
+      EntityManager.Instance.HealFriendlyEntity(this);
     }
   }
 
