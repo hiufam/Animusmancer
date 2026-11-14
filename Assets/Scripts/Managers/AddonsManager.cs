@@ -26,16 +26,23 @@ public struct TiersPick
 public class AddonsManager : MonoBehaviour
 {
   [Header("Attributes")]
+  public int refreshCounts = 0;
   public int maxTiersSum = 4;
   public int minTiersSum = 2;
   public List<AddOnItem> addonsList = new();
   public int[] plaquesTiers = new int[3];
+  
+  [Header("Items Effects")]
+  public int increasedRefreshCounts = 0;
 
   [Header("UI")]
   public Plaque[] plaques;
 
   [Header("Reading")]
+  public int TotalRefreshCounts => refreshCounts + increasedRefreshCounts;
+  public int usedRefresh = 0;
   public TiersPick[] tiersPicks;
+  public Item[] currentItems;
 
   public static AddonsManager Instance { get; private set; }
 
@@ -56,6 +63,7 @@ public class AddonsManager : MonoBehaviour
     PopulateTiersPicks();
 
     ExperienceManager.Instance.OnLevelup += GeneratePlaques;
+    ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
   }
 
   public Addon[] GetAddonsByTags(AddonTargetType[] tags)
@@ -78,6 +86,8 @@ public class AddonsManager : MonoBehaviour
   public void GeneratePlaques(int level)
   {
     if (level % 2 == 0) return;
+
+    usedRefresh = 0;
 
     GetRandomAddons();
     ShowPlaques();
@@ -158,7 +168,7 @@ public class AddonsManager : MonoBehaviour
 
   public Dictionary<AddonStatusType, Addon[]> RerollAddons(int index, int amount = 2, int totalTiers = 2)
   {
-    if (index < 0 || index > addonsPlaques.Length) return null;
+    if (index < 0 || index > addonsPlaques.Length || usedRefresh >= TotalRefreshCounts) return null;
 
     Dictionary<AddonStatusType, Addon[]> dict = new()
     {
@@ -169,6 +179,8 @@ public class AddonsManager : MonoBehaviour
     addonsPlaques[index] = dict;
 
     plaques[index].InsertAddons(dict[AddonStatusType.Positive], dict[AddonStatusType.Negative]);
+
+    usedRefresh += 1;
 
     return dict;
   }
@@ -328,5 +340,42 @@ public class AddonsManager : MonoBehaviour
     LoadAddon(AddonTargetType.FriendlyBomber, "Friendly Bomber");
     LoadAddon(AddonTargetType.FriendlyWizard, "Friendly Wizard");
     LoadAddon(AddonTargetType.Spawner, "Spawner");
+  }
+
+  public void InitializeItems(Item[] items)
+  {
+    for (int i = 0; i < items.Length; i++)
+    {
+      Item item = items[i];
+
+      if (item.IType == ItemType.Misc)
+      {
+        MiscItem miscItem = (MiscItem)item;
+
+        switch (miscItem.MItype)
+        {
+          case MiscItemType.Refresh:
+            increasedRefreshCounts += (int)miscItem.value;
+            break;
+        }
+      }
+    }
+  }
+
+  private void RemoveItemsEffects()
+  {
+    increasedRefreshCounts = 0;
+  }
+
+  private void ChangeAttributesOnPickItem()
+  {
+    Item[] items = ItemsManager.Instance.GetPickedItemsByTag(ItemType.Misc);
+
+    if (items == null || currentItems.Length == items.Length) return;
+
+    currentItems = items;
+
+    RemoveItemsEffects();
+    InitializeItems(items);
   }
 }

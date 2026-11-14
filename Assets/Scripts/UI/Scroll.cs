@@ -51,17 +51,21 @@ public class Scroll : MonoBehaviour, IPointerClickHandler
     switch (item.IType)
     {
       case ItemType.Wand:
-        target = "Wand";
+        target = "Wand ";
         modifedValue = WandItem((WandItem)item);
         break;
 
       case ItemType.Tower:
-        target = "Tower";
+        target = "Tower ";
         modifedValue = TowerItem((TowerItem)item);
+        break;
+
+      case ItemType.Misc:
+        modifedValue = MiscItem((MiscItem)item);
         break;
     }
 
-    string desc = string.Format("{0} {1}", target, modifedValue);
+    string desc = string.Format("{0}{1}", target, modifedValue);
     return desc;
   }
 
@@ -116,6 +120,26 @@ public class Scroll : MonoBehaviour, IPointerClickHandler
     return string.Format("{0} {1}{2} {3}", opString, op, value, target);
   }
 
+  public string MiscItem(MiscItem miscItem)
+  {
+    string opString = miscItem.value >= 0 ? "Gains" : "Loses";
+    string op = miscItem.value >= 0 ? "+" : "-";
+    string target = "";
+    string value = miscItem.value.ToString();
+
+    switch (miscItem.MItype)
+    {
+      case MiscItemType.Refresh:
+        target = "Refresh for each Plaques";
+        break;
+
+      case MiscItemType.FriendlyHealthGain:
+        value = miscItem.value * 100 + "%";
+        return string.Format("Upon Friendly Conversion, The Unit Heals {0} of Max Health", value);
+    }
+
+    return string.Format("{0} {1}{2} {3}", opString, op, value, target);
+  }
 
   public void OnPointerClick(PointerEventData eventData)
   {

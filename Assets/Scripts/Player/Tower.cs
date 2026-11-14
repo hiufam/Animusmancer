@@ -79,7 +79,6 @@ public class Tower : MonoBehaviour
     }
   }
 
-
   public void InitializeItems(Item[] items)
   {
     for (int i = 0; i < items.Length; i++)
