@@ -8,6 +8,7 @@ public class HealthComponent : MonoBehaviour
   public bool isInvulnerable = false;
   public bool isDead = false;
   public bool affectSelfOnly = false;
+  public bool IsFullHealth => health >= maxHealth;
 
   public Action OnNoHealth;
   public Action OnHealthGain;

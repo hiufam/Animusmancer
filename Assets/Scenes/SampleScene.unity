@@ -9347,10 +9347,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1522661612}
   - component: {fileID: 1522661613}
-  - component: {fileID: 1522661615}
-  - component: {fileID: 1522661614}
   - component: {fileID: 1522661617}
   - component: {fileID: 1522661618}
+  - component: {fileID: 1522661614}
+  - component: {fileID: 1522661615}
   m_Layer: 6
   m_Name: Tower
   m_TagString: Untagged
@@ -9462,6 +9462,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d22e935b1e4f148bfea97569308ca2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
+  noDamageTakenBeforeHealTime: 2.5
+  healInterval: 0.5
+  passiveHeal: 1
+  increasedPassiveHeal: 0
   towerDetection: {fileID: 2089854164}
 --- !u!50 &1522661617
 Rigidbody2D:
@@ -13656,9 +13660,9 @@ MonoBehaviour:
   spawnIntervalIncreaseFactor: 0.08
   attributesUpdateInterval: 1
   enableKnightSpawningAt: 1
-  enableArcherSpawningAt: 2
-  enableBomberSpawningAt: 3
-  enableWizardSpawningAt: 4
+  enableArcherSpawningAt: 10
+  enableBomberSpawningAt: 10
+  enableWizardSpawningAt: 10
   originalKnightSpawnAttributes:
     spawnInterval: 1
     spawnCount: 1

@@ -149,6 +149,7 @@ public class ItemsManager : MonoBehaviour
   private void LoadItems()
   {
     LoadItem(ItemType.Wand, "Wand");
+    LoadItem(ItemType.Tower, "Tower");
 
     LoadAvailableItems();
   }

@@ -54,6 +54,11 @@ public class Scroll : MonoBehaviour, IPointerClickHandler
         target = "Wand";
         modifedValue = WandItem((WandItem)item);
         break;
+
+      case ItemType.Tower:
+        target = "Tower";
+        modifedValue = TowerItem((TowerItem)item);
+        break;
     }
 
     string desc = string.Format("{0} {1}", target, modifedValue);
@@ -88,6 +93,29 @@ public class Scroll : MonoBehaviour, IPointerClickHandler
 
     return string.Format("{0} {1}{2} {3}", opString, op, value, target);
   }
+
+  public string TowerItem(TowerItem towerItem)
+  {
+    string opString = towerItem.value >= 0 ? "Gains" : "Loses";
+    string op = towerItem.value >= 0 ? "+" : "-";
+    string target = "";
+    string value = towerItem.value.ToString();
+
+    switch (towerItem.TItype)
+    {
+      case TowerItemType.Health:
+        target = "Max Health";
+        break;
+
+      
+      case TowerItemType.Heal:
+        target = "Renegrated Health";
+        break;
+    }
+
+    return string.Format("{0} {1}{2} {3}", opString, op, value, target);
+  }
+
 
   public void OnPointerClick(PointerEventData eventData)
   {

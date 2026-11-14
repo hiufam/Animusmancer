@@ -38,9 +38,6 @@ public class Player : MonoBehaviour, IItemRecipient
 
   public void InitializeItems(Item[] items)
   {
-    increasedSanityDamage = 0f;
-    increasedPenetration = 0f;
-
     for (int i = 0; i < items.Length; i++)
     {
       Item item = items[i];
@@ -67,6 +64,13 @@ public class Player : MonoBehaviour, IItemRecipient
     }
   }
 
+  private void RemoveItemsEffects()
+  {
+    increasedSanityDamage = 0f;
+    increasedPenetration = 0f;
+    lifeSteal = 0f;
+  }
+
   private void Attack()
   {
     if (wand == null) return;
@@ -85,6 +89,10 @@ public class Player : MonoBehaviour, IItemRecipient
   private void ChangeAttributesOnPickItem()
   {
     Item[] items = ItemsManager.Instance.GetPickedItemsByTag(ItemType.Wand);
+
+    if (items == null) return;
+
+    RemoveItemsEffects();
     InitializeItems(items);
   }
 }
