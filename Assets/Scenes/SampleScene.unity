@@ -4038,6 +4038,8 @@ MonoBehaviour:
   hand: {fileID: 590054096}
   increasedDamage: 0
   increasedSanityDamage: 0
+  increasedPenetration: 0
+  lifeSteal: 0
 --- !u!114 &631977726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13658,16 +13660,16 @@ MonoBehaviour:
   enableBomberSpawningAt: 3
   enableWizardSpawningAt: 4
   originalKnightSpawnAttributes:
-    spawnInterval: 1.5
+    spawnInterval: 1
     spawnCount: 1
   originalArcherSpawnAttributes:
-    spawnInterval: 1.8
+    spawnInterval: 1.5
     spawnCount: 1
   originalBomberSpawnAttributes:
-    spawnInterval: 2
+    spawnInterval: 1.8
     spawnCount: 1
   originalWizardSpawnAttributes:
-    spawnInterval: 2.5
+    spawnInterval: 2
     spawnCount: 1
   spawnRect: {fileID: 2124992823}
   newKnightSpawnAttributes:

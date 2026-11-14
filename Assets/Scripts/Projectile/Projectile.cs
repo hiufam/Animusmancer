@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -16,9 +17,10 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   public Vector2 direction = Vector2.zero;
 
   protected Collider2D cl;
-
   private LayerMask friendlyMask;
   private LayerMask enemyMask;
+
+  public Action OnImpact;
 
   protected virtual void Awake()
   {
@@ -62,6 +64,8 @@ public abstract class Projectile : MonoBehaviour, IDestructable
     {
       DealSanityDamage(go);
       DealDamage(go);
+      
+      OnImpact?.Invoke();
     }
 
     Destruct();

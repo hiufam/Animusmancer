@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour, IItemRecipient
 {
   [Header("Items")]
-  public Weapon wand;
+  public Wand wand;
 
   [Header("Objects")]
   public GameObject hand;
@@ -13,6 +13,7 @@ public class Player : MonoBehaviour, IItemRecipient
   public float increasedDamage = 0f;
   public float increasedSanityDamage = 0f;
   public float increasedPenetration = 0f;
+  public float lifeSteal = 0f;
 
   private Vector2 lookPosition;
 
@@ -57,6 +58,10 @@ public class Player : MonoBehaviour, IItemRecipient
           case WandItemType.Penetration:
             increasedPenetration += wandItem.value;
             break;
+
+          case WandItemType.LifeSteal:
+            lifeSteal += wandItem.value;
+            break;
         }
       }
     }
@@ -67,7 +72,9 @@ public class Player : MonoBehaviour, IItemRecipient
     if (wand == null) return;
 
     Vector2 attackDir = (lookPosition - (Vector2)transform.position).normalized;
-    wand.Use(attackDir, increasedDamage, increasedSanityDamage, increasedPenetration);
+    
+    wand.Initialization(increasedPenetration, lifeSteal);
+    wand.Use(attackDir, increasedDamage, increasedSanityDamage);
   }
 
   private void StartEquipWeapon(Weapon weapon)

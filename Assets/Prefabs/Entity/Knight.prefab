@@ -604,10 +604,10 @@ GameObject:
   - component: {fileID: 4288077798933754577}
   - component: {fileID: 4667742055211662485}
   - component: {fileID: 1941825828902530734}
-  - component: {fileID: 8192421410279721407}
   - component: {fileID: 1560623518449601729}
   - component: {fileID: 2686586146005183148}
   - component: {fileID: 6783554873261019040}
+  - component: {fileID: 8192421410279721407}
   m_Layer: 7
   m_Name: Knight
   m_TagString: Untagged
@@ -698,58 +698,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.2}
   m_Radius: 0.25
---- !u!114 &8192421410279721407
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8532771606208623250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 681938f38b857eb4c8a49f86cc1381e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Knight
-  findEnemyInterval: 0.1
-  baseAttackSpeed: 0.5
-  baseSpeed: 3
-  baseMaxHealth: 8
-  baseSanity: 1
-  attackSpeedIncreaseFactor: 0.08
-  speedIncreaseFactor: 0.1
-  attackRange: {fileID: 2307183133817794635}
-  originalAttributes:
-    maxHealthIncrease: 0
-    maxSanityIncrease: 0
-    attackSpeedIncrease: 0
-    speedIncrease: 0
-    damageIncrease: 0
-    sanityDamageIncrease: 0
-    exp: 1
-  weapon: {fileID: 4126079314245550807}
-  isBinded: 0
-  speed: 0
-  attackSpeed: 0
-  speedIncrease: 0
-  attackSpeedIncrease: 0
-  maxHealthIncrease: 0
-  maxSanityIncrease: 0
-  damageIncrease: 0
-  sanityDamageIncrease: 0
-  exp: 0
-  addons: []
-  moveTarget: {fileID: 0}
-  attackTarget: {fileID: 0}
-  moveVector: {x: 0, y: 0}
-  currentState: 
-  rb: {fileID: 0}
-  cl: {fileID: 0}
-  knightOriginalAttributes:
-    leaderChance: 0
-  leaderChance: 0.1
-  knightArm: {fileID: 5195451989184862828}
-  elbow: {fileID: 2940233080126429058}
-  hand: {fileID: 4580606274147608182}
 --- !u!114 &1560623518449601729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -802,6 +750,58 @@ MonoBehaviour:
   impactCollider: {fileID: 0}
   spriteRenderer: {fileID: 4935530680835768796}
   type: 0
+--- !u!114 &8192421410279721407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8532771606208623250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 681938f38b857eb4c8a49f86cc1381e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knight
+  findEnemyInterval: 0.1
+  baseAttackSpeed: 0.5
+  baseSpeed: 3
+  baseMaxHealth: 8
+  baseSanity: 2
+  attackSpeedIncreaseFactor: 0.08
+  speedIncreaseFactor: 0.1
+  attackRange: {fileID: 2307183133817794635}
+  originalAttributes:
+    maxHealthIncrease: 0
+    maxSanityIncrease: 0
+    attackSpeedIncrease: 0
+    speedIncrease: 0
+    damageIncrease: 0
+    sanityDamageIncrease: 0
+    exp: 1
+  weapon: {fileID: 4126079314245550807}
+  isBinded: 0
+  speed: 0
+  attackSpeed: 0
+  speedIncrease: 0
+  attackSpeedIncrease: 0
+  maxHealthIncrease: 0
+  maxSanityIncrease: 0
+  damageIncrease: 0
+  sanityDamageIncrease: 0
+  exp: 0
+  addons: []
+  moveTarget: {fileID: 0}
+  attackTarget: {fileID: 0}
+  moveVector: {x: 0, y: 0}
+  currentState: 
+  rb: {fileID: 0}
+  cl: {fileID: 0}
+  knightOriginalAttributes:
+    leaderChance: 0
+  leaderChance: 0.1
+  knightArm: {fileID: 5195451989184862828}
+  elbow: {fileID: 2940233080126429058}
+  hand: {fileID: 4580606274147608182}
 --- !u!1001 &283345069068899957
 PrefabInstance:
   m_ObjectHideFlags: 0
