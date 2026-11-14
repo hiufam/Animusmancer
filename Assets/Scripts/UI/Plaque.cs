@@ -3,17 +3,19 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Plaque : MonoBehaviour, IPointerClickHandler
+public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
   [Header("Attributes")]
   public int maxPositionAddons = 2;
   public int maxNegativeAddons = 2;
 
   [Header("UI")]
+  public GameObject outline;
   public TextMeshProUGUI[] positiveAddonsDisplay;
   public TextMeshProUGUI[] negativeAddonsDisplay;
 
   private Plaque[] plaques;
+  private int index;
 
   private void Awake()
   {
@@ -23,27 +25,53 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
   private void Start()
   {
     plaques = AddonsManager.Instance.plaques;
+    index = Array.IndexOf(plaques, this);
+
+    AddonsManager.Instance.OnSelectPlaque += ShowOutlineOnSelect;
+  }
+
+  private void HideOutline()
+  {
+    outline.SetActive(false);
+  }
+
+  private void ShowOutline()
+  {
+    outline.SetActive(true);
+  }
+
+  private void ShowOutlineOnSelect(int selectedIndex)
+  {
+    if (selectedIndex == index)
+    {
+      ShowOutline();
+    }
+    else
+    {
+      HideOutline();
+    }
   }
 
   public void Hide()
   {
     gameObject.SetActive(false);
+    HideOutline();
   }
 
   public void Show()
   {
     gameObject.SetActive(true);
+    HideOutline();
   }
 
   public void Choose()
   {
-    AddonsManager.Instance.ChoosePlaque(Array.IndexOf(plaques, this));
+    ShowOutline();
+    AddonsManager.Instance.SelectPlaque(Array.IndexOf(plaques, this));
   }
 
   public void Reroll()
   {
-    int index = Array.IndexOf(plaques, this);
-
     AddonsManager.Instance.RerollAddons(
       index: index,
       totalTiers: AddonsManager.Instance.plaquesTiers[index]
@@ -302,5 +330,18 @@ public class Plaque : MonoBehaviour, IPointerClickHandler
   public void OnPointerClick(PointerEventData eventData)
   {
     Choose();
+  }
+
+  public void OnPointerEnter(PointerEventData eventData)
+  {
+    ShowOutline();
+  }
+
+  public void OnPointerExit(PointerEventData eventData)
+  {
+    if (AddonsManager.Instance.selectedItemIndex != index)
+    {
+      HideOutline();
+    }
   }
 }

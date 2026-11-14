@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 [Serializable]
 public class AddOnItem
@@ -29,26 +30,29 @@ public class AddonsManager : MonoBehaviour
   public int refreshCounts = 0;
   public int maxTiersSum = 4;
   public int minTiersSum = 2;
-  public List<AddOnItem> addonsList = new();
   public int[] plaquesTiers = new int[3];
+  public List<AddOnItem> addonsList = new();
   
   [Header("Items Effects")]
   public int increasedRefreshCounts = 0;
 
   [Header("UI")]
   public Plaque[] plaques;
+  public Button confirmButton;
 
   [Header("Reading")]
-  public int TotalRefreshCounts => refreshCounts + increasedRefreshCounts;
+  public int selectedItemIndex = -1;
   public int usedRefresh = 0;
   public TiersPick[] tiersPicks;
   public Item[] currentItems;
-
-  public static AddonsManager Instance { get; private set; }
+  public int TotalRefreshCounts => refreshCounts + increasedRefreshCounts;
+  public Action<int> OnSelectPlaque;
 
   private readonly Dictionary<AddonStatusType, Addon[]>[] addonsPlaques = new Dictionary<AddonStatusType, Addon[]>[3]; // Hardcoded value
   private readonly Dictionary<AddonTargetType, Addon[]> addonsDictionary = new();
   private readonly Dictionary<int, Dictionary<AddonStatusType, List<Addon>>> addonsTierStatusDictionary = new(); // Tier -> Status
+
+  public static AddonsManager Instance { get; private set; }
 
   private void Awake()
   {
@@ -60,10 +64,21 @@ public class AddonsManager : MonoBehaviour
   private void Start()
   {
     HidePlaques();
+    HideConfirmButton();
     PopulateTiersPicks();
 
     ExperienceManager.Instance.OnLevelup += GeneratePlaques;
     ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
+  }
+
+  private void HideConfirmButton()
+  {
+    confirmButton.gameObject.SetActive(false);
+  }
+
+  private void ShowConfirmButton()
+  {
+    confirmButton.gameObject.SetActive(true);
   }
 
   public Addon[] GetAddonsByTags(AddonTargetType[] tags)
@@ -91,6 +106,34 @@ public class AddonsManager : MonoBehaviour
 
     GetRandomAddons();
     ShowPlaques();
+
+    GameManager.Instance.PauseGame();
+  }
+
+  public void SelectPlaque(int index)
+  {
+    if (index == selectedItemIndex)
+    {
+      selectedItemIndex = -1;
+      HideConfirmButton();
+    }
+    else
+    {
+      selectedItemIndex = index;
+      ShowConfirmButton();
+    }
+
+    OnSelectPlaque?.Invoke(selectedItemIndex);
+  }
+
+  public void ConfirmPlaque()
+  {
+    if (selectedItemIndex == -1) return;
+
+    ChoosePlaque(selectedItemIndex);
+  
+    selectedItemIndex = -1; 
+    HideConfirmButton();
   }
 
   public void ChoosePlaque(int index)
@@ -115,6 +158,7 @@ public class AddonsManager : MonoBehaviour
     }
 
     HidePlaques();
+    GameManager.Instance.UnPauseGame();
   }
 
   public void ShowPlaques()

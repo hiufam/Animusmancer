@@ -73,7 +73,7 @@ public class Player : MonoBehaviour, IItemRecipient
 
   private void Attack()
   {
-    if (wand == null) return;
+    if (wand == null || GameManager.Instance.isGamePaused) return;
 
     Vector2 attackDir = (lookPosition - (Vector2)transform.position).normalized;
     
