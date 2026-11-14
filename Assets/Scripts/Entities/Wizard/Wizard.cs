@@ -22,7 +22,9 @@ public class Wizard : Entity
   public override void Attack(Vector2? initDir, float increasedDamage, float increasedSanityDamage, Action OnEnd)
   {
     // RotateArm(predictedDir);
-    weapon.Use(initDir, increasedSanityDamage: increasedSanityDamage);
+
+    // Ignore increase damage for now
+    weapon.Use(initDir, increasedDamage: 0, increasedSanityDamage);
     weapon.OnEndUse = OnEnd;
   }
 

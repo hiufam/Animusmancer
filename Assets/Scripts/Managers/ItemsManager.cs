@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +16,8 @@ public class ItemsManager : MonoBehaviour
   private readonly Dictionary<ItemType, List<Item>> pickedItemsDictionary = new();
   private readonly Dictionary<ItemType, Item[]> itemsDictionary = new();
 
+  public Action OnPickItem;
+
   private void Awake()
   {
     Instance = this;
@@ -27,6 +30,14 @@ public class ItemsManager : MonoBehaviour
     HideScrolls();
 
     ExperienceManager.Instance.OnLevelup += GenerateScrolls;
+  }
+
+  public Item[] GetPickedItemsByTag(ItemType tag)
+  {
+    if (!pickedItemsDictionary.ContainsKey(tag)) 
+      return null;
+    
+    return pickedItemsDictionary[tag].ToArray();
   }
 
   public void GenerateScrolls(int level)
@@ -100,6 +111,8 @@ public class ItemsManager : MonoBehaviour
     }
 
     items.Add(item);
+
+    OnPickItem?.Invoke();
   }
 
   private Item[] GetRandomItems(int count = 3)

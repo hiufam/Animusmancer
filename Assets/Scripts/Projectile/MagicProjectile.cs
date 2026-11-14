@@ -4,16 +4,42 @@ public class MagicProjectile : Projectile
 {
   [Header("Magic Attributes")]
   public float initalSpeed = 10f;
+  public float penetration = 1f;
+  public float increasedPenetration = 0f;
 
-  public void FixedUpdate()
+  private HealthComponent healthComponent;
+
+  protected override void Awake()
+  {
+    base.Awake();
+
+    healthComponent = GetComponent<HealthComponent>();
+  }
+
+  private void FixedUpdate()
   {
     Move(direction);
   }
 
-  public void Init(Vector2 direction)
+  public override void Destruct()
+  {
+    healthComponent.AffectHealth(-1);
+
+    if (healthComponent.health <= 0)
+    {
+      Destroy(gameObject);
+    }
+  }
+
+  public void Initialize(Vector2 direction, float increasedDamage = 0, float increasedSanityDamage = 0, float increasedPenetration = 0f)
   {
     this.direction = direction;
     this.speed = initalSpeed;
+    this.increasedDamage = increasedDamage;
+    this.increasedSanityDamage = increasedSanityDamage;
+    this.increasedPenetration = increasedPenetration;
+
+    healthComponent.SetMaxHealth(penetration + increasedPenetration);
   }
 
   private void Move(Vector2 direction)

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IItemRecipient
 {
   [Header("Items")]
   public Weapon wand;
@@ -9,11 +9,18 @@ public class Player : MonoBehaviour
   [Header("Objects")]
   public GameObject hand;
 
+  [Header("Reading")]
+  public float increasedDamage = 0f;
+  public float increasedSanityDamage = 0f;
+  public float increasedPenetration = 0f;
+
   private Vector2 lookPosition;
 
   private void Start()
   {
-    EquipWeapon(wand);
+    StartEquipWeapon(wand);
+
+    ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
   }
 
   public void OnLook(InputValue inputValue)
@@ -25,14 +32,52 @@ public class Player : MonoBehaviour
 
   public void OnAttack()
   {
+    Attack();
+  }
+
+  public void InitializeItems(Item[] items)
+  {
+    increasedSanityDamage = 0f;
+    increasedPenetration = 0f;
+
+    for (int i = 0; i < items.Length; i++)
+    {
+      Item item = items[i];
+
+      if (item.IType == ItemType.Wand)
+      {
+        WandItem wandItem = (WandItem)item;
+
+        switch (wandItem.PItype)
+        {
+          case WandItemType.SanityDamage:
+            increasedSanityDamage += wandItem.value;
+            break;
+
+          case WandItemType.Penetration:
+            increasedPenetration += wandItem.value;
+            break;
+        }
+      }
+    }
+  }
+
+  private void Attack()
+  {
     if (wand == null) return;
 
     Vector2 attackDir = (lookPosition - (Vector2)transform.position).normalized;
-    wand.Use(attackDir);
+    wand.Use(attackDir, increasedDamage, increasedSanityDamage, increasedPenetration);
   }
 
-  private void EquipWeapon(Weapon weapon)
+  private void StartEquipWeapon(Weapon weapon)
   {
     weapon.SetOwner(gameObject, hand.transform);
+  }
+
+  private void ChangeAttributesOnPickItem()
+  {
+    Item[] items = ItemsManager.Instance.GetPickedItemsByTag(ItemType.Wand);
+    InitializeItems(items);
   }
 }

@@ -352,8 +352,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1851c9779b6e16b41b498f05a372a14b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SanityComponent
-  maxSanity: 3
-  sanity: 3
+  maxSanity: 2
+  sanity: 2
   isInvulnerable: 0
   isPanic: 0
   affectSelfOnly: 0
@@ -391,7 +391,7 @@ MonoBehaviour:
   baseAttackSpeed: 1
   baseSpeed: 4
   baseMaxHealth: 4
-  baseSanity: 5
+  baseSanity: 2
   attackSpeedIncreaseFactor: 0.08
   speedIncreaseFactor: 0.1
   attackRange: {fileID: 2808259494759894417}

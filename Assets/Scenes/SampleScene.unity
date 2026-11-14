@@ -4036,6 +4036,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   wand: {fileID: 738141332}
   hand: {fileID: 590054096}
+  increasedDamage: 0
+  increasedSanityDamage: 0
 --- !u!114 &631977726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13652,20 +13654,20 @@ MonoBehaviour:
   spawnIntervalIncreaseFactor: 0.08
   attributesUpdateInterval: 1
   enableKnightSpawningAt: 1
-  enableArcherSpawningAt: 1
-  enableBomberSpawningAt: 1
-  enableWizardSpawningAt: 1
+  enableArcherSpawningAt: 2
+  enableBomberSpawningAt: 3
+  enableWizardSpawningAt: 4
   originalKnightSpawnAttributes:
-    spawnInterval: 1
-    spawnCount: 1
-  originalArcherSpawnAttributes:
-    spawnInterval: 1.2
-    spawnCount: 1
-  originalBomberSpawnAttributes:
     spawnInterval: 1.5
     spawnCount: 1
-  originalWizardSpawnAttributes:
+  originalArcherSpawnAttributes:
+    spawnInterval: 1.8
+    spawnCount: 1
+  originalBomberSpawnAttributes:
     spawnInterval: 2
+    spawnCount: 1
+  originalWizardSpawnAttributes:
+    spawnInterval: 2.5
     spawnCount: 1
   spawnRect: {fileID: 2124992823}
   newKnightSpawnAttributes:

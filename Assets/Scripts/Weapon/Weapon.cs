@@ -21,6 +21,7 @@ public abstract class Weapon : MonoBehaviour
   public float bindTime = 0f;
   public float increasedDamage = 0;
   public float increasedSanityDamage = 0;
+  public float increasedPenetration = 0f;
 
   [Header("Object")]
   public Transform projectileOrigin;
@@ -37,6 +38,15 @@ public abstract class Weapon : MonoBehaviour
     
     transform.SetParent(holder);
     transform.localPosition = Vector2.zero;
+  }
+
+  public virtual void Use(Vector2? dir = null, float increasedDamage = 0f, float increasedSanityDamage = 0f, float increasedPenetration = 0f)
+  {
+    this.increasedDamage = increasedDamage;
+    this.increasedSanityDamage = increasedSanityDamage;
+    this.increasedPenetration = increasedPenetration;
+
+    OnUse?.Invoke();
   }
 
   public virtual void Use(Vector2? dir = null, float increasedDamage = 0f, float increasedSanityDamage = 0f)

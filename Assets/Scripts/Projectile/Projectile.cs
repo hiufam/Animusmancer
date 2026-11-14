@@ -3,7 +3,7 @@ using UnityEngine;
 
 public abstract class Projectile : MonoBehaviour, IDestructable
 {
-  [Header("Attributes")]
+  [Header("Projectile Attributes")]
   public bool dealImpactDamage = true;
   public float lifeSpan = 2f;
   public float sanityDamage = 0f;
@@ -11,7 +11,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   public float increasedDamage = 0f;
   public float increasedSanityDamage = 0f;
 
-  [Header("Reading")]
+  [Header("Projectile Reading")]
   public float speed = 0f;
   public Vector2 direction = Vector2.zero;
 
@@ -20,7 +20,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   private LayerMask friendlyMask;
   private LayerMask enemyMask;
 
-  private void Awake()
+  protected virtual void Awake()
   {
     cl = GetComponent<Collider2D>();
   
@@ -28,7 +28,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
     enemyMask = LayerMask.GetMask("Enemy");
   }
 
-  private void Start()
+  protected virtual void Start()
   {
     // SetRole();
     StartDecay();
