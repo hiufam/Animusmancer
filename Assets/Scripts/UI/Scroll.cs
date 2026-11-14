@@ -1,36 +1,69 @@
 
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Scroll : MonoBehaviour, IPointerClickHandler
+public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
   [Header("UI")]
   public Image icon;
   public TextMeshProUGUI description;
+  public GameObject outline;
 
   [Header("Reading")]
+  public int index;
   public Item item;
+  public Scroll[] scrolls;
+
+  private void Start()
+  {
+    scrolls = ItemsManager.Instance.scrolls;
+    index = Array.IndexOf(scrolls, this);
+
+    ItemsManager.Instance.OnSelectScroll += ShowOutlineOnSelect;
+  }
+
+  private void HideOutline()
+  {
+    outline.SetActive(false);
+  }
+
+  private void ShowOutline()
+  {
+    outline.SetActive(true);
+  }
+
+  private void ShowOutlineOnSelect(List<int> selectedIndices)
+  {
+    if (selectedIndices.Contains(index))
+    {
+      ShowOutline();
+    }
+    else
+    {
+      HideOutline();
+    }
+  }
 
   public void Hide()
   {
     gameObject.SetActive(false);
+    HideOutline();
   }
 
   public void Show()
   {
     gameObject.SetActive(true);
+    HideOutline();
   }
 
   public void Choose()
   {
-    if (item == null) return;
-    int index = Array.IndexOf(ItemsManager.Instance.pickableItems, item);
-    ItemsManager.Instance.ChooseScroll(index);
+    ItemsManager.Instance.SelectScroll(index);
   }
-
 
   public void InsertItem(Item item)
   {
@@ -144,5 +177,18 @@ public class Scroll : MonoBehaviour, IPointerClickHandler
   public void OnPointerClick(PointerEventData eventData)
   {
     Choose();
+  }
+
+   public void OnPointerEnter(PointerEventData eventData)
+  {
+    ShowOutline();
+  }
+
+  public void OnPointerExit(PointerEventData eventData)
+  {
+    if (!ItemsManager.Instance.selectedItemIndices.Contains(index))
+    {
+      HideOutline();
+    }
   }
 }

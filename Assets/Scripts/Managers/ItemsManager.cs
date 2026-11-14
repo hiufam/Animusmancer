@@ -1,15 +1,19 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ItemsManager : MonoBehaviour
 {
-  public static ItemsManager Instance;
+  [Header("Attributes")]
+  public int selectedItemsCount = 2;
 
   [Header("UI")]
   public Scroll[] scrolls = new Scroll[3];
+  public Button confirmButton;
 
   [Header("Reading")]
+  public List<int> selectedItemIndices = new();
   public Item[] pickableItems;
   public Item[] availableItems;
   public List<Item> pickedItems = new();
@@ -17,6 +21,9 @@ public class ItemsManager : MonoBehaviour
   private readonly Dictionary<ItemType, Item[]> itemsDictionary = new();
 
   public Action OnPickItem;
+  public Action<List<int>> OnSelectScroll;
+
+  public static ItemsManager Instance;
 
   private void Awake()
   {
@@ -28,8 +35,47 @@ public class ItemsManager : MonoBehaviour
   private void Start()
   {
     HideScrolls();
+    HideConfirmButton();
 
     ExperienceManager.Instance.OnLevelup += GenerateScrolls;
+  }
+  
+  public void SelectScroll(int index)
+  {
+
+    if (selectedItemIndices.Contains(index))
+    {
+      selectedItemIndices.Remove(index);
+    }
+    else
+    {
+      selectedItemIndices.Add(index);
+      if (selectedItemIndices.Count >= selectedItemsCount + 1)
+      {
+        selectedItemIndices.RemoveAt(0); 
+      }
+    }
+
+    if (selectedItemIndices.Count < selectedItemsCount)
+    {
+      HideConfirmButton();
+    }
+    else
+    {
+      ShowConfirmButton();
+    }
+
+    OnSelectScroll?.Invoke(selectedItemIndices);
+  }
+
+  public void ConfirmScrolls()
+  {
+    if (selectedItemIndices.Count < 2) return;
+
+    ChooseScrolls(selectedItemIndices);
+  
+    selectedItemIndices = new(); 
+    HideConfirmButton();
   }
 
   public Item[] GetPickedItemsByTag(ItemType tag)
@@ -51,15 +97,20 @@ public class ItemsManager : MonoBehaviour
     ShowScrolls();
   }
 
-  public Scroll ChooseScroll(int index)
+  public void ChooseScrolls(List<int> indices)
   {
-    if (index < 0 || index > scrolls.Length) return null;
+    if (indices == null || indices.Count < selectedItemsCount) return;
     
     HideScrolls();
-    InsertPickedScroll(pickableItems[index]);
-    SetPickableItems(null);
 
-    return scrolls[index];
+    for (int i = 0; i < indices.Count; i++)
+    {
+      int index = indices[i];
+      if (index < 0 || index > scrolls.Length) continue;
+      
+      InsertPickedScroll(pickableItems[index]);
+    }
+    SetPickableItems(null);
   } 
 
   public void SetScrollItems(Item[] items)
@@ -88,6 +139,16 @@ public class ItemsManager : MonoBehaviour
       Scroll scroll = scrolls[i];
       scroll.Hide();
     }
+  }
+
+  private void HideConfirmButton()
+  {
+    confirmButton.gameObject.SetActive(false);
+  }
+
+  private void ShowConfirmButton()
+  {
+    confirmButton.gameObject.SetActive(true);
   }
 
   private void SetPickableItems(Item[] items)
