@@ -17,6 +17,8 @@ public class AttackState : State
   {
     if (!entity.gameObject.activeSelf) return;    
     attackRoutine = entity.StartCoroutine(Attack());
+
+    entity.PlayIdleAnimation();
   }
 
   public override void OnExist()

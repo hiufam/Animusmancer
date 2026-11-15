@@ -27,10 +27,13 @@ public struct OriginalAttributes
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 {
+  public static readonly int IdleHash = Animator.StringToHash("Idle");
+  public static readonly int MoveHash = Animator.StringToHash("Move");
+
   public EntityType EType { get; set; }
   public abstract RoleType RType { get; }
 
-  [Header("Attributes")]
+  [Header("Enitiy Attributes")]
   public float findEnemyInterval = 1f;
   public float baseAttackSpeed = 0.5f;
   public float baseSpeed = 1f;
@@ -41,10 +44,13 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public AttackRange attackRange;
   public OriginalAttributes originalAttributes;
 
-  [Header("Items")]
+  [Header("Entity Items")]
   public Weapon weapon;
   
-  [Header("Reading")]
+  [Header("Entity Objects")]
+  public Animator bodyAnimator;
+
+  [Header("Entity Reading")]
   public bool isBinded = false;
   public float speed;
   public float attackSpeed;
@@ -55,6 +61,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public float damageIncrease = 0f;
   public float sanityDamageIncrease = 0f;
   public float exp = 0f;
+  public int currentAnimation;
   public string currentState = "";
   public Addon[] addons;
   public GameObject moveTarget;
@@ -80,7 +87,6 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   protected Tower tower;
   protected Coroutine bindRoutine;
 
-  private Action OnEndWeaponUse; // Singular useage only 
 
   protected virtual void Awake()
   {
@@ -366,6 +372,21 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     }
   }
 
+  // Animations
+  public void PlayIdleAnimation()
+  {
+    if (bodyAnimator == null) return;
+    bodyAnimator.Play(IdleHash);
+    currentAnimation = IdleHash;
+  }
+
+  public void PlayMoveAnimation()
+  {
+    if (bodyAnimator == null) return;
+    bodyAnimator.Play(MoveHash);
+    currentAnimation = MoveHash;
+  }
+  //
 
   private void SetRole(EntityType type)
   {

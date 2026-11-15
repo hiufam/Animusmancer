@@ -16,6 +16,8 @@ public class IdleState : State
   {
     if (!entity.gameObject.activeSelf) return;
     findMoveTargetRoutine = entity.StartCoroutine(FindMoveTarget());
+
+    entity.PlayIdleAnimation();
   }
 
   public override void OnExist()

@@ -1,19 +1,25 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem.Interactions;
 
 public class MoveState : State
 {
   public Entity entity;
 
+  private bool isStopMoving = false;
+  private float deltaPositionX = 0f;
+  private float deltaPositionY = 0f;
+  private float idleThreshold = 0.005f;
+  private Vector2 prevPosition;
   private readonly SpriteRenderer spriteRenderer;
   private readonly Rigidbody2D rb;
-
   private Coroutine findMoveTargetRoutine;
 
   public MoveState(Entity entity)
   {
     this.entity = entity;
 
+    prevPosition = entity.transform.position;
     spriteRenderer = entity.GetComponent<SpriteRenderer>();
     rb = entity.GetComponent<Rigidbody2D>();
   }
@@ -23,6 +29,9 @@ public class MoveState : State
   {
     if (!entity.gameObject.activeSelf) return;
     findMoveTargetRoutine = entity.StartCoroutine(FindMoveTarget());
+
+    isStopMoving = false;
+    entity.PlayMoveAnimation();
   }
 
   public override void OnExist()
@@ -71,6 +80,30 @@ public class MoveState : State
 
     // rb.linearVelocity = dir.normalized * entity.speed;
 
+    Vector2 currentPosition = entity.transform.position;
+    deltaPositionX = Mathf.Abs(currentPosition.x - prevPosition.x);
+    deltaPositionY = Mathf.Abs(currentPosition.y - prevPosition.y);
+
+    isStopMoving = (deltaPositionX < idleThreshold) && (deltaPositionY < idleThreshold);
+
+    if (isStopMoving)
+    {
+      if (entity.currentAnimation == Entity.MoveHash)
+      {
+        entity.PlayIdleAnimation();
+      }
+    }
+    else
+    {
+      if (entity.currentAnimation == Entity.IdleHash)
+      {
+        entity.PlayMoveAnimation();
+      }
+    }
+
+
+    prevPosition = entity.transform.position;
+    
     FlipObject(dir);
   }
 
