@@ -19,23 +19,20 @@ public class Bomber : Entity
     }
   }
 
-  public override void Attack(Vector2? initDir, float increasedDamage, float increasedSanityDamage, Action OnEnd)
+  public override void Attack(Vector2? direction)
   {
     Vector2? value = PrepareWeapon(attackPosition);
-    Vector2? predictedDir = value != null ? value : initDir; 
+    Vector2? attackDirection = value != null ? value.Value : direction; 
 
-    // RotateArm(predictedDir);
+    if (attackDirection == null || attackDirection.Value == Vector2.zero) return;
 
-    weapon.Use(predictedDir, increasedDamage, increasedSanityDamage);
-    weapon.OnEndUse = OnEnd;
-  }
-
-  public override void ResetAttack()
-  {
+    UseWeapon(attackDirection.Value);
   }
 
   public override void StopAttack()
   {
+    base.StopAttack();
+
     elbow.transform.rotation = Quaternion.identity;
   }
 

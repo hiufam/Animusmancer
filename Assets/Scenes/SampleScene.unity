@@ -15693,6 +15693,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3826243421813057050, guid: 90c862b39092461448ffff8a06410345, type: 3}
+      propertyPath: m_text
+      value: All Friendlies gain +1 attack speed
+      objectReference: {fileID: 0}
     - target: {fileID: 4557568759841267690, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -15812,6 +15816,10 @@ PrefabInstance:
     - target: {fileID: 7881494258054971831, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_Name
       value: Plaque
+      objectReference: {fileID: 0}
+    - target: {fileID: 7925387102232135074, guid: 90c862b39092461448ffff8a06410345, type: 3}
+      propertyPath: m_text
+      value: Enemy Knights gain +1 attack speed
       objectReference: {fileID: 0}
     - target: {fileID: 8069852856079355440, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_AnchorMax.y

@@ -19,19 +19,15 @@ public class Wizard : Entity
     }
   }
 
-  public override void Attack(Vector2? initDir, float increasedDamage, float increasedSanityDamage, Action OnEnd)
+  public override void Attack(Vector2? direction)
   {
     // RotateArm(predictedDir);
 
-    // Ignore increase damage for now
-    weapon.Use(initDir, increasedDamage: 0, increasedSanityDamage);
-    weapon.OnEndUse = OnEnd;
-  }
+    if (direction == null || direction.Value == Vector2.zero) return;
 
-  public override void ResetAttack()
-  {
-    // knightArm.Reset();
-    // elbow.transform.rotation = Quaternion.identity;
+    Vector2 attackDirection = direction.Value;
+
+    UseWeapon(attackDirection);
   }
 
   public override void StopAttack()

@@ -104,7 +104,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     sanityComponent.OnNoSanity += ToggleRole;
     healthComponent.OnNoHealth += Destruct;
 
-    // weapon.OnEndUse += EndWeaponUse;
+    weapon.OnStartAttack += StartAttack;
+    weapon.OnEndAttack += EndAttack;
 
     // Debug
     stateContext.OnTransition += DebugCheckState;
@@ -219,9 +220,25 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   }
 
   // Use weapon
-  public abstract void Attack(Vector2? dir = null, float increasedDamage = 0, float increasedSanityDamage = 0, Action OnEnd = null);
-  public abstract void ResetAttack();
-  public abstract void StopAttack();
+  public virtual void UseWeapon(Vector2 attackDirection)
+  {
+    weapon.Use(attackDirection, damageIncrease, sanityDamageIncrease);
+  }
+  public virtual void EndAttack()
+  {
+    if (attackTarget == null)
+    {
+      SetAttackPosition(null);
+      StopAttack();
+
+      stateContext.TransitionTo(idleState);
+    }
+  }
+  public virtual void StartAttack() {}
+  public virtual void StopAttack() {}
+  public abstract void Attack(Vector2? dir = null);
+
+  // Others
   public abstract void Destruct();
 
   public void ReceiveBind(float value)
@@ -349,10 +366,6 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     }
   }
 
-  private void ResetRole()
-  {
-    SetRole(EntityType.Enemy);
-  }
 
   private void SetRole(EntityType type)
   {
@@ -370,9 +383,19 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     weaponRoleComponent.ChangeRole(type, changeObjectLayer: false);
   }
 
+  private void ResetRole()
+  {
+    SetRole(EntityType.Enemy);
+  }
+
   private void ResetState()
   {
     stateContext.TransitionTo(idleState);
+  }
+
+  private void ResetAttack()
+  {
+    StopAttack();
   }
 
   private void RemoveTargets()

@@ -56,32 +56,14 @@ public class AttackState : State
       if (elapsedTime >= currentAttackSpeed)
       {
         FlipObject(attackDir);
-        entity.Attack(attackDir, entity.damageIncrease, entity.sanityDamageIncrease, OnEnd: EndAttack);
+
+        entity.Attack(attackDir);
 
         currentAttackSpeed = entity.GetAttackSpeed();
         elapsedTime = 0f;
       }
 
       yield return null;
-    }
-  }
-
-  private void DealDamage(HealthComponent healthComponent, float damage)
-  {
-    if (healthComponent == null) return;
-    healthComponent.AffectHealth(-damage);
-  }
-
-  private void EndAttack()
-  {
-    entity.ResetAttack();
-
-    if (entity.attackTarget == null)
-    {
-      entity.SetAttackPosition(null);
-      entity.StopAttack();
-
-      stateContext.TransitionTo(entity.idleState);
     }
   }
 

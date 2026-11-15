@@ -22,12 +22,22 @@ public class Sword : Weapon, ISword
   public override void Use(Vector2? dir = null, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
     base.Use(dir, increasedDamage, increasedSanityDamage);
-    cl.enabled = true;
+    EnableCollider();
   }
 
   public override void EndUse()
   {
     base.EndUse();
+    DisableCollder();
+  }
+
+  public void EnableCollider()
+  {
+    cl.enabled = true;
+  }
+
+  public void DisableCollder()
+  {
     cl.enabled = false;
   }
 
@@ -47,7 +57,7 @@ public class Sword : Weapon, ISword
 
       if (collision.TryGetComponent(out Rigidbody2D rb))
       {
-        Vector2 dir = (collision.transform.position - transform.position).normalized;
+        Vector2 dir = (collision.transform.position - owner.transform.position).normalized;
         rb.AddForce(dir * knockbackForce);
       }
     }

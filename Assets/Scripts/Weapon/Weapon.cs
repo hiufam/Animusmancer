@@ -28,8 +28,8 @@ public abstract class Weapon : MonoBehaviour
   [Header("Reading")]
   public GameObject owner;
 
-  public Action OnEndUse;
-  public Action OnUse;
+  public Action OnEndAttack;
+  public Action OnStartAttack;
 
   public void SetOwner(GameObject owner, Transform holder)
   {
@@ -44,12 +44,12 @@ public abstract class Weapon : MonoBehaviour
     this.increasedDamage = increasedDamage;
     this.increasedSanityDamage = increasedSanityDamage;
 
-    OnUse?.Invoke();
+    OnStartAttack?.Invoke();
   }
 
   // Use for animation event
   public virtual void EndUse()
   {
-    OnEndUse?.Invoke();
+    OnEndAttack?.Invoke();
   }
 }

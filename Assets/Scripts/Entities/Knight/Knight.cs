@@ -1,7 +1,6 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -20,10 +19,11 @@ public class Knight : Entity
   [Header("Knight Reading")]
   public float leaderChance = 0.1f;
 
-  [Header("Objects")]
+  [Header("Knight Objects")]
   public KnightArm knightArm;
   public GameObject elbow;
   public GameObject hand;
+  public Sword sword;
 
   protected override void Awake()
   {
@@ -31,8 +31,7 @@ public class Knight : Entity
 
     if (weapon.WType == WeaponType.Sword)
     {
-      ((Sword)weapon).OnContact += WeaponContact;
-      // weapon.OnEndUse = OnEndWeaponUse;
+      sword = (Sword)weapon;
     }
   }
 
@@ -40,9 +39,10 @@ public class Knight : Entity
   {
     base.Start();
     
-    if (weapon)
+    if (sword)
     {
-      weapon.SetOwner(gameObject, hand.transform);
+      sword.SetOwner(gameObject, hand.transform);
+      sword.OnContact += WeaponContact;
     }
   }
 
@@ -72,23 +72,22 @@ public class Knight : Entity
     return addonTargetTypes;
   }
 
-  public override void Attack(Vector2? initDir, float increasedDamage, float increasedSanityDamage, Action OnEnd)
+  public override void Attack(Vector2? direction)
   {
-    RotateArm(initDir);
+    if (direction == null || direction.Value == Vector2.zero) return;
 
-    knightArm.Swing();
+    Vector2 attackDirection = direction.Value;
 
-    weapon.Use(initDir, increasedDamage, increasedSanityDamage);
-    weapon.OnEndUse = OnEnd;
-  }
-
-  public override void ResetAttack()
-  {
-    
+    RotateArm(attackDirection);
+    UseWeapon(attackDirection);
+    Swing();
   }
 
   public override void StopAttack()
   {
+    base.StopAttack();
+
+    sword.DisableCollder();
     knightArm.Reset();
     elbow.transform.rotation = Quaternion.identity;
   }
@@ -150,6 +149,11 @@ public class Knight : Entity
       Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + offset + 180 : 
       Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - offset;
     elbow.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+  }
+
+  private void Swing()
+  {
+    knightArm.Swing();
   }
 
   private bool WeaponContact(Collider2D collider2D)
