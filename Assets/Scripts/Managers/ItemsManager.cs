@@ -95,6 +95,8 @@ public class ItemsManager : MonoBehaviour
     SetPickableItems(items);
     SetScrollItems(items);
     ShowScrolls();
+
+    GameManager.Instance.PauseGame();
   }
 
   public void ChooseScrolls(List<int> indices)
@@ -111,6 +113,8 @@ public class ItemsManager : MonoBehaviour
       InsertPickedScroll(pickableItems[index]);
     }
     SetPickableItems(null);
+
+    GameManager.Instance.UnPauseGame();
   } 
 
   public void SetScrollItems(Item[] items)
