@@ -24,13 +24,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2124612599755529252}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.3, y: -0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8381999969997659436}
-  m_Father: {fileID: 6529273412668596837}
+  m_Father: {fileID: 8000646202170601245}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2621679195349652455
 GameObject:
@@ -254,8 +254,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 732528231913447607}
-  - {fileID: 2073783157900019854}
-  - {fileID: 8821638847451628603}
   - {fileID: 8000646202170601245}
   - {fileID: 5586408302649904590}
   - {fileID: 6559362517176779936}
@@ -405,6 +403,10 @@ MonoBehaviour:
     sanityDamageIncrease: 0
     exp: 0
   weapon: {fileID: 535899610564204758}
+  body: {fileID: 5094498458935257097}
+  bodyAnimator: {fileID: 0}
+  ragdollProjectile: {fileID: 0}
+  shadow: {fileID: 0}
   isBinded: 0
   speed: 0
   attackSpeed: 0
@@ -415,7 +417,9 @@ MonoBehaviour:
   damageIncrease: 0
   sanityDamageIncrease: 0
   exp: 0
+  currentAnimation: 0
   currentState: 
+  ragdollDirection: {x: 0, y: 0}
   addons: []
   moveTarget: {fileID: 0}
   attackTarget: {fileID: 0}
@@ -508,7 +512,7 @@ GameObject:
   - component: {fileID: 8000646202170601245}
   - component: {fileID: 6992693024061445204}
   m_Layer: 7
-  m_Name: Sprite
+  m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -526,7 +530,9 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2073783157900019854}
+  - {fileID: 8821638847451628603}
   m_Father: {fileID: 6529273412668596837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6992693024061445204
@@ -735,12 +741,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9163736293770147555}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.3, y: -0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6529273412668596837}
+  m_Father: {fileID: 8000646202170601245}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &277961831912274192
 PrefabInstance:

@@ -37,7 +37,7 @@ public class ItemsManager : MonoBehaviour
     HideScrolls();
     HideConfirmButton();
 
-    ExperienceManager.Instance.OnLevelup += GenerateScrolls;
+    // ExperienceManager.Instance.OnLevelup += GenerateScrolls;
   }
   
   public void SelectScroll(int index)

@@ -45,8 +45,11 @@ public class Sword : Weapon, ISword
   {
     if ((bool)OnContact?.Invoke(collision))
     {
+      Vector2 dir = (collision.transform.position - owner.transform.position).normalized;
+
       if (collision.TryGetComponent(out Entity entity))
       {
+        entity.RecieveRagdollValues(dir);
         entity.ReceiveBind(bindTime);
       }
 
@@ -57,7 +60,6 @@ public class Sword : Weapon, ISword
 
       if (collision.TryGetComponent(out Rigidbody2D rb))
       {
-        Vector2 dir = (collision.transform.position - owner.transform.position).normalized;
         rb.AddForce(dir * knockbackForce);
       }
     }

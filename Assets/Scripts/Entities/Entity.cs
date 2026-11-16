@@ -48,7 +48,11 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public Weapon weapon;
   
   [Header("Entity Objects")]
+  public GameObject body;
+  public GameObject statDisplay;
   public Animator bodyAnimator;
+  public ProjectileComponent ragdollProjectile;
+  public ShadowComponent shadow;
 
   [Header("Entity Reading")]
   public bool isBinded = false;
@@ -63,6 +67,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public float exp = 0f;
   public int currentAnimation;
   public string currentState = "";
+  public Vector2 ragdollDirection = Vector2.zero;
   public Addon[] addons;
   public GameObject moveTarget;
   public GameObject attackTarget;
@@ -140,6 +145,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     ResetAttack();
     ResetRole();
     ResetState();
+    ResetRagdoll();
+    ResetShadow();
   }
 
   public virtual void InitializeAttributes()
@@ -225,7 +232,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     }
   }
 
-  // Use weapon
+  // Weapon
   public virtual void UseWeapon(Vector2 attackDirection)
   {
     weapon.Use(attackDirection, damageIncrease, sanityDamageIncrease);
@@ -385,6 +392,69 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     if (bodyAnimator == null) return;
     bodyAnimator.Play(MoveHash);
     currentAnimation = MoveHash;
+  }
+  //
+
+  // Ragdoll
+  public void RecieveRagdollValues(Vector2 ragdollDirection)
+  {
+    this.ragdollDirection = ragdollDirection;
+  }
+
+  public void EnableRagdoll(Vector2 direction, float force = 6f, float degree = 60f * Mathf.Deg2Rad)
+  {
+    if (statDisplay != null)
+    {
+      statDisplay.SetActive(false);
+    }
+
+    if (bodyAnimator != null)
+    {
+      bodyAnimator.enabled = false;
+    }
+
+    if (ragdollProjectile != null)
+    {
+      rb.simulated = false;
+      cl.enabled = false;
+      enabled = false;
+      ragdollProjectile.enabled = true;
+
+      ragdollProjectile.Initialize(direction, force, degree);
+    }
+
+    stateContext.TransitionTo(idleState);
+  }
+
+  public void ResetRagdoll()
+  {
+    if (statDisplay != null)
+    {
+      statDisplay.SetActive(true);
+    }
+
+    if (bodyAnimator != null)
+    {
+      bodyAnimator.enabled = true;
+    }
+
+    if (ragdollProjectile != null)
+    {
+      rb.simulated = true;
+      cl.enabled = true;
+      enabled = true;
+      ragdollProjectile.enabled = false;
+
+      ragdollDirection = Vector2.zero;
+    }
+  }
+
+  public void ResetShadow()
+  {
+    if (shadow != null)
+    {
+      shadow.ResetShadow(transform);
+    }
   }
   //
 

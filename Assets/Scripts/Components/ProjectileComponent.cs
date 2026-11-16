@@ -6,9 +6,11 @@ using UnityEngine.Events;
 public class ProjectileComponent : MonoBehaviour
 {
   [Header("Attributes")]
-  public bool rotateObject = true;
+  public bool rotateActualObject = true;
+  public bool rotateProjectedObject = true;
   public float downForce = 10f;
   public float nearGroundThreshold = 0.1f;
+  public Vector2 projectedObjectOffset = Vector2.zero;
 
   [Header("Bounce Attributes")]
   public float bounceForce = 1f;
@@ -41,7 +43,7 @@ public class ProjectileComponent : MonoBehaviour
     bouncedTimes = 0;
     isGrounded = false;
     initAngle = angle;
-    initPosition = transform.position;
+    initPosition = (Vector2)transform.position;
 
     this.direction = direction;
     this.strength = strength;
@@ -80,7 +82,7 @@ public class ProjectileComponent : MonoBehaviour
 
       float heightDisplacement = verticalVelocityMagnitude * timeTraveled - 0.5f * downForce * Mathf.Pow(timeTraveled, 2);
 
-      float newY = actualObject.position.y + heightDisplacement;
+      float newY = actualObject.position.y + heightDisplacement + projectedObjectOffset.y;
 
       float dy = newY - prevY;
 
@@ -100,19 +102,25 @@ public class ProjectileComponent : MonoBehaviour
 
   private void Rotate(Vector2 dir)
   {
-    if (!rotateObject) return;
-
-    float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+    float angle = Mathf.Atan2(dir.y, dir.x * projectedObject.localScale.x) * Mathf.Rad2Deg;
     Quaternion rotation = Quaternion.Euler(new Vector3(0, 0, angle));
-    projectedObject.rotation = rotation;
-    actualObject.rotation = rotation;
+   
+    if (rotateActualObject)
+    {
+      actualObject.rotation = rotation;
+    }
+
+    if (rotateProjectedObject)
+    {
+      projectedObject.rotation = rotation;
+    }
   }
 
   private void CheckGroundHit()
   {
-    if (projectedObject.position.y < actualObject.position.y && !isGrounded)
+    if (projectedObject.position.y - projectedObjectOffset.y - actualObject.position.y < 0 && !isGrounded)
     {
-      projectedObject.position = actualObject.position;
+      projectedObject.position = (Vector2)actualObject.position + projectedObjectOffset;
       isGrounded = true;
 
       GroundHit();
@@ -122,7 +130,7 @@ public class ProjectileComponent : MonoBehaviour
   private void CheckNearGround()
   {
     if (isGrounded) return;
-    if (projectedObject.position.y - actualObject.position.y < nearGroundThreshold)
+    if (projectedObject.position.y - projectedObjectOffset.y - actualObject.position.y < nearGroundThreshold)
     {
       NearGround();
     }
@@ -167,6 +175,12 @@ public class ProjectileComponent : MonoBehaviour
     }
 
     verticalVelocityMagnitude = Mathf.Max(0, bounceForce - bounceForceReductionStep * bouncedTimes);
+
+    // Note to self: Move this up a bit so it does not count as grounded
+    if (verticalVelocityMagnitude > 0)
+    {
+      projectedObject.position += 0.01f * Vector3.up;
+    }
 
     bouncedTimes += 1;
   }

@@ -605,6 +605,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3925796909644982973}
   - component: {fileID: 2421971087127133895}
+  - component: {fileID: 8194593397335913356}
   m_Layer: 7
   m_Name: Shadow
   m_TagString: Untagged
@@ -686,6 +687,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &8194593397335913356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7840370180517297388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51aae62b4da84b440b1c959d567ef457, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowComponent
+  offset: {x: 0, y: -0.45}
 --- !u!1 &8532771606208623250
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,6 +715,7 @@ GameObject:
   - component: {fileID: 1560623518449601729}
   - component: {fileID: 2686586146005183148}
   - component: {fileID: 6783554873261019040}
+  - component: {fileID: -8867758551039944969}
   - component: {fileID: 8192421410279721407}
   m_Layer: 7
   m_Name: Knight
@@ -865,6 +880,60 @@ MonoBehaviour:
   impactCollider: {fileID: 0}
   spriteRenderer: {fileID: 4935530680835768796}
   type: 0
+--- !u!114 &-8867758551039944969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8532771606208623250}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d23754e9f447904e9bba1e8a082722b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileComponent
+  rotateActualObject: 0
+  rotateProjectedObject: 1
+  downForce: 10
+  nearGroundThreshold: 0.1
+  projectedObjectOffset: {x: 0, y: 0.35}
+  bounceForce: 3
+  bounceForceReductionStep: 1.5
+  OnGroundHit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -8867758551039944969}
+        m_TargetAssemblyTypeName: ProjectileComponent, Assembly-CSharp
+        m_MethodName: Bounce
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnNearGround:
+    m_PersistentCalls:
+      m_Calls: []
+  OnAboveGround:
+    m_PersistentCalls:
+      m_Calls: []
+  OnBounceEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  actualObject: {fileID: 3925796909644982973}
+  projectedObject: {fileID: 3966415793596677355}
+  direction: {x: 0, y: 0}
+  bouncedTimes: 0
+  strength: 0
+  isGrounded: 0
+  timeTraveled: 0
+  horizontalVelocityMagnitude: 0
+  verticalVelocityMagnitude: 0
+  initAngle: 0
+  initPosition: {x: 0, y: 0}
 --- !u!114 &8192421410279721407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -880,8 +949,8 @@ MonoBehaviour:
   findEnemyInterval: 0.1
   baseAttackSpeed: 0.5
   baseSpeed: 3
-  baseMaxHealth: 8
-  baseSanity: 2
+  baseMaxHealth: 1
+  baseSanity: 1
   attackSpeedIncreaseFactor: 0.08
   speedIncreaseFactor: 0.1
   attackRange: {fileID: 2307183133817794635}
@@ -894,7 +963,11 @@ MonoBehaviour:
     sanityDamageIncrease: 0
     exp: 1
   weapon: {fileID: 4126079314245550807}
+  body: {fileID: 6041447165865781854}
+  statDisplay: {fileID: 5207349390022815284}
   bodyAnimator: {fileID: 7283539226402532785}
+  ragdollProjectile: {fileID: -8867758551039944969}
+  shadow: {fileID: 8194593397335913356}
   isBinded: 0
   speed: 0
   attackSpeed: 0
@@ -905,7 +978,9 @@ MonoBehaviour:
   damageIncrease: 0
   sanityDamageIncrease: 0
   exp: 0
+  currentAnimation: 0
   currentState: 
+  ragdollDirection: {x: 0, y: 0}
   addons: []
   moveTarget: {fileID: 0}
   attackTarget: {fileID: 0}

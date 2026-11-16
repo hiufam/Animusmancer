@@ -14,6 +14,13 @@ public class BombAttackRange : MonoBehaviour
   {
     if (!gameObject.activeSelf) return;
 
+    Vector2 dir = (collision.transform.position - transform.position).normalized;
+
+    if (collision.TryGetComponent(out Entity entity))
+    {
+      entity.RecieveRagdollValues(dir);
+    }
+
     if (collision.TryGetComponent(out HealthComponent healthComponent))
     {
       healthComponent.AffectHealth(-(bomb.naturalDamage + bomb.increasedDamage));
@@ -21,7 +28,6 @@ public class BombAttackRange : MonoBehaviour
 
     if (collision.TryGetComponent(out Rigidbody2D rb))
     {
-      Vector2 dir = (collision.transform.position - transform.position).normalized;
       if (dir == Vector2.zero)
       {
         float x = UnityEngine.Random.Range(-1f, 1f);

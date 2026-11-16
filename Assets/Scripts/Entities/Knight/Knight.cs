@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -94,7 +95,13 @@ public class Knight : Entity
 
   public override void Destruct()
   {
-    KnightsPool.Instance.pool.Release(this);
+    EnableRagdoll(ragdollDirection);
+
+    StartCoroutine(Deplay(6f, () =>
+    {
+      KnightsPool.Instance.pool.Release(this);
+    }));
+
 
     if (EType == EntityType.Enemy)
     {
@@ -159,5 +166,11 @@ public class Knight : Entity
   private bool WeaponContact(Collider2D collider2D)
   {
     return true;
+  }
+
+  private IEnumerator Deplay(float delay = 0.1f, Action action = null)
+  {
+    yield return new WaitForSeconds(delay);
+    action?.Invoke();
   }
 }
