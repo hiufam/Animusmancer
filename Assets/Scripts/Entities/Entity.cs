@@ -168,8 +168,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
   public virtual void InitializeComponentsAttributes()
   {
-    healthComponent.SetMaxHealth(baseMaxHealth + maxHealthIncrease);
-    sanityComponent.SetMaxSanity(baseSanity + maxSanityIncrease);
+    healthComponent.SetMaxHealth(baseMaxHealth + maxHealthIncrease, refillHealth: false);
+    sanityComponent.SetMaxSanity(baseSanity + maxSanityIncrease, refillSanity: true);
   }
 
   public virtual AddonTargetType[] GetAddonTags()

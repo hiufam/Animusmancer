@@ -32,9 +32,17 @@ public class SanityComponent : MonoBehaviour
     OnSanityChange?.Invoke(null, sanity);
   }
 
-  public void SetMaxSanity(float value, bool revive = false)
+  public void SetMaxSanity(float value, bool revive = false, bool refillSanity = true)
   {
-    SetSanity(Mathf.Max(value, sanity), revive);
+    if (refillSanity)
+    {
+      SetSanity(Mathf.Max(value, sanity), revive);
+    }
+    else
+    {
+      SetSanity(Mathf.Min(value, sanity), revive);      
+    }
+
     maxSanity = value;
   }
 

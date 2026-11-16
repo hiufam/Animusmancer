@@ -37,7 +37,12 @@ public class Wizard : Entity
 
   public override void Destruct()
   {
-    WizardPool.Instance.pool.Release(this);
+    EnableRagdoll(ragdollDirection);
+
+    StartCoroutine(Delay(6f, () =>
+    {
+      WizardPool.Instance.pool.Release(this);
+    }));
 
     if (EType == EntityType.Enemy)
     {
