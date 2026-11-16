@@ -229,9 +229,11 @@ GameObject:
   - component: {fileID: 6529273412668596837}
   - component: {fileID: 7367119928047125154}
   - component: {fileID: 8127265956262412716}
+  - component: {fileID: 9132532173864277664}
   - component: {fileID: -2961682760659230218}
   - component: {fileID: 2933834351073736951}
   - component: {fileID: 4960549057975779911}
+  - component: {fileID: 9065872721129042771}
   - component: {fileID: 675055381851878137}
   m_Layer: 7
   m_Name: Bomber
@@ -322,6 +324,28 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: -0.05, y: -0.1}
   m_Radius: 0.25
+--- !u!95 &9132532173864277664
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3762068652562271008}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6350fbe27a3c4044f83a3d529659a1b6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &-2961682760659230218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -374,6 +398,60 @@ MonoBehaviour:
   impactCollider: {fileID: 0}
   spriteRenderer: {fileID: 6992693024061445204}
   type: 0
+--- !u!114 &9065872721129042771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3762068652562271008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d23754e9f447904e9bba1e8a082722b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileComponent
+  rotateActualObject: 0
+  rotateProjectedObject: 1
+  downForce: 10
+  nearGroundThreshold: 0.1
+  projectedObjectOffset: {x: 0, y: 0.25}
+  bounceForce: 3
+  bounceForceReductionStep: 1.5
+  OnGroundHit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 9065872721129042771}
+        m_TargetAssemblyTypeName: ProjectileComponent, Assembly-CSharp
+        m_MethodName: Bounce
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnNearGround:
+    m_PersistentCalls:
+      m_Calls: []
+  OnAboveGround:
+    m_PersistentCalls:
+      m_Calls: []
+  OnBounceEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  actualObject: {fileID: 6559362517176779936}
+  projectedObject: {fileID: 8000646202170601245}
+  direction: {x: 0, y: 0}
+  bouncedTimes: 0
+  strength: 0
+  isGrounded: 0
+  timeTraveled: 0
+  horizontalVelocityMagnitude: 0
+  verticalVelocityMagnitude: 0
+  initAngle: 0
+  initPosition: {x: 0, y: 0}
 --- !u!114 &675055381851878137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -404,9 +482,10 @@ MonoBehaviour:
     exp: 0
   weapon: {fileID: 535899610564204758}
   body: {fileID: 5094498458935257097}
-  bodyAnimator: {fileID: 0}
-  ragdollProjectile: {fileID: 0}
-  shadow: {fileID: 0}
+  statDisplay: {fileID: 2621679195349652455}
+  bodyAnimator: {fileID: 9132532173864277664}
+  ragdollProjectile: {fileID: 9065872721129042771}
+  shadow: {fileID: 7832788789094340964}
   isBinded: 0
   speed: 0
   attackSpeed: 0
@@ -420,10 +499,10 @@ MonoBehaviour:
   currentAnimation: 0
   currentState: 
   ragdollDirection: {x: 0, y: 0}
-  addons: []
-  moveTarget: {fileID: 0}
-  attackTarget: {fileID: 0}
   moveVector: {x: 0, y: 0}
+  attackTarget: {fileID: 0}
+  moveTarget: {fileID: 0}
+  addons: []
   rb: {fileID: 0}
   cl: {fileID: 0}
   roleComponent: {fileID: 0}
@@ -636,6 +715,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6559362517176779936}
   - component: {fileID: 5561216571052432596}
+  - component: {fileID: 7832788789094340964}
   m_Layer: 7
   m_Name: Shadow
   m_TagString: Untagged
@@ -717,6 +797,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &7832788789094340964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6870512935052179656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51aae62b4da84b440b1c959d567ef457, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowComponent
+  offset: {x: 0, y: -0.35}
 --- !u!1 &9163736293770147555
 GameObject:
   m_ObjectHideFlags: 0

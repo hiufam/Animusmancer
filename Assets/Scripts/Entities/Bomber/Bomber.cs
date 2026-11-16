@@ -38,7 +38,12 @@ public class Bomber : Entity
 
   public override void Destruct()
   {
-    BombersPool.Instance.pool.Release(this);
+    EnableRagdoll(ragdollDirection);
+
+    StartCoroutine(Delay(6f, () =>
+    {
+      BombersPool.Instance.pool.Release(this);
+    }));
 
     if (EType == EntityType.Enemy)
     {

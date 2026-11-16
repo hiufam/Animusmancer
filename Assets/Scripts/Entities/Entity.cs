@@ -68,11 +68,11 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public int currentAnimation;
   public string currentState = "";
   public Vector2 ragdollDirection = Vector2.zero;
-  public Addon[] addons;
-  public GameObject moveTarget;
-  public GameObject attackTarget;
-  public Vector2? attackPosition;
   public Vector2 moveVector;
+  public Vector2? attackPosition;
+  public GameObject attackTarget;
+  public GameObject moveTarget;
+  public Addon[] addons;
 
   // State
   public AttackState attackState;
