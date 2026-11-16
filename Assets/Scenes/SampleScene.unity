@@ -15591,12 +15591,12 @@ MonoBehaviour:
   spawnInterval: 1
   spawnIntervalIncreaseFactor: 0.08
   attributesUpdateInterval: 1
-  enableKnightSpawningAt: 1
-  enableArcherSpawningAt: 30
-  enableBomberSpawningAt: 1
+  enableKnightSpawningAt: 30
+  enableArcherSpawningAt: 1
+  enableBomberSpawningAt: 30
   enableWizardSpawningAt: 30
   originalKnightSpawnAttributes:
-    spawnInterval: 0.5
+    spawnInterval: 0.2
     spawnCount: 1
   originalArcherSpawnAttributes:
     spawnInterval: 1.5

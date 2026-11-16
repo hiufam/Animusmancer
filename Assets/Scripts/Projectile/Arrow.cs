@@ -9,6 +9,13 @@ public class Arrow : Projectile
   public ProjectileComponent projectileComponent;
   public EntityRoleComponent entityRoleComponent;
 
+  protected override void Start()
+  {
+    base.Start();
+
+    OnImpact += Impact;
+  }
+
   public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
     this.direction = direction;
@@ -68,5 +75,14 @@ public class Arrow : Projectile
     }
 
     OnEnd?.Invoke();
+  }
+
+  private void Impact(GameObject gameObject)
+  {
+    Vector2 dir = (gameObject.transform.position - transform.position).normalized;
+    if (gameObject.TryGetComponent(out Entity entity))
+    {
+      entity.RecieveRagdollValues(dir);
+    }
   }
 }

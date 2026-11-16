@@ -20,7 +20,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   private LayerMask friendlyMask;
   private LayerMask enemyMask;
 
-  public Action OnImpact;
+  public Action<GameObject> OnImpact;
 
   protected virtual void Awake()
   {
@@ -65,7 +65,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
       DealSanityDamage(go);
       DealDamage(go);
       
-      OnImpact?.Invoke();
+      OnImpact?.Invoke(go);
     }
 
     Destruct();

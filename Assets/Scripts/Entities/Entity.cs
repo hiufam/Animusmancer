@@ -519,7 +519,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     } 
   }
 
-  private IEnumerator Delay(float delay, Action action)
+  public IEnumerator Delay(float delay, Action action)
   {
     yield return new WaitForSeconds(delay);
     action?.Invoke();

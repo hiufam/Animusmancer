@@ -31,7 +31,7 @@ public class Wand : Weapon
     }
   }
 
-  private void MagicProjectileImpact()
+  private void MagicProjectileImpact(GameObject _)
   {
     HealTower(lifeSteal);
   }
