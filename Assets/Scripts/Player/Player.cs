@@ -3,11 +3,15 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour, IItemRecipient
 {
+  private static readonly int AttackHash = Animator.StringToHash("Attack");
+
   [Header("Items")]
   public Wand wand;
 
   [Header("Objects")]
   public GameObject hand;
+  public GameObject body;
+  public Animator animator;
 
   [Header("Reading")]
   public float increasedDamage = 0f;
@@ -26,9 +30,13 @@ public class Player : MonoBehaviour, IItemRecipient
 
   public void OnLook(InputValue inputValue)
   {
+    if (wand == null || GameManager.Instance.isGamePaused) return;
+
     Vector2 value = inputValue.Get<Vector2>();
     
     lookPosition = Camera.main.ScreenToWorldPoint(value);
+
+    FlipObject(lookPosition - (Vector2)transform.position);
   }
 
   public void OnAttack()
@@ -75,15 +83,19 @@ public class Player : MonoBehaviour, IItemRecipient
   {
     if (wand == null || GameManager.Instance.isGamePaused) return;
 
-    Vector2 attackDir = (lookPosition - (Vector2)transform.position).normalized;
+    Vector2 attackDir = (lookPosition - (Vector2)wand.projectileOrigin.position).normalized;
     
     wand.Initialization(increasedPenetration, lifeSteal);
     wand.Use(attackDir, increasedDamage, increasedSanityDamage);
+
+    PlayAttackAnimation();
   }
 
   private void StartEquipWeapon(Weapon weapon)
   {
     weapon.SetOwner(gameObject, hand.transform);
+
+    hand.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 45f));
   }
 
   private void ChangeAttributesOnPickItem()
@@ -94,5 +106,26 @@ public class Player : MonoBehaviour, IItemRecipient
 
     RemoveItemsEffects();
     InitializeItems(items);
+  }
+
+  private void PlayAttackAnimation()
+  {
+    if (animator != null)
+    {
+      animator.SetTrigger(AttackHash);
+    }
+  }
+
+  private void FlipObject(Vector2 direction)
+  {
+    if (direction.x > 0)
+    {
+      transform.localScale = new Vector3(-1, 1, 1);
+    }
+  
+    if (direction.x < 0)
+    {
+      transform.localScale = new Vector3(1, 1, 1);
+    }
   }
 }

@@ -414,7 +414,7 @@ MonoBehaviour:
   rotateProjectedObject: 1
   downForce: 10
   nearGroundThreshold: 0.1
-  projectedObjectOffset: {x: 0, y: 0}
+  projectedObjectOffset: {x: 0, y: 0.35}
   bounceForce: 3
   bounceForceReductionStep: 1.5
   OnGroundHit:
