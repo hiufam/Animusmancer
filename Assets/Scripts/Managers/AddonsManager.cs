@@ -67,7 +67,7 @@ public class AddonsManager : MonoBehaviour
     HideConfirmButton();
     PopulateTiersPicks();
 
-    // ExperienceManager.Instance.OnLevelup += GeneratePlaques;
+    ExperienceManager.Instance.OnLevelup += GeneratePlaques;
     ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
   }
 

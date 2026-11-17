@@ -950,7 +950,7 @@ MonoBehaviour:
   baseAttackSpeed: 0.5
   baseSpeed: 3
   baseMaxHealth: 8
-  baseSanity: 1
+  baseSanity: 2
   attackSpeedIncreaseFactor: 0.08
   speedIncreaseFactor: 0.1
   attackRange: {fileID: 2307183133817794635}
@@ -981,10 +981,10 @@ MonoBehaviour:
   currentAnimation: 0
   currentState: 
   ragdollDirection: {x: 0, y: 0}
-  addons: []
-  moveTarget: {fileID: 0}
-  attackTarget: {fileID: 0}
   moveVector: {x: 0, y: 0}
+  attackTarget: {fileID: 0}
+  moveTarget: {fileID: 0}
+  addons: []
   rb: {fileID: 0}
   cl: {fileID: 0}
   roleComponent: {fileID: 0}

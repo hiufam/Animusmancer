@@ -601,22 +601,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2620480012356737178, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2620480012356737178, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2620480012356737178, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2620480012356737178, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2711725423774586788, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -650,26 +634,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3434129634084520653, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4396884563922625120, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4396884563922625120, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4396884563922625120, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4396884563922625120, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4396884563922625120, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
@@ -810,22 +774,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8069852856079355440, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9069384798097136585, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9069384798097136585, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9069384798097136585, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9069384798097136585, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
@@ -3907,7 +3855,7 @@ MonoBehaviour:
   m_RefResolutionX: 320
   m_RefResolutionY: 180
   m_CropFrame: 0
-  m_GridSnapping: 1
+  m_GridSnapping: 0
   m_FilterMode: 0
   m_UpscaleRT: 0
   m_PixelSnapping: 0
@@ -15284,6 +15232,10 @@ PrefabInstance:
       propertyPath: m_AnchorMin.y
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 3282361087748456021, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4078808450727881158, guid: 8ed0a37acde806e4db24a2ce5a49d092, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -17351,10 +17303,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3826243421813057050, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_text
-      value: All Friendlies gain +1 attack speed
-      objectReference: {fileID: 0}
     - target: {fileID: 4557568759841267690, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -17474,10 +17422,6 @@ PrefabInstance:
     - target: {fileID: 7881494258054971831, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_Name
       value: Plaque
-      objectReference: {fileID: 0}
-    - target: {fileID: 7925387102232135074, guid: 90c862b39092461448ffff8a06410345, type: 3}
-      propertyPath: m_text
-      value: Enemy Knights gain +1 attack speed
       objectReference: {fileID: 0}
     - target: {fileID: 8069852856079355440, guid: 90c862b39092461448ffff8a06410345, type: 3}
       propertyPath: m_AnchorMax.y
