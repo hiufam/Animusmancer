@@ -22,10 +22,18 @@ public class StaffProjectile : Projectile
     this.increasedSanityDamage = increasedSanityDamage;
 
     entityRoleComponent.ChangeRole(entityType);
+
+    Rotate(direction);
   }
 
   private void Move(Vector2 direction)
   {
     transform.position = speed * Time.fixedDeltaTime * direction + (Vector2)transform.position; 
+  }
+
+  private void Rotate(Vector2 direction)
+  {    
+    float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+    transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
   }
 }

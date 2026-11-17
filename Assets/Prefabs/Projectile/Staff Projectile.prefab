@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 118025336893974496}
   - component: {fileID: 7234685790748477549}
   - component: {fileID: 5828447869770093358}
-  - component: {fileID: -4117474908235981205}
   - component: {fileID: 6404687732102941453}
+  - component: {fileID: -4117474908235981205}
   m_Layer: 0
   m_Name: Staff Projectile
   m_TagString: Untagged
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6594571463663731588, guid: 2fc3c44e423b76b4e935d8ad1f4b2be1, type: 3}
+  m_Sprite: {fileID: 5739153990126325080, guid: 96fcdc7eba7702b4fae0a45de6ce1a86, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -132,7 +132,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.375, y: 0.0625}
+    oldSize: {x: 0.5625, y: 0.3125}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -140,6 +140,24 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.375, y: 0.0625}
   m_EdgeRadius: 0
+--- !u!114 &6404687732102941453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728110978285553708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b909c1aa769a04597b41ed3b531ba6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityRoleComponent
+  enemySprite: {fileID: 5739153990126325080, guid: 96fcdc7eba7702b4fae0a45de6ce1a86, type: 3}
+  friendlySprite: {fileID: 4961883924111757735, guid: 96fcdc7eba7702b4fae0a45de6ce1a86, type: 3}
+  attackCollider: {fileID: 0}
+  impactCollider: {fileID: 5828447869770093358}
+  spriteRenderer: {fileID: 7234685790748477549}
+  type: 0
 --- !u!114 &-4117474908235981205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,23 +178,6 @@ MonoBehaviour:
   increasedSanityDamage: 0
   speed: 0
   direction: {x: 0, y: 0}
+  initalSpeed: 10
   spriteRenderer: {fileID: 7234685790748477549}
   entityRoleComponent: {fileID: 6404687732102941453}
---- !u!114 &6404687732102941453
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1728110978285553708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63b909c1aa769a04597b41ed3b531ba6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EntityRoleComponent
-  enemySprite: {fileID: -6594571463663731588, guid: 2fc3c44e423b76b4e935d8ad1f4b2be1, type: 3}
-  friendlySprite: {fileID: -6594571463663731588, guid: 2fc3c44e423b76b4e935d8ad1f4b2be1, type: 3}
-  attackCollider: {fileID: 0}
-  impactCollider: {fileID: 5828447869770093358}
-  spriteRenderer: {fileID: 7234685790748477549}
-  type: 0
