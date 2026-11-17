@@ -29,6 +29,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 {
   public static readonly int IdleHash = Animator.StringToHash("Idle");
   public static readonly int MoveHash = Animator.StringToHash("Move");
+  public static readonly int AttackHash = Animator.StringToHash("Attack");
 
   public EntityType EType { get; set; }
   public abstract RoleType RType { get; }
@@ -392,6 +393,13 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     if (bodyAnimator == null) return;
     bodyAnimator.Play(MoveHash);
     currentAnimation = MoveHash;
+  }
+
+  public void PlayAttackAnimation()
+  {
+    if (bodyAnimator == null || !bodyAnimator.HasState(0, AttackHash)) return;
+    bodyAnimator.SetTrigger(AttackHash);
+    currentAnimation = AttackHash;
   }
   //
 

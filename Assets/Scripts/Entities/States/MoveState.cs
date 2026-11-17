@@ -114,7 +114,7 @@ public class MoveState : State
 
   private void FlipObject(Vector2 dir)
   {
-    entity.body.transform.localScale = new Vector3(dir.x > 0 ? -1 : 1, 1, 1);
+    entity.transform.localScale = new Vector3(dir.x > 0 ? -1 : 1, 1, 1);
   }
 
   private IEnumerator FindMoveTarget()

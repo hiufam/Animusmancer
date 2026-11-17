@@ -60,6 +60,7 @@ public class AttackState : State
         FlipObject(attackDir);
 
         entity.Attack(attackDir);
+        entity.PlayAttackAnimation();
 
         currentAttackSpeed = entity.GetAttackSpeed();
         elapsedTime = 0f;
@@ -71,6 +72,6 @@ public class AttackState : State
 
   private void FlipObject(Vector2 dir)
   {
-    entity.body.transform.localScale = new Vector3(dir.x > 0 ? -1 : 1, 1, 1);
+    entity.transform.localScale = new Vector3(dir.x > 0 ? -1 : 1, 1, 1);
   }
 }

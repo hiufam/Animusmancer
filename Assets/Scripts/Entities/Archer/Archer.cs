@@ -77,7 +77,7 @@ public class Archer : Entity
     if (initDir == null && attackTarget == null) return;
     Vector2 dir = initDir != null ? initDir.Value : attackTarget.transform.position - elbow.transform.position;
 
-    float angle = body.transform.localScale.x > 0 ? 
+    float angle = transform.localScale.x > 0 ? 
       Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + offset + 180 : 
       Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - offset;
     elbow.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
