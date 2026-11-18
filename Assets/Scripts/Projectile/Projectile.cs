@@ -50,6 +50,11 @@ public abstract class Projectile : MonoBehaviour, IDestructable
     }
   }
 
+  public virtual void Hit(GameObject gameObject)
+  {
+    Destruct();
+  }
+
   public virtual void Destruct()
   {
     Destroy(gameObject);
@@ -68,7 +73,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
       OnImpact?.Invoke(go);
     }
 
-    Destruct();
+    Hit(go);
   }
 
   private void StartDecay()

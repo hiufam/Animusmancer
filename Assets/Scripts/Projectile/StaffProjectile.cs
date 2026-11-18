@@ -36,4 +36,15 @@ public class StaffProjectile : Projectile
     float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
     transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
   }
+
+  public override void Hit(GameObject gameObject)
+  {
+    if (gameObject.TryGetComponent(out Border _))
+    {
+      Destroy(this.gameObject);
+      return;
+    }
+
+    base.Hit(gameObject);
+  }
 }

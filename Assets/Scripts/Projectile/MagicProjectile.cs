@@ -31,6 +31,17 @@ public class MagicProjectile : Projectile
     }
   }
 
+  public override void Hit(GameObject gameObject)
+  {
+    if (gameObject.TryGetComponent(out Border _))
+    {
+      Destroy(this.gameObject);
+      return;
+    }
+
+    base.Hit(gameObject);
+  }
+
   public void Initialize(Vector2 direction, float increasedDamage = 0, float increasedSanityDamage = 0, float increasedPenetration = 0f)
   {
     this.direction = direction;
