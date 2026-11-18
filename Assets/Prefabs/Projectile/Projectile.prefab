@@ -180,3 +180,5 @@ MonoBehaviour:
   initalSpeed: 10
   penetration: 1
   increasedPenetration: 0
+  magicTrailParticles: {fileID: 7815156642205528027, guid: 6feb648756c372e419f00c3d0dfe5801, type: 3}
+  magicImpactParticles: {fileID: 4084952641158160273, guid: 414155e67613aa04390a087ac71a9ada, type: 3}

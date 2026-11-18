@@ -3,11 +3,19 @@ using UnityEngine;
 public class StaffProjectile : Projectile
 {
   [Header("Staff Attributes")]
+  public Color friendlyColor;
+  public Color enemyColor;
   public float initalSpeed = 10f;
 
-  [Header("Objects")]
+  [Header("Staff  Particles")]
+  public ParticleSystem magicTrailParticles;
+  public ParticleSystem magicImpactParticles;
+
+  [Header("Staff Objects")]
   public SpriteRenderer spriteRenderer;
   public EntityRoleComponent entityRoleComponent;
+
+  private ParticleSystem magicTrailParticlesInstance;
 
   protected override void Start()
   {
@@ -31,6 +39,7 @@ public class StaffProjectile : Projectile
     entityRoleComponent.ChangeRole(entityType);
 
     Rotate(direction);
+    InstantiateMagicTrailParticles();
   }
 
   private void Move(Vector2 direction)
@@ -53,6 +62,8 @@ public class StaffProjectile : Projectile
     }
 
     base.Hit(gameObject);
+
+    InstantiateMagicImpactParticles();
   }
 
   private void Impact(GameObject gameObject)
@@ -61,6 +72,50 @@ public class StaffProjectile : Projectile
     {
       Vector2 dir = (gameObject.transform.position - transform.position).normalized;
       entity.RecieveRagdollValues(dir);
+    }
+  }
+
+  private void InstantiateMagicTrailParticles()
+  {
+    if (magicTrailParticlesInstance != null)
+    {
+      magicTrailParticlesInstance.transform.SetParent(transform);
+      magicTrailParticlesInstance.transform.localRotation = Quaternion.identity;
+
+      return;      
+    }
+
+    magicTrailParticlesInstance = Instantiate(magicTrailParticles, transform.position, Quaternion.identity);
+
+    magicTrailParticlesInstance.transform.SetParent(transform);
+    magicTrailParticlesInstance.transform.localRotation = Quaternion.identity;
+    var main = magicTrailParticlesInstance.main;
+    
+    if (entityRoleComponent.type == EntityType.Enemy)
+    {
+      main.startColor = enemyColor;
+    }
+
+    if (entityRoleComponent.type == EntityType.Friendly)
+    {
+      main.startColor = friendlyColor;
+    }
+  }
+
+  private void InstantiateMagicImpactParticles()
+  {
+    ParticleSystem magicImpactParticle = Instantiate(magicImpactParticles, transform.position, Quaternion.identity);
+
+    var main = magicImpactParticle.main;
+
+    if (entityRoleComponent.type == EntityType.Enemy)
+    {
+      main.startColor = enemyColor;
+    }
+
+    if (entityRoleComponent.type == EntityType.Friendly)
+    {
+      main.startColor = friendlyColor;
     }
   }
 }

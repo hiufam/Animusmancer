@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5739153990126325080, guid: 96fcdc7eba7702b4fae0a45de6ce1a86, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -178,6 +178,10 @@ MonoBehaviour:
   increasedSanityDamage: 0
   speed: 0
   direction: {x: 0, y: 0}
+  friendlyColor: {r: 0.5943396, g: 0.87994915, b: 1, a: 1}
+  enemyColor: {r: 1, g: 0.48113203, b: 0.48113203, a: 1}
   initalSpeed: 10
+  magicTrailParticles: {fileID: 7815156642205528027, guid: 6feb648756c372e419f00c3d0dfe5801, type: 3}
+  magicImpactParticles: {fileID: 4084952641158160273, guid: 414155e67613aa04390a087ac71a9ada, type: 3}
   spriteRenderer: {fileID: 7234685790748477549}
   entityRoleComponent: {fileID: 6404687732102941453}

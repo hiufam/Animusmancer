@@ -7,7 +7,12 @@ public class MagicProjectile : Projectile
   public float penetration = 1f;
   public float increasedPenetration = 0f;
 
+  [Header("Magic Particles")]
+  public ParticleSystem magicTrailParticles;
+  public ParticleSystem magicImpactParticles;
+
   private HealthComponent healthComponent;
+  private ParticleSystem magicTrailParticlesInstance;
 
   protected override void Awake()
   {
@@ -40,6 +45,8 @@ public class MagicProjectile : Projectile
     }
 
     base.Hit(gameObject);
+
+    InstantiateMagicImpactParticles();
   }
 
   public void Initialize(Vector2 direction, float increasedDamage = 0, float increasedSanityDamage = 0, float increasedPenetration = 0f)
@@ -53,6 +60,7 @@ public class MagicProjectile : Projectile
     healthComponent.SetMaxHealth(penetration + increasedPenetration);
 
     Rotate(direction);
+    InstantiateMagicTrailParticles();
   }
 
   private void Move(Vector2 direction)
@@ -64,5 +72,25 @@ public class MagicProjectile : Projectile
   {    
     float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
     transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+  }
+  private void InstantiateMagicTrailParticles()
+  {
+    if (magicTrailParticlesInstance != null)
+    {
+      magicTrailParticlesInstance.transform.SetParent(transform);
+      magicTrailParticlesInstance.transform.localRotation = Quaternion.identity;
+
+      return;      
+    }
+
+    magicTrailParticlesInstance = Instantiate(magicTrailParticles, transform.position, Quaternion.identity);
+
+    magicTrailParticlesInstance.transform.SetParent(transform);
+    magicTrailParticlesInstance.transform.localRotation = Quaternion.identity;
+  }
+
+  private void InstantiateMagicImpactParticles()
+  {
+    Instantiate(magicImpactParticles, transform.position, Quaternion.identity);
   }
 }

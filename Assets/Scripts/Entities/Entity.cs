@@ -407,7 +407,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
       EntityManager.Instance.HealFriendlyEntity(this);
     }
 
-    InstantiateTransformParticle();
+    InstantiateTransformParticles();
   }
 
   // Animations
@@ -572,7 +572,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   }
 
   // Particles
-  public void InstantiateTransformParticle()
+  private void InstantiateTransformParticles()
   {
     Instantiate(transformParticles, transform.position, Quaternion.identity);
   }
