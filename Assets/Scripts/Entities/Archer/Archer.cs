@@ -34,7 +34,7 @@ public class Archer : Entity
   {
     base.StopAttack();
 
-    elbow.transform.rotation = Quaternion.identity;
+    elbow.transform.localRotation = Quaternion.identity;
   }
 
   public override void Destruct()

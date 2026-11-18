@@ -90,7 +90,7 @@ public class Knight : Entity
 
     sword.DisableCollder();
     knightArm.Reset();
-    elbow.transform.rotation = Quaternion.identity;
+    elbow.transform.localRotation = Quaternion.identity;
   }
 
   public override void Destruct()

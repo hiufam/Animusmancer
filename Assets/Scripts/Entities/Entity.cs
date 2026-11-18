@@ -67,6 +67,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public float sanityDamageIncrease = 0f;
   public float exp = 0f;
   public int currentAnimation;
+  public int currentAnimationTrigger = -1;
   public string currentState = "";
   public Vector2 ragdollDirection = Vector2.zero;
   public Vector2 moveVector;
@@ -398,7 +399,15 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public void PlayAttackAnimation()
   {
     if (bodyAnimator == null || !bodyAnimator.HasState(0, AttackHash)) return;
+
+    if (currentAnimationTrigger != -1)
+    {
+      bodyAnimator.ResetTrigger(currentAnimationTrigger);
+    }
+
     bodyAnimator.SetTrigger(AttackHash);
+
+    currentAnimationTrigger = AttackHash;
     currentAnimation = AttackHash;
   }
   //

@@ -32,7 +32,7 @@ public class Wizard : Entity
 
   public override void StopAttack()
   {
-    elbow.transform.rotation = Quaternion.identity;
+    elbow.transform.localRotation = Quaternion.identity;
   }
 
   public override void Destruct()
