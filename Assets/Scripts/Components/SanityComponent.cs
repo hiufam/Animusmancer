@@ -11,6 +11,7 @@ public class SanityComponent : MonoBehaviour
 
   public Action OnNoSanity;
   public Action OnSanityGain;
+  public Action OnSanityReset;
   public Action<GameObject> OnSanityLose;
   public Action<GameObject, float> OnSanityChange;
 
@@ -29,7 +30,7 @@ public class SanityComponent : MonoBehaviour
     isPanic = false;
     sanity = maxSanity;
 
-    OnSanityChange?.Invoke(null, sanity);
+    OnSanityReset?.Invoke();
   }
 
   public void SetMaxSanity(float value, bool revive = false, bool refillSanity = true)
