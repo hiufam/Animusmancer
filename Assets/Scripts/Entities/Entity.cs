@@ -291,6 +291,30 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     this.attackTarget = attackTarget;
   }
 
+  public Vector2 GetAttackDirection()
+  {
+    Vector2 attackDir = Vector2.zero;
+
+    if (attackTarget)
+    {
+      Transform targetTransform = attackTarget.transform;
+
+      if (weapon && weapon.projectileOrigin)
+      {
+        attackDir = (targetTransform.position - weapon.projectileOrigin.position).normalized; 
+      }
+      else
+      {
+        attackDir = (targetTransform.position - transform.position).normalized;
+      }
+
+      SetAttackPosition(targetTransform.position); 
+    }
+
+    return attackDir;
+  }
+
+
   public void SetAttackPosition(Vector2? attackPosition)
   {
     this.attackPosition = attackPosition;

@@ -33,7 +33,7 @@ public class Staff : Weapon
 
   private void InitializeStaffProjectile(EntityType entityType, Vector2 direction, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
-    StaffProjectile staffProjectile = Instantiate(staffProjectilePrefab, transform.position, Quaternion.identity);
+    StaffProjectile staffProjectile = Instantiate(staffProjectilePrefab, projectileOrigin.position, Quaternion.identity);
     staffProjectile.Initialize(entityType, direction, increasedDamage, increasedSanityDamage);
   }
 }

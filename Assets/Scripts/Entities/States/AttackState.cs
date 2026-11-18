@@ -39,10 +39,7 @@ public class AttackState : State
 
     if (entity.attackTarget)
     {
-      Transform targetTransform = entity.attackTarget.transform;
-
-      attackDir = (targetTransform.position - entity.transform.position).normalized;
-      entity.SetAttackPosition(targetTransform.position); 
+      attackDir = entity.GetAttackDirection();
     }
   }
 

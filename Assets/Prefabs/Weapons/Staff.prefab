@@ -112,7 +112,7 @@ MonoBehaviour:
   bindTime: 0
   increasedDamage: 0
   increasedSanityDamage: 0
-  projectileOrigin: {fileID: 4923994591407313928}
+  projectileOrigin: {fileID: 6677982244304219133}
   owner: {fileID: 0}
   staffProjectilePrefab: {fileID: -4117474908235981205, guid: bbcadeddbf9eeed44b4a992cdd4cf9ce, type: 3}
 --- !u!114 &2202844107417966646
