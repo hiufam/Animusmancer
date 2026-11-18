@@ -3098,12 +3098,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35.05
+  m_fontSize: 36
   m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 16
-  m_fontSizeMax: 48
+  m_fontSizeMin: 12
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -3137,7 +3137,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 12, y: 12, z: 12, w: 12}
+  m_margin: {x: 6, y: 6, z: 6, w: 6}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -11365,7 +11365,7 @@ RectTransform:
   m_GameObject: {fileID: 1531901731}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 429481012}
@@ -11373,8 +11373,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 520, y: 40}
-  m_SizeDelta: {x: 75, y: 75}
+  m_AnchoredPosition: {x: 542, y: 50}
+  m_SizeDelta: {x: 106.25, y: 81.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1531901733
 MonoBehaviour:
@@ -11396,7 +11396,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6426937610240588234, guid: 522322124a3adde41a0a2c88db230959, type: 3}
+  m_Sprite: {fileID: -4180910457024464547, guid: 238d5782286bec248a6162c5c540f292, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -15894,7 +15894,7 @@ MonoBehaviour:
   enableKnightSpawningAt: 30
   enableArcherSpawningAt: 30
   enableBomberSpawningAt: 30
-  enableWizardSpawningAt: 30
+  enableWizardSpawningAt: 1
   originalKnightSpawnAttributes:
     spawnInterval: 1
     spawnCount: 1
@@ -15905,7 +15905,7 @@ MonoBehaviour:
     spawnInterval: 1.8
     spawnCount: 1
   originalWizardSpawnAttributes:
-    spawnInterval: 2
+    spawnInterval: 0.5
     spawnCount: 1
   spawnRect: {fileID: 2124992823}
   newKnightSpawnAttributes:
@@ -17938,6 +17938,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 19072429}
     m_Modifications:
+    - target: {fileID: 230514260851528660, guid: 114637e53ad2451449a9211b9a70321a, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 230514260851528660, guid: 114637e53ad2451449a9211b9a70321a, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1787207255809763682, guid: 114637e53ad2451449a9211b9a70321a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

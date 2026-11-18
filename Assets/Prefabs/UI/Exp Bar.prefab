@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Level 12
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: fa6ce39180727694385b7a13273d0e5d, type: 2}
-  m_sharedMaterial: {fileID: -5015145652668015390, guid: fa6ce39180727694385b7a13273d0e5d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1a546af770017b649b6f024bc6583897, type: 2}
+  m_sharedMaterial: {fileID: -8634048647779506777, guid: 1a546af770017b649b6f024bc6583897, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -92,7 +92,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 42
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
@@ -209,7 +209,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 120, y: 0}
-  m_SizeDelta: {x: 900, y: 8}
+  m_SizeDelta: {x: 900, y: 10}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5845327464223934075
 CanvasRenderer:
