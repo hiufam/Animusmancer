@@ -9,7 +9,14 @@ public class StaffProjectile : Projectile
   public SpriteRenderer spriteRenderer;
   public EntityRoleComponent entityRoleComponent;
 
-  public void FixedUpdate()
+  protected override void Start()
+  {
+    base.Start();
+
+    OnImpact += Impact;
+  }
+
+  private void FixedUpdate()
   {
     Move(direction);
   }
@@ -46,5 +53,14 @@ public class StaffProjectile : Projectile
     }
 
     base.Hit(gameObject);
+  }
+
+  private void Impact(GameObject gameObject)
+  {
+    if (gameObject.TryGetComponent(out Entity entity))
+    {
+      Vector2 dir = (gameObject.transform.position - transform.position).normalized;
+      entity.RecieveRagdollValues(dir);
+    }
   }
 }
