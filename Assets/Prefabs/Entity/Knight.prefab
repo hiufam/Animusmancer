@@ -963,6 +963,7 @@ MonoBehaviour:
     damageIncrease: 0
     sanityDamageIncrease: 0
     exp: 1
+  transformParticles: {fileID: 8376472909023242547, guid: dc0504bb3a7e577498dc5490b32b5bfe, type: 3}
   weapon: {fileID: 4126079314245550807}
   body: {fileID: 6041447165865781854}
   statDisplay: {fileID: 5207349390022815284}
