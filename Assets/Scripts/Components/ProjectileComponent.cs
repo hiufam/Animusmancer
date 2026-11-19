@@ -16,6 +16,9 @@ public class ProjectileComponent : MonoBehaviour
   public float bounceForce = 1f;
   public float bounceForceReductionStep = 0.1f;
 
+  [Header("Bound Particles")]
+  public ParticleSystem boundPartciles;
+
   [Header("Events")]
   public UnityEvent OnGroundHit;
   public UnityEvent OnNearGround;
@@ -183,5 +186,11 @@ public class ProjectileComponent : MonoBehaviour
     }
 
     bouncedTimes += 1;
+  }
+
+  public void InstantiateBoundParticle()
+  {
+    if (boundPartciles == null) return;
+    Instantiate(boundPartciles, projectedObject.transform.position, Quaternion.identity);
   }
 }
