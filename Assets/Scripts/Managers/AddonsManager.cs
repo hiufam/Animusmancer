@@ -63,7 +63,7 @@ public class AddonsManager : MonoBehaviour
 
   private void Start()
   {
-    HidePlaques();
+    // HidePlaques();
     HideConfirmButton();
     PopulateTiersPicks();
 

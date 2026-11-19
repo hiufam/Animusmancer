@@ -5,6 +5,9 @@ using UnityEngine.EventSystems;
 
 public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
+  private static readonly int ShakeHash = Animator.StringToHash("Shake");
+  private static readonly int HideHash = Animator.StringToHash("Hide");
+  private static readonly int ShowHash = Animator.StringToHash("Show");
   [Header("Attributes")]
   public int maxPositionAddons = 2;
   public int maxNegativeAddons = 2;
@@ -14,8 +17,12 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
   public TextMeshProUGUI[] positiveAddonsDisplay;
   public TextMeshProUGUI[] negativeAddonsDisplay;
 
-  private Plaque[] plaques;
+  [Header("Obejcts")]
+  public Animator objectAnimator;
+  public Animator wrapperAnimator;
+
   private int index;
+  private Plaque[] plaques;
 
   private void Awake()
   {
@@ -38,6 +45,7 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
   private void ShowOutline()
   {
     outline.SetActive(true);
+    wrapperAnimator.Play(ShakeHash);
   }
 
   private void ShowOutlineOnSelect(int selectedIndex)
@@ -54,13 +62,17 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
 
   public void Hide()
   {
-    gameObject.SetActive(false);
+    // gameObject.SetActive(false);
+    objectAnimator.ResetTrigger(ShowHash);
+    objectAnimator.SetTrigger(HideHash);
     HideOutline();
   }
 
   public void Show()
   {
-    gameObject.SetActive(true);
+    // gameObject.SetActive(true);
+    objectAnimator.ResetTrigger(HideHash);
+    objectAnimator.SetTrigger(ShowHash);
     HideOutline();
   }
 
