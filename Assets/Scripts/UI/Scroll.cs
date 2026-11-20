@@ -8,10 +8,18 @@ using UnityEngine.UI;
 
 public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
+  private static readonly int ShakeHash = Animator.StringToHash("Shake");
+  private static readonly int HideHash = Animator.StringToHash("Hide");
+  private static readonly int ShowHash = Animator.StringToHash("Show");
+
   [Header("UI")]
   public Image icon;
   public TextMeshProUGUI description;
   public GameObject outline;
+
+  [Header("Obejcts")]
+  public Animator objectAnimator;
+  public Animator wrapperAnimator;
 
   [Header("Reading")]
   public int index;
@@ -29,11 +37,15 @@ public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
   private void HideOutline()
   {
     outline.SetActive(false);
+
+    transform.localScale = new Vector3(1f, 1f, 1f); 
   }
 
   private void ShowOutline()
   {
     outline.SetActive(true);
+
+    wrapperAnimator.Play(ShakeHash);
   }
 
   private void ShowOutlineOnSelect(List<int> selectedIndices)
@@ -50,19 +62,33 @@ public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
 
   public void Hide()
   {
-    gameObject.SetActive(false);
+    // gameObject.SetActive(false);
+    objectAnimator.ResetTrigger(ShowHash);
+    objectAnimator.SetTrigger(HideHash);
     HideOutline();
   }
 
   public void Show()
   {
-    gameObject.SetActive(true);
+    // gameObject.SetActive(true);
+    objectAnimator.ResetTrigger(HideHash);
+    objectAnimator.SetTrigger(ShowHash);
     HideOutline();
   }
+
 
   public void Choose()
   {
     ItemsManager.Instance.SelectScroll(index);
+
+    if (!ItemsManager.Instance.selectedItemIndices.Contains(index))
+    {
+      transform.localScale = new Vector3(1f, 1f, 1f); 
+    }
+    else
+    {
+      transform.localScale = new Vector3(1.1f, 1.1f, 1.1f); 
+    }
   }
 
   public void InsertItem(Item item)

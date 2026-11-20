@@ -8,6 +8,7 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
   private static readonly int ShakeHash = Animator.StringToHash("Shake");
   private static readonly int HideHash = Animator.StringToHash("Hide");
   private static readonly int ShowHash = Animator.StringToHash("Show");
+
   [Header("Attributes")]
   public int maxPositionAddons = 2;
   public int maxNegativeAddons = 2;
