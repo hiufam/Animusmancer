@@ -222,9 +222,14 @@ public class AddonsManager : MonoBehaviour
 
     addonsPlaques[index] = dict;
 
+    usedRefresh += 1;
+
     plaques[index].InsertAddons(dict[AddonStatusType.Positive], dict[AddonStatusType.Negative]);
 
-    usedRefresh += 1;
+    foreach (var item in plaques)
+    {
+      item.SetRefreshCount(TotalRefreshCounts - usedRefresh);
+    }
 
     return dict;
   }
@@ -242,6 +247,7 @@ public class AddonsManager : MonoBehaviour
       addonsPlaques[i] = dict;
 
       plaques[i].InsertAddons(dict[AddonStatusType.Positive], dict[AddonStatusType.Negative]);
+      plaques[i].SetRefreshCount(TotalRefreshCounts);
     }
 
     return addonsPlaques;

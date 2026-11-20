@@ -14,6 +14,7 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
 
   [Header("UI")]
   public GameObject outline;
+  public RefreshButton refreshButton;
   public TextMeshProUGUI[] positiveAddonsDisplay;
   public TextMeshProUGUI[] negativeAddonsDisplay;
 
@@ -40,6 +41,8 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
   private void HideOutline()
   {
     outline.SetActive(false);
+
+    transform.localScale = new Vector3(1f, 1f, 1f); 
   }
 
   private void ShowOutline()
@@ -80,6 +83,15 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
   {
     ShowOutline();
     AddonsManager.Instance.SelectPlaque(Array.IndexOf(plaques, this));
+
+    if (AddonsManager.Instance.selectedItemIndex != index)
+    {
+      transform.localScale = new Vector3(1f, 1f, 1f); 
+    }
+    else
+    {
+      transform.localScale = new Vector3(1.1f, 1.1f, 1.1f); 
+    }
   }
 
   public void Reroll()
@@ -88,6 +100,19 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
       index: index,
       totalTiers: AddonsManager.Instance.plaquesTiers[index]
     );
+  }
+
+  public void SetRefreshCount(int count)
+  {
+    if (count <= 0)
+    {
+      refreshButton.gameObject.SetActive(false);
+    }
+    else
+    {
+      refreshButton.gameObject.SetActive(true);
+      refreshButton.SetRefreshCount(count);
+    }
   }
 
   public void InsertAddons(Addon[] positiveAddons, Addon[] negativeAddons)
