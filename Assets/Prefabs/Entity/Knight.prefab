@@ -983,6 +983,10 @@ MonoBehaviour:
   bodyAnimator: {fileID: 7283539226402532785}
   ragdollProjectile: {fileID: -8867758551039944969}
   shadow: {fileID: 8194593397335913356}
+  spriteRenderers:
+  - {fileID: 4935530680835768796}
+  - {fileID: 4690511884097872398}
+  - {fileID: 1738631196174124423}
   isBinded: 0
   speed: 0
   attackSpeed: 0
@@ -1191,6 +1195,11 @@ MonoBehaviour:
 --- !u!4 &4473017874364644065 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3809349079580536492, guid: 75242ebd7d29d2044bae8ed21f729763, type: 3}
+  m_PrefabInstance: {fileID: 778802506441544781}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &4690511884097872398 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5464792098874537539, guid: 75242ebd7d29d2044bae8ed21f729763, type: 3}
   m_PrefabInstance: {fileID: 778802506441544781}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2308405781264787519

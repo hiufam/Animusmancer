@@ -501,6 +501,9 @@ MonoBehaviour:
   bodyAnimator: {fileID: 8035116259095361998}
   ragdollProjectile: {fileID: -5843179958076104140}
   shadow: {fileID: 1149792386549165024}
+  spriteRenderers:
+  - {fileID: 6992693024061445204}
+  - {fileID: 8646005356501993654}
   isBinded: 0
   speed: 0
   attackSpeed: 0
@@ -1036,6 +1039,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c1df18bb496c934f9d223ee8ab8e2b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bow
+--- !u!212 &8646005356501993654 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 6423129779151822212, guid: 791f261193a291d4aa013344df4a6517, type: 3}
+  m_PrefabInstance: {fileID: 3377491435837117746}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3779114992388273329
 PrefabInstance:
   m_ObjectHideFlags: 0

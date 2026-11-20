@@ -57,6 +57,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public Animator bodyAnimator;
   public ProjectileComponent ragdollProjectile;
   public ShadowComponent shadow;
+  public SpriteRenderer[] spriteRenderers;
 
   [Header("Entity Reading")]
   public bool isBinded = false;
@@ -152,6 +153,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     ResetState();
     ResetRagdoll();
     ResetShadow();
+    ResetSrpitesColor();
   }
 
   public virtual void InitializeAttributes()
@@ -438,6 +440,24 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
     currentAnimationTrigger = AttackHash;
     currentAnimation = AttackHash;
+  }
+  //
+
+  // Sprite
+  public void DarkenSpritesColor()
+  {
+    foreach (var item in spriteRenderers)
+    {
+      item.color = Color.gray;
+    }
+  }
+
+  public void ResetSrpitesColor()
+  {
+    foreach (var item in spriteRenderers)
+    {
+      item.color = Color.white;
+    }
   }
   //
 

@@ -38,6 +38,7 @@ public class Wizard : Entity
   public override void Destruct()
   {
     EnableRagdoll(ragdollDirection);
+    DarkenSpritesColor();
 
     StartCoroutine(Delay(6f, () =>
     {
