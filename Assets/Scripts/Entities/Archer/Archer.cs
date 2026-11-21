@@ -39,19 +39,14 @@ public class Archer : Entity
 
   public override void Destruct()
   {
-    EnableRagdoll(ragdollDirection);
-    DarkenSpritesColor();
+    base.Destruct();
 
     StartCoroutine(Delay(6f, () =>
     {
       ArchersPool.Instance.pool.Release(this);
     }));
-
-    if (EType == EntityType.Enemy)
-    {
-      ExperienceManager.Instance.GainExp(exp);
-    }
   }
+
   public override AddonTargetType[] GetAddonTags()
   {
     AddonTargetType[] entityAddonTargetTypes =  base.GetAddonTags();

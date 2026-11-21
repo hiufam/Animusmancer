@@ -95,18 +95,12 @@ public class Knight : Entity
 
   public override void Destruct()
   {
-    EnableRagdoll(ragdollDirection);
-    DarkenSpritesColor();
+    base.Destruct();
 
     StartCoroutine(Delay(6f, () =>
     {
       KnightsPool.Instance.pool.Release(this);
     }));
-
-    if (EType == EntityType.Enemy)
-    {
-      ExperienceManager.Instance.GainExp(exp);
-    }
   }
 
   public override void InitializeAttributes()

@@ -258,7 +258,18 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public abstract void Attack(Vector2? dir = null);
 
   // Others
-  public abstract void Destruct();
+  public virtual void Destruct()
+  {
+    EnableRagdoll(ragdollDirection);
+    DarkenSpritesColor();
+
+    if (EType == EntityType.Enemy)
+    {
+      ExperienceManager.Instance.GainExp(exp);
+    }
+
+    EntityManager.Instance.InstantiateHurtAudio(this);
+  }
 
   public void ReceiveBind(float value)
   {

@@ -11,6 +11,7 @@ public class EntityManager : MonoBehaviour
   [Header("SFX")]
   public AudioClip transformAudio;
   public AudioClip grassStepAudio;
+  public AudioClip hurtAudio;
 
   [Header("Entity Particles")]
   public ParticleSystem transformParticles;
@@ -81,6 +82,11 @@ public class EntityManager : MonoBehaviour
   public void InstantiateStepAudio(Entity entity)
   {
     SoundFXManager.Instance.PlaySoundFXClip(grassStepAudio, entity.transform, 0.25f, pitch: new(1f, 1.25f));
+  }
+
+  public void InstantiateHurtAudio(Entity entity)
+  {
+    SoundFXManager.Instance.PlaySoundFXClip(hurtAudio, entity.transform, 1f, pitch: new(1f, 1.25f));
   }
 
   public void InstantiateTransformParticles(Entity entity)

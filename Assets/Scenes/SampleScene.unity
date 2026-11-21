@@ -2188,7 +2188,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4014602626163828721, guid: 181bd7a0d3a649c428776c77bfb4438d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -16144,6 +16144,7 @@ MonoBehaviour:
   increasedHealOnFriendlyConversion: 0
   transformAudio: {fileID: 8300000, guid: c147000e30902a648bf21a787a3cf5e8, type: 3}
   grassStepAudio: {fileID: 8300000, guid: 188d5fd583b2f7841aef411f3db31014, type: 3}
+  hurtAudio: {fileID: 8300000, guid: 6219ac9c17203ec4a9b0386684572832, type: 3}
   transformParticles: {fileID: 8376472909023242547, guid: dc0504bb3a7e577498dc5490b32b5bfe, type: 3}
   currentItems: []
 --- !u!114 &1938114270
