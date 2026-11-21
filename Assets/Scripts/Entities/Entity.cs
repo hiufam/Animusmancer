@@ -45,8 +45,6 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public AttackRange attackRange;
   public OriginalAttributes originalAttributes;
 
-  [Header("Entity Particles")]
-  public ParticleSystem transformParticles;
 
   [Header("Entity Items")]
   public Weapon weapon;
@@ -409,7 +407,9 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
       EntityManager.Instance.HealFriendlyEntity(this);
     }
 
-    InstantiateTransformParticles();
+
+    EntityManager.Instance.InstantiateTransformAudio(this);
+    EntityManager.Instance.InstantiateTransformParticles(this);
   }
 
   // Animations
@@ -590,11 +590,4 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     yield return new WaitForSeconds(delay);
     action?.Invoke();
   }
-
-  // Particles
-  private void InstantiateTransformParticles()
-  {
-    Instantiate(transformParticles, transform.position, Quaternion.identity);
-  }
-  //
 }

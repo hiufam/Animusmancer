@@ -8,6 +8,12 @@ public class EntityManager : MonoBehaviour
   [Header("Items Effects")]
   public float increasedHealOnFriendlyConversion = 0f;
 
+  [Header("SFX")]
+  public AudioClip transformAudio;
+
+  [Header("Entity Particles")]
+  public ParticleSystem transformParticles;
+
   [Header("Reading")]
   public Item[] currentItems;
 
@@ -64,5 +70,15 @@ public class EntityManager : MonoBehaviour
   {
     float healAmount = Mathf.Ceil(entity.healthComponent.maxHealth * (healOnFriendlyConversion + increasedHealOnFriendlyConversion));
     entity.healthComponent.AffectHealth(healAmount);
+  }
+
+  public void InstantiateTransformAudio(Entity entity)
+  {
+    SoundFXManager.Instance.PlaySoundFXClip(transformAudio, entity.transform, 1f, pitch: new(1f, 1.1f));
+  }
+
+  public void InstantiateTransformParticles(Entity entity)
+  {
+    Instantiate(transformParticles, entity.transform.position, Quaternion.identity);
   }
 }
