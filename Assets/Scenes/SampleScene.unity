@@ -16016,9 +16016,9 @@ MonoBehaviour:
   spawnIntervalIncreaseFactor: 0.08
   attributesUpdateInterval: 1
   enableKnightSpawningAt: 1
-  enableArcherSpawningAt: 1
+  enableArcherSpawningAt: 30
   enableBomberSpawningAt: 1
-  enableWizardSpawningAt: 1
+  enableWizardSpawningAt: 30
   originalKnightSpawnAttributes:
     spawnInterval: 1
     spawnCount: 1
@@ -16143,6 +16143,7 @@ MonoBehaviour:
   healOnFriendlyConversion: 0
   increasedHealOnFriendlyConversion: 0
   transformAudio: {fileID: 8300000, guid: c147000e30902a648bf21a787a3cf5e8, type: 3}
+  grassStepAudio: {fileID: 8300000, guid: 188d5fd583b2f7841aef411f3db31014, type: 3}
   transformParticles: {fileID: 8376472909023242547, guid: dc0504bb3a7e577498dc5490b32b5bfe, type: 3}
   currentItems: []
 --- !u!114 &1938114270

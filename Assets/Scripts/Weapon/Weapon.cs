@@ -14,7 +14,7 @@ public abstract class Weapon : MonoBehaviour
 {
   public abstract WeaponType WType { get; }
 
-  [Header("Attributes")]
+  [Header("Weapon Attributes")]
   public float naturalDamage = 0f;
   public float sanityDamage = 0f;
   public float knockbackForce = 0f;
@@ -22,10 +22,10 @@ public abstract class Weapon : MonoBehaviour
   public float increasedDamage = 0;
   public float increasedSanityDamage = 0;
 
-  [Header("Object")]
+  [Header("Weapon Object")]
   public Transform projectileOrigin;
 
-  [Header("Reading")]
+  [Header("Weapon Reading")]
   public GameObject owner;
 
   public Action OnEndAttack;

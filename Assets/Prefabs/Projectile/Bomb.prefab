@@ -145,11 +145,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d23754e9f447904e9bba1e8a082722b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileComponent
-  rotateObject: 1
+  rotateActualObject: 1
+  rotateProjectedObject: 1
   downForce: 10
   nearGroundThreshold: 0.12
+  projectedObjectOffset: {x: 0, y: 0}
   bounceForce: 2
   bounceForceReductionStep: 1
+  boundPartciles: {fileID: 0}
   OnGroundHit:
     m_PersistentCalls:
       m_Calls:
@@ -272,6 +275,7 @@ MonoBehaviour:
   speed: 0
   direction: {x: 0, y: 0}
   knockbackForce: 500
+  explosionAudio: {fileID: 8300000, guid: 2fcf9507eadded6488ad0acdf134bd43, type: 3}
   debrisParticles: {fileID: 6802837730232427229, guid: 1a0b69d11d2b66647a411c77c9547c93, type: 3}
   explosionParticles: {fileID: 3778959539378612673, guid: 6c7bebbff50130a4c81381b93ad6f48b, type: 3}
   attackRange: {fileID: 2270278269440580520}
@@ -279,6 +283,7 @@ MonoBehaviour:
   actualSpriteRenderer: {fileID: 5882019724522682992}
   projectileComponent: {fileID: 2554727538975331889}
   entityRoleComponent: {fileID: 1527040250140281034}
+  exploded: 0
 --- !u!1 &5411031990507672827
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public enum RoleType
 {
@@ -407,7 +408,6 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
       EntityManager.Instance.HealFriendlyEntity(this);
     }
 
-
     EntityManager.Instance.InstantiateTransformAudio(this);
     EntityManager.Instance.InstantiateTransformParticles(this);
   }
@@ -440,6 +440,13 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
     currentAnimationTrigger = AttackHash;
     currentAnimation = AttackHash;
+  }
+  //
+
+  //Sound
+  public void PlayWalkSound()
+  {
+    EntityManager.Instance.InstantiateStepAudio(this);
   }
   //
 

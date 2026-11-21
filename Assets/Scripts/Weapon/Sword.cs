@@ -5,6 +5,9 @@ public class Sword : Weapon, ISword
 {
   public override WeaponType WType => WeaponType.Sword;
 
+  [Header("Sword SFX")]
+  public AudioClip slashAudio;
+
   private Collider2D cl;
 
   public event Func<Collider2D, bool> OnContact;
@@ -23,6 +26,8 @@ public class Sword : Weapon, ISword
   {
     base.Use(dir, increasedDamage, increasedSanityDamage);
     EnableCollider();
+
+    SoundFXManager.Instance.PlaySoundFXClip(slashAudio, transform, 0.7f, pitch: new(1f, 1.2f));
   }
 
   public override void EndUse()

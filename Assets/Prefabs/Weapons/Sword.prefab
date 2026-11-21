@@ -156,8 +156,11 @@ MonoBehaviour:
   sanityDamage: 0
   knockbackForce: 400
   bindTime: 0.5
+  increasedDamage: 0
+  increasedSanityDamage: 0
   projectileOrigin: {fileID: 0}
   owner: {fileID: 0}
+  slashAudio: {fileID: 8300000, guid: 9bb91907d2835a546ba3005920d43706, type: 3}
 --- !u!114 &3924898919197760427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173,5 +176,6 @@ MonoBehaviour:
   enemySprite: {fileID: 467251680432482260, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   friendlySprite: {fileID: 8132880689018214733, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   attackCollider: {fileID: 609166152183840847}
+  impactCollider: {fileID: 0}
   spriteRenderer: {fileID: 5464792098874537539}
   type: 0

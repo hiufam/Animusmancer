@@ -7,6 +7,9 @@ public class Bomb : Projectile
   [Header("Bomb Attributes")]
   public float knockbackForce = 450f;
 
+  [Header("Bomb SFX")]
+  public AudioClip explosionAudio;
+
   [Header("Particles")]
   public DebrisParticles debrisParticles;
   public ParticleSystem explosionParticles;
@@ -87,6 +90,8 @@ public class Bomb : Projectile
     SpawnDebrisParticles();
 
     StartCoroutine(Deplay(action: () => Destroy(gameObject)));
+
+    SoundFXManager.Instance.PlaySoundFXClip(explosionAudio, transform, 0.4f, pitch: new(1f, 1.2f));
   }
 
   private IEnumerator Deplay(float delay = 0.1f, Action action = null)
