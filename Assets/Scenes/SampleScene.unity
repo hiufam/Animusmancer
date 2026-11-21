@@ -15962,6 +15962,7 @@ GameObject:
   - component: {fileID: 1938114266}
   - component: {fileID: 1938114268}
   - component: {fileID: 1938114269}
+  - component: {fileID: 1938114270}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -16142,6 +16143,22 @@ MonoBehaviour:
   healOnFriendlyConversion: 0
   increasedHealOnFriendlyConversion: 0
   currentItems: []
+--- !u!114 &1938114270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938114261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 103ae2634b6d6924c894ab6ff1b03e24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundFXManager
+  maxDuplicatedSoundClips: 5
+  audibleRadius: 25
+  soundFXObject: {fileID: 8300946038191189663, guid: b97352e55e2ba6540b8c0ab6039c32e8, type: 3}
+  soundPrefab: {fileID: -1923179170675787334, guid: b97352e55e2ba6540b8c0ab6039c32e8, type: 3}
 --- !u!213 &1942814639
 Sprite:
   m_ObjectHideFlags: 0
