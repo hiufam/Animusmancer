@@ -1567,6 +1567,8 @@ MonoBehaviour:
   negativeAddonsDisplay:
   - {fileID: 3244231943117138111}
   - {fileID: 1660954038988536427}
+  outlineSound: {fileID: 8300000, guid: 9959b170981407d46ac6682bc0d03142, type: 3}
+  selectSound: {fileID: 8300000, guid: e223496917f3ecd4692cd9cec524b608, type: 3}
   objectAnimator: {fileID: 1263185893306499403}
   wrapperAnimator: {fileID: 4587521444497862977}
 --- !u!1 &9080835168981509126

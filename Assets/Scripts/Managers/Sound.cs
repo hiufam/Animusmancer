@@ -49,7 +49,7 @@ public class Sound : MonoBehaviour
 
   private IEnumerator WaitForAction(float time, Action action)
   {
-    yield return new WaitForSeconds(time);
+    yield return new WaitForSecondsRealtime(time);
     action?.Invoke();
   }
 

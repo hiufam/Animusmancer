@@ -17,6 +17,10 @@ public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
   public TextMeshProUGUI description;
   public GameObject outline;
 
+  [Header("SFX")]
+  public AudioClip outlineSound;
+  public AudioClip selectSound;
+
   [Header("Obejcts")]
   public Animator objectAnimator;
   public Animator wrapperAnimator;
@@ -46,6 +50,8 @@ public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     outline.SetActive(true);
 
     wrapperAnimator.Play(ShakeHash);
+
+    SoundFXManager.Instance.PlaySoundFXClip(outlineSound, transform, 0.1f, pitch: new(1f, 1.2f));
   }
 
   private void ShowOutlineOnSelect(List<int> selectedIndices)
@@ -87,7 +93,9 @@ public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     }
     else
     {
-      transform.localScale = new Vector3(1.1f, 1.1f, 1.1f); 
+      transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
+
+      SoundFXManager.Instance.PlaySoundFXClip(selectSound, transform, 1f, pitch: new(1f, 1.2f));
     }
   }
 
