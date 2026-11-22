@@ -8,6 +8,9 @@ public class Wand : Weapon
   public float lifeSteal = 0f;
   public float increasedPenetration = 0f;
 
+  [Header("Wand SFX")]
+  public AudioClip shootSound;
+
   [Header("Wand Objects")]
   public MagicProjectile magicProjectilePrefab;
 
@@ -29,6 +32,8 @@ public class Wand : Weapon
       magicProjectile.Initialize(dir.Value, increasedDamage, increasedSanityDamage, increasedPenetration);
       magicProjectile.OnImpact = MagicProjectileImpact;
     }
+
+    SoundFXManager.Instance.PlaySoundFXClip(shootSound, transform, 0.25f, pitch: new(1f, 1.2f));
   }
 
   private void MagicProjectileImpact(GameObject _)

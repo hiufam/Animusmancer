@@ -114,6 +114,7 @@ MonoBehaviour:
   increasedSanityDamage: 0
   projectileOrigin: {fileID: 6677982244304219133}
   owner: {fileID: 0}
+  shootAudio: {fileID: 8300000, guid: ffbe5e4e9fb76f54da043ca76778ce48, type: 3}
   staffProjectilePrefab: {fileID: -4117474908235981205, guid: bbcadeddbf9eeed44b4a992cdd4cf9ce, type: 3}
 --- !u!114 &2202844107417966646
 MonoBehaviour:

@@ -11,6 +11,9 @@ public class MagicProjectile : Projectile
   public ParticleSystem magicTrailParticles;
   public ParticleSystem magicImpactParticles;
 
+  [Header("Magic SFX")]
+  public AudioClip magicHitSound;
+
   private HealthComponent healthComponent;
   private ParticleSystem magicTrailParticlesInstance;
 
@@ -47,6 +50,8 @@ public class MagicProjectile : Projectile
     base.Hit(gameObject);
 
     InstantiateMagicImpactParticles();
+
+    SoundFXManager.Instance.PlaySoundFXClip(magicHitSound, transform, 0.5f, pitch: new(1f, 1.2f));
   }
 
   public void Initialize(Vector2 direction, float increasedDamage = 0, float increasedSanityDamage = 0, float increasedPenetration = 0f)

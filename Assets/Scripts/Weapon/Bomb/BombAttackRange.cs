@@ -18,7 +18,17 @@ public class BombAttackRange : MonoBehaviour
 
     if (collision.TryGetComponent(out Entity entity))
     {
-      entity.RecieveRagdollValues(dir);
+      if (dir == Vector2.zero)
+      {
+        float x = UnityEngine.Random.Range(-1f, 1f);
+        float y = UnityEngine.Random.Range(-1f, 1f);
+
+        entity.RecieveRagdollValues(new(x, y));
+      }
+      else
+      {
+        entity.RecieveRagdollValues(dir);
+      }
     }
 
     if (collision.TryGetComponent(out HealthComponent healthComponent))

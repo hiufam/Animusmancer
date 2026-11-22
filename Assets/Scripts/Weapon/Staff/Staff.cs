@@ -2,7 +2,10 @@ using UnityEngine;
 
 public class Staff : Weapon
 {
-  [Header("Item")]
+  [Header("Staff SFX")]
+  public AudioClip shootAudio;
+
+  [Header("Staff Item")]
   public StaffProjectile staffProjectilePrefab;
   
   private EntityRoleComponent entityRoleComponent;
@@ -24,6 +27,8 @@ public class Staff : Weapon
     }
 
     EndUse();
+
+    SoundFXManager.Instance.PlaySoundFXClip(shootAudio, transform, 0.25f, pitch: new(1f, 1.2f));
   }
 
   public override void EndUse()

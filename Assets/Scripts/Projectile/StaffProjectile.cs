@@ -11,6 +11,9 @@ public class StaffProjectile : Projectile
   public ParticleSystem magicTrailParticles;
   public ParticleSystem magicImpactParticles;
 
+  [Header("Magic SFX")]
+  public AudioClip magicHitSound;
+
   [Header("Staff Objects")]
   public SpriteRenderer spriteRenderer;
   public EntityRoleComponent entityRoleComponent;
@@ -64,6 +67,8 @@ public class StaffProjectile : Projectile
     base.Hit(gameObject);
 
     InstantiateMagicImpactParticles();
+
+    SoundFXManager.Instance.PlaySoundFXClip(magicHitSound, transform, 0.5f, pitch: new(0.9f, 1.1f));
   }
 
   private void Impact(GameObject gameObject)
@@ -71,7 +76,18 @@ public class StaffProjectile : Projectile
     if (gameObject.TryGetComponent(out Entity entity))
     {
       Vector2 dir = (gameObject.transform.position - transform.position).normalized;
-      entity.RecieveRagdollValues(dir);
+
+      if (dir == Vector2.zero)
+      {
+        float x = UnityEngine.Random.Range(-1f, 1f);
+        float y = UnityEngine.Random.Range(-1f, 1f);
+
+        entity.RecieveRagdollValues(new(x, y));
+      }
+      else
+      {
+        entity.RecieveRagdollValues(dir);
+      }
     }
   }
 

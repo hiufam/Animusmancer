@@ -183,5 +183,6 @@ MonoBehaviour:
   initalSpeed: 10
   magicTrailParticles: {fileID: 7815156642205528027, guid: 6feb648756c372e419f00c3d0dfe5801, type: 3}
   magicImpactParticles: {fileID: 4084952641158160273, guid: 414155e67613aa04390a087ac71a9ada, type: 3}
+  magicHitSound: {fileID: 8300000, guid: 862e2b325fcca4c45aa3184f5ae3a956, type: 3}
   spriteRenderer: {fileID: 7234685790748477549}
   entityRoleComponent: {fileID: 6404687732102941453}

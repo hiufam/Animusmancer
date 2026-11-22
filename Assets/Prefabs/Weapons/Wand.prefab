@@ -105,8 +105,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48f9b2b5e3230b448bee5ed867ad8a86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wand
+  naturalDamage: 0
+  sanityDamage: 0
+  knockbackForce: 0
+  bindTime: 0
+  increasedDamage: 0
+  increasedSanityDamage: 0
   projectileOrigin: {fileID: 6677982244304219133}
   owner: {fileID: 0}
+  lifeSteal: 0
+  increasedPenetration: 0
+  shootSound: {fileID: 8300000, guid: 805058df8948e994eb40043d69500994, type: 3}
   magicProjectilePrefab: {fileID: 8006939405344699231, guid: 9982c7718dcbd6d4fa1e6bccaf5317a6, type: 3}
 --- !u!1 &7448644353038549715
 GameObject:

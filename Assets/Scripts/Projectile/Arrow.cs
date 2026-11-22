@@ -79,10 +79,21 @@ public class Arrow : Projectile
 
   private void Impact(GameObject gameObject)
   {
-    Vector2 dir = (gameObject.transform.position - transform.position).normalized;
     if (gameObject.TryGetComponent(out Entity entity))
     {
-      entity.RecieveRagdollValues(dir);
+      Vector2 dir = (gameObject.transform.position - transform.position).normalized;
+
+      if (dir == Vector2.zero)
+      {
+        float x = UnityEngine.Random.Range(-1f, 1f);
+        float y = UnityEngine.Random.Range(-1f, 1f);
+
+        entity.RecieveRagdollValues(new(x, y));
+      }
+      else
+      {
+        entity.RecieveRagdollValues(dir);
+      }
     }
   }
 }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Archer : Entity
 {
-  [Header("Objects")]
+  [Header("Archer Objects")]
   public GameObject hand;
   public GameObject elbow;
 

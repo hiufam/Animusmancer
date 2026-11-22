@@ -3,14 +3,17 @@ using UnityEngine;
 
 public class Bow : Weapon
 {
-  [Header("Attributes")]
+  [Header("Bow Attributes")]
   public float strength = 10f;
   public float angle = Mathf.PI / 4;
 
-  [Header("Item")]
+  [Header("Bow SFX")]
+  public AudioClip shootAudio;
+
+  [Header("Bow Item")]
   public Arrow arrowPrefab;
 
-  [Header("Reading")]
+  [Header("Bow Reading")]
   public float aimDistance = 0f;
   
   private EntityRoleComponent entityRoleComponent;
@@ -32,6 +35,8 @@ public class Bow : Weapon
     }
 
     EndUse();
+
+    SoundFXManager.Instance.PlaySoundFXClip(shootAudio, transform, 0.5f, pitch: new(1f, 1.2f));
   }
 
   public override void EndUse()

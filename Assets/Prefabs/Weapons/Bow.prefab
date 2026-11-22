@@ -109,10 +109,13 @@ MonoBehaviour:
   sanityDamage: 0
   knockbackForce: 0
   bindTime: 0
+  increasedDamage: 0
+  increasedSanityDamage: 0
   projectileOrigin: {fileID: 0}
   owner: {fileID: 0}
   strength: 10
   angle: 0.7853982
+  shootAudio: {fileID: 8300000, guid: f7ad5f2490f8aa34ca44b1a4eca7ff4f, type: 3}
   arrowPrefab: {fileID: -2492110681446973188, guid: 6d1c63db44fd07b42a807bccb64aeef2, type: 3}
   aimDistance: 0
 --- !u!114 &6346050454123427394
@@ -130,5 +133,6 @@ MonoBehaviour:
   enemySprite: {fileID: 2645001638918858872, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   friendlySprite: {fileID: 2645001638918858872, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   attackCollider: {fileID: 0}
+  impactCollider: {fileID: 0}
   spriteRenderer: {fileID: 6423129779151822212}
   type: 0
