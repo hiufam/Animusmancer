@@ -16086,6 +16086,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceManager
   expDenominator: 0.6
   expExponent: 1.1
+  levelupSound: {fileID: 8300000, guid: c2165c69eb2358c43864f0b1283593f7, type: 3}
   bar: {fileID: 2100871176}
   levelDisplay: {fileID: 1439113519}
   currentLevel: 1

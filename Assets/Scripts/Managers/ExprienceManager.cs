@@ -13,6 +13,9 @@ public class ExperienceManager : MonoBehaviour
   public float expDenominator = 0.3f;
   public float expExponent = 2f;
 
+  [Header("SFX")]
+  public AudioClip levelupSound;
+
   [Header("UI")]
   public RectTransform bar;
   public TextMeshProUGUI levelDisplay;
@@ -62,6 +65,9 @@ public class ExperienceManager : MonoBehaviour
   public void LevelUp()
   {
     currentLevel += 1;
+
+    SoundFXManager.Instance.PlaySoundFXClip(levelupSound, transform, 1f);
+
     OnLevelup?.Invoke(currentLevel);
   }
 }
