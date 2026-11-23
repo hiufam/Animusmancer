@@ -9,7 +9,7 @@ public class ItemsManager : MonoBehaviour
   public int selectedItemsCount = 2;
 
   [Header("UI")]
-  public Scroll[] scrolls = new Scroll[3];
+  public Scroll[] scrolls = new Scroll[4];
   public Button confirmButton;
 
   [Header("Reading")]
@@ -180,7 +180,7 @@ public class ItemsManager : MonoBehaviour
     OnPickItem?.Invoke();
   }
 
-  private Item[] GetRandomItems(int count = 3)
+  private Item[] GetRandomItems(int count = 4)
   {
     List<int> randomIndices = new();
     Item[] pickedItems = new Item[count];

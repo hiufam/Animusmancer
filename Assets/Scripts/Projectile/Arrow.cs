@@ -88,7 +88,7 @@ public class Arrow : Projectile
         float x = UnityEngine.Random.Range(-1f, 1f);
         float y = UnityEngine.Random.Range(-1f, 1f);
 
-        entity.RecieveRagdollValues(new(x, y));
+        entity.RecieveRagdollValues(new Vector2(x, y).normalized);
       }
       else
       {

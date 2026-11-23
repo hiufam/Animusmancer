@@ -119,10 +119,10 @@ public class Tower : MonoBehaviour
 
     RemoveItemsEffects();
     InitializeItems(items);
-    InitializeComponentsAttributes();
+    InitializeAttributes();
   }
 
-  private void InitializeComponentsAttributes()
+  private void InitializeAttributes()
   {
     healthComponent.SetMaxHealth(baseHealth + inccreasdHealth);
   }

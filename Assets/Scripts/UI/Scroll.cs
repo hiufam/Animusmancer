@@ -182,6 +182,10 @@ public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
       case TowerItemType.Heal:
         target = "Renegrated Health";
         break;
+
+      case TowerItemType.SauronEye:
+        target = "Sauron Eye (periodically shoots sanity projectile)";
+        break;
     }
 
     return string.Format("{0} {1}{2} {3}", opString, op, value, target);

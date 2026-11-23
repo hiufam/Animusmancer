@@ -482,6 +482,11 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   // Ragdoll
   public void RecieveRagdollValues(Vector2 ragdollDirection)
   {
+    if (ragdollDirection == Vector2.zero)
+    {
+      print(ragdollDirection);
+    }
+
     this.ragdollDirection = ragdollDirection;
   }
 

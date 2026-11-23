@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class TowerDetection : MonoBehaviour
@@ -7,6 +8,11 @@ public class TowerDetection : MonoBehaviour
 
   [Header("Reading")]
   public List<Entity> entities = new();
+
+  public List<Entity> GetEnemies()
+  {
+    return entities.Where((e) => e.EType == EntityType.Enemy).ToList();
+  }
 
   private void Awake()
   {

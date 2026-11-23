@@ -4,6 +4,7 @@ public enum TowerItemType
 {
   Health,
   Heal,
+  SauronEye,
 }
 
 [CreateAssetMenu(fileName = "TowerItem", menuName = "Items/TowerItem")]

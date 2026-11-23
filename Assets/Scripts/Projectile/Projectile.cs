@@ -67,10 +67,10 @@ public abstract class Projectile : MonoBehaviour, IDestructable
 
     if (dealImpactDamage)
     {
-      DealSanityDamage(go);
-      DealDamage(go);
-      
       OnImpact?.Invoke(go);
+
+      DealSanityDamage(go);
+      DealDamage(go);      
     }
 
     Hit(go);
