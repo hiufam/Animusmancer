@@ -25,7 +25,7 @@ public struct OriginalAttributes
   public float exp;
 }
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(DebuffComponent))]
 public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 {
   public static readonly int IdleHash = Animator.StringToHash("Idle");
@@ -93,6 +93,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   [HideInInspector] public EntityRoleComponent weaponRoleComponent;
   [HideInInspector] public SanityComponent sanityComponent;
   [HideInInspector] public HealthComponent healthComponent;
+  [HideInInspector] public DebuffComponent debuffComponent;
 
   protected Tower tower;
   protected Coroutine bindRoutine;
@@ -108,6 +109,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     roleComponent = GetComponent<EntityRoleComponent>(); 
     sanityComponent = GetComponent<SanityComponent>();
     healthComponent = GetComponent<HealthComponent>();
+    debuffComponent = GetComponent<DebuffComponent>();
     weaponRoleComponent = weapon == null ? null : weapon.GetComponent<EntityRoleComponent>();
 
     attackState = new AttackState(this);
@@ -337,11 +339,12 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
   public float GetSpeed()
   {
-    float s = baseSpeed * (1 + speedIncrease * speedIncreaseFactor);
+    float speed = baseSpeed * (1 + speedIncrease * speedIncreaseFactor);
+    float debuffedSpeed = Debuff.ApplySpeedDebuff(speed, debuffComponent.GetDebuffs(DebuffType.Speed));
+    
+    this.speed = debuffedSpeed;
 
-    this.speed = s;
-
-    return s;
+    return debuffedSpeed;
   }
 
   public float GetAttackSpeed()
@@ -417,6 +420,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
       // NOTE: NEED TO CHANGE THIS ASAP ASAP ASAP
       ExperienceManager.Instance.GainExp(1f);
       EntityManager.Instance.HealFriendlyEntity(this);
+
+      DispelDebuffs();
     }
 
     EntityManager.Instance.InstantiateTransformAudio(this);
@@ -546,6 +551,16 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     }
   }
   //
+
+  public void ApplyDebuff(Debuff debuff)
+  {
+    debuffComponent.AddDebuff(debuff);
+  }
+
+  public void DispelDebuffs()
+  {
+    debuffComponent.RemoveAllDebuff();
+  }
 
   private void SetRole(EntityType type)
   {

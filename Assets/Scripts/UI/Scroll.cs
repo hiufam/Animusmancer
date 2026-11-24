@@ -150,7 +150,7 @@ public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
         break;
       
       case WandItemType.LifeSteal:
-        target = "Life Steal";
+        target = "Life Steal (Heal tower when transform enemy with wand)";
         break;
       
       case WandItemType.SanityDamage:
@@ -185,6 +185,10 @@ public class Scroll : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
 
       case TowerItemType.SauronEye:
         target = "Sauron Eye (periodically shoots sanity projectile)";
+        break;
+
+      case TowerItemType.SlimeGuy:
+        target = "Slime Guy (shoots slime, slowing down enemy)";
         break;
     }
 

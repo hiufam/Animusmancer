@@ -235,6 +235,7 @@ GameObject:
   - component: {fileID: 2933834351073736951}
   - component: {fileID: 4960549057975779911}
   - component: {fileID: 3404910655355229235}
+  - component: {fileID: 2875346809837713098}
   - component: {fileID: 7011245009073212621}
   m_Layer: 7
   m_Name: Wizard
@@ -466,6 +467,19 @@ MonoBehaviour:
   verticalVelocityMagnitude: 0
   initAngle: 0
   initPosition: {x: 0, y: 0}
+--- !u!114 &2875346809837713098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3762068652562271008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439b6a27c92ae1646a85dc668707924e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebuffComponent
+  debuffs: []
 --- !u!114 &7011245009073212621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,12 +508,12 @@ MonoBehaviour:
     damageIncrease: 0
     sanityDamageIncrease: 0
     exp: 0
-  transformParticles: {fileID: 8376472909023242547, guid: dc0504bb3a7e577498dc5490b32b5bfe, type: 3}
   weapon: {fileID: 892232487693177741}
   body: {fileID: 5094498458935257097}
   statDisplay: {fileID: 2621679195349652455}
   bodyAnimator: {fileID: 407125408987814972}
   ragdollProjectile: {fileID: 3404910655355229235}
+  debuffComponent: {fileID: 0}
   shadow: {fileID: 2110108026071300236}
   spriteRenderers:
   - {fileID: 6992693024061445204}
