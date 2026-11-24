@@ -16322,7 +16322,7 @@ MonoBehaviour:
   enableBomberSpawningAt: 1
   enableWizardSpawningAt: 1
   originalKnightSpawnAttributes:
-    spawnInterval: 3
+    spawnInterval: 1
     spawnCount: 1
   originalArcherSpawnAttributes:
     spawnInterval: 1.2

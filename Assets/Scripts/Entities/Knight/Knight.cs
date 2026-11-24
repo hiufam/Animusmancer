@@ -7,7 +7,7 @@ using UnityEngine;
 [Serializable]
 public struct KnightOriginalAttributes
 {
-  public float leaderChance;
+  public float leaderChanceIncrease;
 }
 
 public class Knight : Entity
@@ -15,12 +15,15 @@ public class Knight : Entity
   public override RoleType RType => RoleType.Knight;
 
   [Header("Knight Attributes")]
+  public float baseLeaderChance = 1f;
   public KnightOriginalAttributes knightOriginalAttributes;
 
   [Header("Knight Reading")]
-  public float leaderChance = 0.1f;
+  public bool isLeader;
+  public float leaderChanceIncrease = 0.1f;
 
   [Header("Knight Objects")]
+  public GameObject leaderBanner;
   public KnightArm knightArm;
   public GameObject elbow;
   public GameObject hand;
@@ -107,7 +110,7 @@ public class Knight : Entity
   {
     base.InitializeAttributes();
 
-    leaderChance = knightOriginalAttributes.leaderChance;
+    leaderChanceIncrease = knightOriginalAttributes.leaderChanceIncrease;
   }
 
   public override void InitializeAddons(Addon[] addons)
@@ -134,11 +137,32 @@ public class Knight : Entity
         switch (modier.type)
         {
           case KnightFloatAddonModifyType.leaderChance:
-            leaderChance += modier.value;
+            leaderChanceIncrease += modier.value;
             break;
         }
       });
     }
+
+    CheckLeader();
+  }
+
+  public override void InitializeComponentsAttributes()
+  {
+    healthComponent.SetMaxHealth((baseMaxHealth + maxHealthIncrease) * (isLeader ? 2 : 1), refillHealth: false);
+    sanityComponent.SetMaxSanity((baseSanity + maxSanityIncrease) * (isLeader ? 2 : 1), refillSanity: true);
+  }
+
+  private void CheckLeader()
+  {
+    if (EType == EntityType.Enemy)
+    {
+      isLeader = UnityEngine.Random.value < (baseLeaderChance + leaderChanceIncrease);
+    }
+    else
+    {
+      isLeader = false;
+    }
+    leaderBanner.SetActive(isLeader);
   }
 
   private void RotateArm(Vector2? initDir = null, float offset = 90)
