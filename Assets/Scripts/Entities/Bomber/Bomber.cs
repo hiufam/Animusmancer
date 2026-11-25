@@ -1,11 +1,28 @@
 using System;
+using System.Collections.Generic;
+using System.Net;
 using UnityEngine;
+
+[Serializable]
+public struct BomberOriginalAttributes
+{
+  public float leaderChanceIncrease;
+}
 
 public class Bomber : Entity
 {
+  [Header("Bomber Attributes")]
+  public float baseLeaderChance = 1f;
+  public BomberOriginalAttributes bomberOriginalAttributes;
+
   [Header("Objects")]
+  public GameObject leaderAccessory;
   public GameObject hand;
   public GameObject elbow;
+
+  [Header("Bomber Reading")]
+  public bool isLeader;
+  public float leaderChanceIncrease = 0f;
 
   public override RoleType RType => RoleType.Bomber;
 
@@ -67,6 +84,54 @@ public class Bomber : Entity
     return addonTargetTypes;
   }
 
+
+  public override void InitializeAttributes()
+  {
+    base.InitializeAttributes();
+
+    leaderChanceIncrease = bomberOriginalAttributes.leaderChanceIncrease;
+  }
+
+  public override void InitializeAddons(Addon[] addons)
+  {
+    base.InitializeAddons(addons);
+    
+    if (addons == null) return;
+    for (int i = 0; i < addons.Length; i++)
+    {
+      Addon addon = addons[i];
+
+      List<BomberFloatModifer> bomberFloatModifers = new();
+      if (addon.AddonTargetType == AddonTargetType.EnemyBomber && EType == EntityType.Enemy)
+      {
+        bomberFloatModifers = ((EnemyBomberAddon)addon).bomberFloatModifers;
+      }
+      if (addon.AddonTargetType == AddonTargetType.FriendlyBomber && EType == EntityType.Friendly)
+      {
+        bomberFloatModifers = ((FriendlyBomberAddon)addon).bomberFloatModifers;
+      }
+    
+      bomberFloatModifers.ForEach((modier) =>
+      {
+        switch (modier.type)
+        {
+          case BomberFloatAddonModifyType.leaderChance:
+            leaderChanceIncrease += modier.value;
+            break;
+        }
+      });
+    }
+
+    CheckLeader();
+  }
+
+  public override void InitializeComponentsAttributes()
+  {
+    healthComponent.SetMaxHealth((int)(baseMaxHealth + maxHealthIncrease) * (isLeader ? 1.5f : 1), refillHealth: false);
+    sanityComponent.SetMaxSanity((int)(baseSanity + maxSanityIncrease) * (isLeader ? 1.5f : 1), refillSanity: true);
+  }
+
+
     private void RotateArm(Vector2? initDir = null, float offset = -30f)
   {
     if (initDir == null && attackTarget == null) return;
@@ -89,5 +154,20 @@ public class Bomber : Entity
     {
       return ((BombSlinger)weapon).Prepare(attackPosition.Value);      
     }
+  }
+
+  private void CheckLeader()
+  {
+    if (EType == EntityType.Enemy)
+    {
+      isLeader = UnityEngine.Random.value < (baseLeaderChance + leaderChanceIncrease);
+      ((BombSlinger)weapon).isLeaderWeapon = isLeader;
+    }
+    else
+    {
+      isLeader = false;
+      ((BombSlinger)weapon).isLeaderWeapon = false;
+    }
+    leaderAccessory.SetActive(isLeader);
   }
 }

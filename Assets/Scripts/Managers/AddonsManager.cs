@@ -390,8 +390,6 @@ public class AddonsManager : MonoBehaviour
     LoadAddon(AddonTargetType.FriendlyBomber, "Friendly Bomber");
     LoadAddon(AddonTargetType.FriendlyWizard, "Friendly Wizard");
     LoadAddon(AddonTargetType.Spawner, "Spawner");
-
-    print(addonsDictionary[AddonTargetType.EnemyKnight].Count());
   }
 
   public void InitializeItems(Item[] items)

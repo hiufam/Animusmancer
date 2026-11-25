@@ -189,6 +189,22 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
               description += ParseKnightFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
             });
             break;
+
+          case AddonTargetType.EnemyBomber:
+            EnemyBomberAddon enemyBomberAddon = (EnemyBomberAddon)addon;
+            enemyBomberAddon.bomberFloatModifers.ForEach((modifer) =>
+            {
+              description += ParseBomberFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
+            });
+            break;
+
+          case AddonTargetType.FriendlyBomber:
+            FriendlyBomberAddon friendlyBomberAddon = (FriendlyBomberAddon)addon;
+            friendlyBomberAddon.bomberFloatModifers.ForEach((modifer) =>
+            {
+              description += ParseBomberFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
+            });
+            break;
         }
         break;
 
@@ -226,6 +242,37 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     switch (modifyType)
     {
       case KnightFloatAddonModifyType.leaderChance:
+        modify = "Leader Chance";
+        formattedValue = (value * 100).ToString() + "%";
+        break;
+    }
+
+    return string.Format("{0} {1} {2}{3} {4}", target, operationString, opeartionIcon, formattedValue, modify);
+  }
+
+
+  private string ParseBomberFloatAddon(AddonTargetType targetType, BomberFloatAddonModifyType modifyType, float value)
+  {
+    string operationString = value >= 0 ? "Gain" : "Lose";
+    string opeartionIcon = value >= 0 ? "+" : "-";
+    string target = "";
+    string modify = "";
+    string formattedValue = value.ToString();
+
+    switch (targetType)
+    {
+      case AddonTargetType.EnemyBomber:
+        target = "Enemy Bombers";
+        break;
+
+      case AddonTargetType.FriendlyBomber:
+        target = "Friendly Bombers";
+        break;
+    }
+
+    switch (modifyType)
+    {
+      case BomberFloatAddonModifyType.leaderChance:
         modify = "Leader Chance";
         formattedValue = (value * 100).ToString() + "%";
         break;

@@ -3,11 +3,13 @@ using UnityEngine;
 public class BombSlinger : Weapon
 {
   [Header("Attributes")]
+  public bool isLeaderWeapon = false;
   public float strength = 10f;
   public float angle = Mathf.PI / 4;
 
   [Header("Item")]
   public Bomb bombPrefab;
+  public Bomb bouncyBombPrefab;
 
   [Header("Reading")]
   public float aimDistance = 0f;
@@ -72,8 +74,17 @@ public class BombSlinger : Weapon
   }
 
   private void InitializeBomb(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0, float increasedSanityDamage = 0)
-  {
-    Bomb arrow = Instantiate(bombPrefab, transform.position, Quaternion.identity);    
-    arrow.Initialize(entityType, direction, strength, angle, increasedDamage, increasedSanityDamage);
+  { 
+    Bomb bomb;
+    if (isLeaderWeapon)
+    {
+      bomb = Instantiate(bouncyBombPrefab, transform.position, Quaternion.identity);    
+    } 
+    else
+    {
+      bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity); 
+    }
+   
+    bomb.Initialize(entityType, direction, strength, angle, increasedDamage, increasedSanityDamage);
   }
 }

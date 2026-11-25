@@ -24,6 +24,7 @@ public class ProjectileComponent : MonoBehaviour
   public UnityEvent OnNearGround;
   public UnityEvent OnAboveGround;
   public UnityEvent OnBounceEnd;
+  public UnityEvent OnBounceStart;
 
   [Header("Objects")]
   public Transform actualObject;
@@ -168,24 +169,27 @@ public class ProjectileComponent : MonoBehaviour
   {
     if (horizontalVelocityMagnitude == 0) return;
 
-    isGrounded = false;
-    timeTraveled = 0f;
+    verticalVelocityMagnitude = Mathf.Max(0, bounceForce - bounceForceReductionStep * bouncedTimes);
 
-    if (verticalVelocityMagnitude == 0)
+    if (verticalVelocityMagnitude <= 0)
     {
+      isGrounded = true;
+
       horizontalVelocityMagnitude = 0;
       OnBounceEnd?.Invoke();
     }
-
-    verticalVelocityMagnitude = Mathf.Max(0, bounceForce - bounceForceReductionStep * bouncedTimes);
-
-    // Note to self: Move this up a bit so it does not count as grounded
-    if (verticalVelocityMagnitude > 0)
+    else
     {
+      isGrounded = false;
+      timeTraveled = 0f;
+
+      // Note to self: Move this up a bit so it does not count as grounded
       projectedObject.position += 0.01f * Vector3.up;
+      OnBounceStart?.Invoke();
+      
+      bouncedTimes += 1;
     }
 
-    bouncedTimes += 1;
   }
 
   public void InstantiateBoundParticle()

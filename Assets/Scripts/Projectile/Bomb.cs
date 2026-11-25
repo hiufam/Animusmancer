@@ -5,6 +5,7 @@ using UnityEngine;
 public class Bomb : Projectile
 {
   [Header("Bomb Attributes")]
+  public bool bounce = false;
   public float knockbackForce = 450f;
 
   [Header("Bomb SFX")]
@@ -34,6 +35,7 @@ public class Bomb : Projectile
     this.increasedDamage = increasedDamage;
     this.increasedSanityDamage = increasedSanityDamage;
 
+    DisableCollider();
     attackRange.Initialize(this);
     attackRange.DisableCollider();
 
@@ -78,20 +80,35 @@ public class Bomb : Projectile
     debrisParticles.SpawnDebrisParcticles(transform.position);
   }
 
+  public void Explode()
+  {
+    exploded = true;
+    attackRange.EnableCollider();
+    EnableCollider();
+    SpawnExplosionParticles();
+    SpawnDebrisParticles();
+  
+    SoundFXManager.Instance.PlaySoundFXClip(explosionAudio, transform, 0.4f, pitch: new(1f, 1.2f));
+
+    if (bounce)
+    {
+      StartCoroutine(Deplay(action: Restore));
+    }
+  }
+
+  public void Restore()
+  {
+    exploded = false;
+    attackRange.DisableCollider();
+    DisableCollider();
+  }
+
   public override void Destruct()
   {
     if (exploded) return;
 
-    exploded = true;
-    attackRange.EnableCollider();
-
     HideSprite();
-    SpawnExplosionParticles();
-    SpawnDebrisParticles();
-
     StartCoroutine(Deplay(action: () => Destroy(gameObject)));
-
-    SoundFXManager.Instance.PlaySoundFXClip(explosionAudio, transform, 0.4f, pitch: new(1f, 1.2f));
   }
 
   private IEnumerator Deplay(float delay = 0.1f, Action action = null)

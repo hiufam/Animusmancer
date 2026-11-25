@@ -116,6 +116,7 @@ MonoBehaviour:
   strength: 10
   angle: 0.7853982
   bombPrefab: {fileID: 8033499264011358526, guid: 4bfd975bfdd398141a8dcfcd74416a62, type: 3}
+  bouncyBombPrefab: {fileID: 8033499264011358526, guid: e2e2b433d6bce0341ac5a60cd55c05cc, type: 3}
   aimDistance: 0
 --- !u!114 &6346050454123427394
 MonoBehaviour:
@@ -132,5 +133,6 @@ MonoBehaviour:
   enemySprite: {fileID: 3879531561910559560, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   friendlySprite: {fileID: 3879531561910559560, guid: b209a5ad937151f44812b3e333bc73d7, type: 3}
   attackCollider: {fileID: 0}
+  impactCollider: {fileID: 0}
   spriteRenderer: {fileID: 6423129779151822212}
   type: 0

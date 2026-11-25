@@ -1030,6 +1030,9 @@ MonoBehaviour:
   OnBounceEnd:
     m_PersistentCalls:
       m_Calls: []
+  OnBounceStart:
+    m_PersistentCalls:
+      m_Calls: []
   actualObject: {fileID: 3925796909644982973}
   projectedObject: {fileID: 3966415793596677355}
   direction: {x: 0, y: 0}
@@ -1118,7 +1121,7 @@ MonoBehaviour:
   sanityComponent: {fileID: 0}
   healthComponent: {fileID: 0}
   debuffComponent: {fileID: 0}
-  baseLeaderChance: 0.1
+  baseLeaderChance: 0.2
   knightOriginalAttributes:
     leaderChanceIncrease: 0
   isLeader: 0
