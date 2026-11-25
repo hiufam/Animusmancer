@@ -6,6 +6,7 @@ using UnityEngine;
 public enum StatusEffectType
 {
   Speed,
+  WizardSanity,
 }
 
 public enum StatusEffectRole
@@ -44,5 +45,11 @@ public class StatusEffect : ScriptableObject
     }
     
     return value * maxValue;
+  }
+
+  public static float ApplyPercentageEffect(float value, StatusEffect statusEffect)
+  {
+    if (statusEffect == null) return value;    
+    return value * statusEffect.data.value;
   }
 }

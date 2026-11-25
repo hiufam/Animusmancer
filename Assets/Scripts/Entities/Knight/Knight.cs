@@ -148,8 +148,8 @@ public class Knight : Entity
 
   public override void InitializeComponentsAttributes()
   {
-    healthComponent.SetMaxHealth((baseMaxHealth + maxHealthIncrease) * (isLeader ? 2 : 1), refillHealth: false);
-    sanityComponent.SetMaxSanity((baseSanity + maxSanityIncrease) * (isLeader ? 2 : 1), refillSanity: true);
+    healthComponent.SetMaxHealth((int)(GetHealth() * (isLeader ? 2.5f : 1f)), refillHealth: false);
+    sanityComponent.SetMaxSanity((int)(GetSanity() * (isLeader ? 2.5f : 1f)), refillSanity: true);
   }
 
   private void CheckLeader()

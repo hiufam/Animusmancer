@@ -52,6 +52,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   
   [Header("Entity Objects")]
   public GameObject body;
+  public GameObject feet;
   public GameObject statDisplay;
   public Animator bodyAnimator;
   public ProjectileComponent ragdollProjectile;
@@ -61,6 +62,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   [Header("Entity Reading")]
   public bool isBinded = false;
   public float speed;
+  public float sanity;
+  public float health;
   public float attackSpeed;
   public float speedIncrease = 0f;
   public float attackSpeedIncrease = 0f;
@@ -120,6 +123,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     stateContext = new StateContext(idleState);
 
     sanityComponent.OnNoSanity += ToggleRole;
+    sanityComponent.ModifyAffectedValue += ModifySanityDamage;
+
     healthComponent.OnNoHealth += Destruct;
 
     weapon.OnStartAttack += StartAttack;
@@ -176,8 +181,8 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 
   public virtual void InitializeComponentsAttributes()
   {
-    healthComponent.SetMaxHealth(baseMaxHealth + maxHealthIncrease, refillHealth: false);
-    sanityComponent.SetMaxSanity(baseSanity + maxSanityIncrease, refillSanity: true);
+    healthComponent.SetMaxHealth(GetHealth(), refillHealth: false);
+    sanityComponent.SetMaxSanity(GetSanity(), refillSanity: true);
   }
 
   public virtual AddonTargetType[] GetAddonTags()
@@ -345,6 +350,28 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     this.speed = modifiedSpeed;
 
     return modifiedSpeed;
+  }
+
+  protected virtual float GetHealth()
+  {
+    float health = baseMaxHealth + maxHealthIncrease;
+    this.health = health;
+
+    return health;
+  }
+
+  protected virtual float GetSanity()
+  {
+    float sanity = baseSanity + maxSanityIncrease;
+    this.sanity = sanity;
+
+    return sanity;
+  }
+
+  private float ModifySanityDamage(float affectedValue)
+  {
+    float modifiedValue = StatusEffect.ApplyPercentageEffect(affectedValue, statusEffectComponent.GetStatusEffect(StatusEffectType.WizardSanity));
+    return modifiedValue;
   }
 
   public float GetAttackSpeed()
@@ -552,15 +579,27 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   }
   //
 
+  // Status Effect
   public void ApplyStatusEffect(StatusEffect statusEffect)
   {
     statusEffectComponent.AddStatusEffect(statusEffect);
+  }
+
+  public void DispelStatusEffect(StatusEffect statusEffect)
+  {
+    statusEffectComponent.RemoveStatusEffect(statusEffect);
   }
 
   public void DispelStatusEffects()
   {
     statusEffectComponent.RemoveAllStatusEffect();
   }
+
+  public bool HasStatusEffect(StatusEffectType type)
+  {
+    return statusEffectComponent.ContainStatusEffect(type);
+  }
+  //
 
   private void SetRole(EntityType type)
   {

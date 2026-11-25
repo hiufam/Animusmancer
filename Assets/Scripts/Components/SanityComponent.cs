@@ -9,6 +9,8 @@ public class SanityComponent : MonoBehaviour
   public bool isPanic = false;
   public bool affectSelfOnly = false;
 
+  public Func<float, float> ModifyAffectedValue;
+
   public Action OnNoSanity;
   public Action OnSanityGain;
   public Action OnSanityReset;
@@ -62,7 +64,7 @@ public class SanityComponent : MonoBehaviour
     if (affectSelfOnly && affectSanitySource && affectSanitySource != gameObject) return;
     if (!ignoreInvulnerbility && isInvulnerable && value < 0) return;
 
-    float affectedValue = value;
+    float affectedValue = ModifyAffectedValue != null ? ModifyAffectedValue.Invoke(value) : value;
 
     // Set sanity
     if (sanity >= 0)

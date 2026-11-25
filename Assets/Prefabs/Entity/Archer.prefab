@@ -261,6 +261,7 @@ Transform:
   - {fileID: 8000646202170601245}
   - {fileID: 5586408302649904590}
   - {fileID: 4349378349018570576}
+  - {fileID: 7779721876528398388}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &7367119928047125154
@@ -456,6 +457,9 @@ MonoBehaviour:
   OnBounceEnd:
     m_PersistentCalls:
       m_Calls: []
+  OnBounceStart:
+    m_PersistentCalls:
+      m_Calls: []
   actualObject: {fileID: 4349378349018570576}
   projectedObject: {fileID: 8000646202170601245}
   direction: {x: 0, y: 0}
@@ -479,7 +483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 439b6a27c92ae1646a85dc668707924e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebuffComponent
-  debuffs: []
+  statusEffects: []
 --- !u!114 &8120471948509140566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -510,16 +514,18 @@ MonoBehaviour:
     exp: 1
   weapon: {fileID: 7161228098851268549}
   body: {fileID: 5094498458935257097}
+  feet: {fileID: 5514341072636317664}
   statDisplay: {fileID: 2621679195349652455}
   bodyAnimator: {fileID: 8035116259095361998}
   ragdollProjectile: {fileID: -5843179958076104140}
-  debuffComponent: {fileID: 0}
   shadow: {fileID: 1149792386549165024}
   spriteRenderers:
   - {fileID: 6992693024061445204}
   - {fileID: 8646005356501993654}
   isBinded: 0
   speed: 0
+  sanity: 0
+  health: 0
   attackSpeed: 0
   speedIncrease: 0
   attackSpeedIncrease: 0
@@ -542,6 +548,7 @@ MonoBehaviour:
   weaponRoleComponent: {fileID: 0}
   sanityComponent: {fileID: 0}
   healthComponent: {fileID: 0}
+  statusEffectComponent: {fileID: 0}
   hand: {fileID: 5773020087337981396}
   elbow: {fileID: 2124612599755529252}
 --- !u!1 &4418929131391288606
@@ -706,6 +713,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!1 &5514341072636317664
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7779721876528398388}
+  m_Layer: 7
+  m_Name: Feet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7779721876528398388
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5514341072636317664}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6529273412668596837}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5721989969510496080
 GameObject:
   m_ObjectHideFlags: 0

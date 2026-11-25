@@ -205,6 +205,22 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
               description += ParseBomberFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
             });
             break;
+
+          case AddonTargetType.EnemyWizard:
+            EnemyWizardAddon enemyWizardAddon = (EnemyWizardAddon)addon;
+            enemyWizardAddon.wizardFloatModifers.ForEach((modifer) =>
+            {
+              description += ParseWizardFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
+            });
+            break;
+
+          case AddonTargetType.FriendlyWizard:
+            FriendlyWizardAddon friendlyWizardAddon = (FriendlyWizardAddon)addon;
+            friendlyWizardAddon.wizardFloatModifers.ForEach((modifer) =>
+            {
+              description += ParseWizardFloatAddon(entityFloatAddon.AddonTargetType, modifer.type, modifer.value) + "\n";
+            });
+            break;
         }
         break;
 
@@ -218,6 +234,37 @@ public class Plaque : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     }
 
     return description;
+  }
+
+  // There is gotta be a better to this. Fml
+  private string ParseWizardFloatAddon(AddonTargetType targetType, WizardFloatAddonModifyType modifyType, float value)
+  {
+    string operationString = value >= 0 ? "Gain" : "Lose";
+    string opeartionIcon = value >= 0 ? "+" : "-";
+    string target = "";
+    string modify = "";
+    string formattedValue = value.ToString();
+
+    switch (targetType)
+    {
+      case AddonTargetType.EnemyWizard:
+        target = "Enemy Wizards";
+        break;
+
+      case AddonTargetType.FriendlyWizard:
+        target = "Friendly Wizard";
+        break;
+    }
+
+    switch (modifyType)
+    {
+      case WizardFloatAddonModifyType.leaderChance:
+        modify = "Leader Chance";
+        formattedValue = (value * 100).ToString() + "%";
+        break;
+    }
+
+    return string.Format("{0} {1} {2}{3} {4}", target, operationString, opeartionIcon, formattedValue, modify);
   }
 
   private string ParseKnightFloatAddon(AddonTargetType targetType, KnightFloatAddonModifyType modifyType, float value)

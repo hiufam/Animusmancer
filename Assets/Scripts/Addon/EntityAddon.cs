@@ -29,6 +29,11 @@ public enum BomberFloatAddonModifyType
   leaderChance,
 }
 
+public enum WizardFloatAddonModifyType
+{
+  leaderChance,
+}
+
 [Serializable]
 public struct KnightFloatModifer
 {
@@ -40,6 +45,13 @@ public struct KnightFloatModifer
 public struct BomberFloatModifer
 {
   public BomberFloatAddonModifyType type;
+  public float value;
+}
+
+[Serializable]
+public struct WizardFloatModifer
+{
+  public WizardFloatAddonModifyType type;
   public float value;
 }
 
