@@ -25,7 +25,7 @@ public struct OriginalAttributes
   public float exp;
 }
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(DebuffComponent))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(StatusEffectComponent))]
 public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
 {
   public static readonly int IdleHash = Animator.StringToHash("Idle");
@@ -93,7 +93,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   [HideInInspector] public EntityRoleComponent weaponRoleComponent;
   [HideInInspector] public SanityComponent sanityComponent;
   [HideInInspector] public HealthComponent healthComponent;
-  [HideInInspector] public DebuffComponent debuffComponent;
+  [HideInInspector] public StatusEffectComponent statusEffectComponent;
 
   protected Tower tower;
   protected Coroutine bindRoutine;
@@ -109,7 +109,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
     roleComponent = GetComponent<EntityRoleComponent>(); 
     sanityComponent = GetComponent<SanityComponent>();
     healthComponent = GetComponent<HealthComponent>();
-    debuffComponent = GetComponent<DebuffComponent>();
+    statusEffectComponent = GetComponent<StatusEffectComponent>();
     weaponRoleComponent = weapon == null ? null : weapon.GetComponent<EntityRoleComponent>();
 
     attackState = new AttackState(this);
@@ -340,11 +340,11 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   public float GetSpeed()
   {
     float speed = baseSpeed * (1 + speedIncrease * speedIncreaseFactor);
-    float debuffedSpeed = Debuff.ApplySpeedDebuff(speed, debuffComponent.GetDebuffs(DebuffType.Speed));
+    float modifiedSpeed = StatusEffect.ApplySpeedEffect(speed, statusEffectComponent.GetStatusEffects(StatusEffectType.Speed));
     
-    this.speed = debuffedSpeed;
+    this.speed = modifiedSpeed;
 
-    return debuffedSpeed;
+    return modifiedSpeed;
   }
 
   public float GetAttackSpeed()
@@ -421,7 +421,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
       ExperienceManager.Instance.GainExp(1f);
       EntityManager.Instance.HealFriendlyEntity(this);
 
-      DispelDebuffs();
+      DispelStatusEffects();
     }
 
     EntityManager.Instance.InstantiateTransformAudio(this);
@@ -552,14 +552,14 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   }
   //
 
-  public void ApplyDebuff(Debuff debuff)
+  public void ApplyStatusEffect(StatusEffect statusEffect)
   {
-    debuffComponent.AddDebuff(debuff);
+    statusEffectComponent.AddStatusEffect(statusEffect);
   }
 
-  public void DispelDebuffs()
+  public void DispelStatusEffects()
   {
-    debuffComponent.RemoveAllDebuff();
+    statusEffectComponent.RemoveAllStatusEffect();
   }
 
   private void SetRole(EntityType type)

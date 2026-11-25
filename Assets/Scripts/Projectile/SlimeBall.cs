@@ -6,7 +6,7 @@ public class SlimeBall : MonoBehaviour, IDestructable
   public float lifeTime = 3f;
 
   [Header("Objects")]
-  public Debuff[] debuffs;
+  public StatusEffect[] debuffs;
   public ProjectileComponent projectileComponent;
   public SlimePuddle slimePuddle;
   public SpriteRenderer[] spriteRenderers;
@@ -62,8 +62,8 @@ public class SlimeBall : MonoBehaviour, IDestructable
   {
     for (int i = 0; i < debuffs.Length; i++)
     {
-      Debuff debuff = debuffs[i];
-      entity.ApplyDebuff(debuff);
+      StatusEffect debuff = debuffs[i];
+      entity.ApplyStatusEffect(debuff);
     }
   }
 }

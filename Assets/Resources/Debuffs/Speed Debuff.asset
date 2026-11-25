@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Speed Debuff
   m_EditorClassIdentifier: Assembly-CSharp::Debuff
   data:
-    debuffType: 0
+    statusEffectType: 0
+    role: 1
     stackable: 0
     value: 0.5
     duration: 5

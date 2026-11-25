@@ -136,6 +136,37 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!1 &2737711156222494585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 602945935184410858}
+  m_Layer: 7
+  m_Name: Leader Accessory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &602945935184410858
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2737711156222494585}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8000646202170601245}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3335312777353078216
 GameObject:
   m_ObjectHideFlags: 0
@@ -456,6 +487,9 @@ MonoBehaviour:
   OnBounceEnd:
     m_PersistentCalls:
       m_Calls: []
+  OnBounceStart:
+    m_PersistentCalls:
+      m_Calls: []
   actualObject: {fileID: 5523915781336873191}
   projectedObject: {fileID: 8000646202170601245}
   direction: {x: 0, y: 0}
@@ -513,7 +547,6 @@ MonoBehaviour:
   statDisplay: {fileID: 2621679195349652455}
   bodyAnimator: {fileID: 407125408987814972}
   ragdollProjectile: {fileID: 3404910655355229235}
-  debuffComponent: {fileID: 0}
   shadow: {fileID: 2110108026071300236}
   spriteRenderers:
   - {fileID: 6992693024061445204}
@@ -542,6 +575,7 @@ MonoBehaviour:
   weaponRoleComponent: {fileID: 0}
   sanityComponent: {fileID: 0}
   healthComponent: {fileID: 0}
+  debuffComponent: {fileID: 0}
   hand: {fileID: 5773020087337981396}
   elbow: {fileID: 2124612599755529252}
 --- !u!1 &4216802671573468730
@@ -750,6 +784,7 @@ Transform:
   m_Children:
   - {fileID: 2073783157900019854}
   - {fileID: 8821638847451628603}
+  - {fileID: 602945935184410858}
   m_Father: {fileID: 6529273412668596837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6992693024061445204
