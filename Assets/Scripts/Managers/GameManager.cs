@@ -4,7 +4,10 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+  // NOTE TO SELF: Could make this into observer pattern but lazy and time crunch
   [Header("UI")]
+  public ExpBar expBar;
+  public TowerHealth towerHealth;
   public Button startButton;
   public Button restartButton;
 
@@ -36,6 +39,9 @@ public class GameManager : MonoBehaviour
   {
     isGameStarted = true;
     startButton.gameObject.SetActive(false);
+
+    expBar.Show();
+    towerHealth.Show();
 
     EnemyManager.Instance.StartSpawners();
   }
