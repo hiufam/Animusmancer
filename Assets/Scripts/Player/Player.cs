@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour, IItemRecipient
 {
   private static readonly int AttackHash = Animator.StringToHash("Attack");
+  private static readonly int DieHash = Animator.StringToHash("Die");
 
   [Header("Items")]
   public Wand wand;
@@ -11,6 +12,7 @@ public class Player : MonoBehaviour, IItemRecipient
   [Header("Objects")]
   public GameObject hand;
   public GameObject body;
+  public GameObject fakeBody;
   public Animator animator;
 
   [Header("Reading")]
@@ -19,18 +21,26 @@ public class Player : MonoBehaviour, IItemRecipient
   public float increasedPenetration = 0f;
   public float lifeSteal = 0f;
 
+  private ProjectileComponent projectileComponent;
+
   private Vector2 lookPosition;
+
+  private void Awake()
+  {
+    projectileComponent = GetComponent<ProjectileComponent>();
+  }
 
   private void Start()
   {
     StartEquipWeapon(wand);
+    DisableRagdoll();
 
     ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
   }
 
   public void OnLook(InputValue inputValue)
   {
-    if (wand == null || GameManager.Instance.isGamePaused) return;
+    if (IsAllowAttack()) return;
 
     Vector2 value = inputValue.Get<Vector2>();
     
@@ -81,7 +91,7 @@ public class Player : MonoBehaviour, IItemRecipient
 
   private void Attack()
   {
-    if (wand == null || GameManager.Instance.isGamePaused) return;
+    if (IsAllowAttack()) return;
 
     Vector2 attackDir = (lookPosition - (Vector2)wand.projectileOrigin.position).normalized;
     
@@ -116,6 +126,29 @@ public class Player : MonoBehaviour, IItemRecipient
     }
   }
 
+  public void EnableRagdoll()
+  {
+    body.SetActive(false);
+    fakeBody.SetActive(true);
+
+    projectileComponent.enabled = true;
+
+    float x = UnityEngine.Random.Range(-1f, 1f);
+    float y = -1;
+
+    Vector2 direction = new Vector2(x, y).normalized;
+
+    projectileComponent.Initialize(direction, 5f, 30f * Mathf.Deg2Rad);
+  }
+
+  private void DisableRagdoll()
+  {
+    body.SetActive(true);
+    fakeBody.SetActive(false);
+
+    projectileComponent.enabled = false;
+  }
+
   private void FlipObject(Vector2 direction)
   {
     if (direction.x > 0)
@@ -127,5 +160,10 @@ public class Player : MonoBehaviour, IItemRecipient
     {
       transform.localScale = new Vector3(1, 1, 1);
     }
+  }
+
+  private bool IsAllowAttack()
+  {
+    return wand == null || GameManager.Instance.isGamePaused || !GameManager.Instance.isGameStarted;
   }
 }

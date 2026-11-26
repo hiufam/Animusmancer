@@ -57,6 +57,8 @@ public class Eye : MonoBehaviour
 
   public Entity FindNearestEntity(List<Entity> entities, int searchCount = 5)
   {
+    if (!GameManager.Instance.isGameStarted) return null;
+
     float dis = float.PositiveInfinity;
     int searchTimes = searchCount;
     Entity nearestEnitity = null;

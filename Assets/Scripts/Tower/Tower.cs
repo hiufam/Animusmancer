@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Tower : MonoBehaviour
@@ -12,13 +13,22 @@ public class Tower : MonoBehaviour
   public float increasedPassiveHeal = 0f;
   public float inccreasdHealth = 0f;
 
+  [Header("Particles")]
+  public ParticleSystem dustExplosionParticles;
+
   [Header("Objects")]
+  public Player player;
+  public Sprite originSprite;
+  public Sprite wreckedSprite;
+  public SpriteRenderer spriteRenderer;
+  public TowerDebris[] towerDebrises;
   public TowerDetection towerDetection;
   public Item[] currentItems = new Item[0];
 
   private HealthComponent healthComponent;
   
   private Coroutine passiveHealRoutine;
+
 
   private void Awake()
   {
@@ -30,8 +40,25 @@ public class Tower : MonoBehaviour
   private void Start()
   {
     healthComponent.OnHealthLose += OnHealthLose;
+    healthComponent.OnNoHealth += Explode;
 
     ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
+
+    InitializeAttributes();
+
+    spriteRenderer.sprite = originSprite;
+  }
+
+  public void Explode()
+  {
+    InstantiateDustExplosionParticles();
+    InstantiateDebris();
+
+    player.EnableRagdoll();
+    spriteRenderer.sprite = wreckedSprite;
+    gameObject.layer = 0;
+
+    GameManager.Instance.StopGame();
   }
 
   public List<Entity> GetDectectedEntities()
@@ -125,5 +152,27 @@ public class Tower : MonoBehaviour
   private void InitializeAttributes()
   {
     healthComponent.SetMaxHealth(baseHealth + inccreasdHealth);
+  }
+
+  private void InstantiateDustExplosionParticles()
+  {
+    Instantiate(dustExplosionParticles, transform.position, Quaternion.identity);
+  }
+
+  private void InstantiateDebris()
+  {
+    for (int i = 0; i < towerDebrises.Length; i++)
+    {
+      TowerDebris towerDebris = towerDebrises[i];
+      
+      float x = UnityEngine.Random.Range(-1f, 1f);
+      float y = UnityEngine.Random.Range(-1f, 1f);
+
+      Vector2 direction = new Vector2(x, y).normalized;
+      float force = UnityEngine.Random.Range(5f, 8f);
+      float radius = UnityEngine.Random.Range(30f, 60f) * Mathf.Deg2Rad;
+
+      towerDebris.Intitialize(direction, force, radius);
+    }
   }
 }

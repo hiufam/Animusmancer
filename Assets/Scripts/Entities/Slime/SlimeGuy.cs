@@ -142,6 +142,8 @@ public class SlimeGuy : MonoBehaviour
 
   public Entity FindFarthestEntity(List<Entity> entities, int searchCount = 2)
   {
+    if (!GameManager.Instance.isGameStarted) return null;
+
     float dis = 0;
     int searchTimes = searchCount;
     Entity nearestEnitity = null;

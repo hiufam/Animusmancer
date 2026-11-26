@@ -57,17 +57,17 @@ public class EnemyManager : MonoBehaviour, IAddonRecipent
     Instance = this;
   }
 
-  private void Start()
-  {
-    BeginSpawner();
-  }
-
-  private void BeginSpawner()
+  public void StartSpawners()
   {
     ResetAttributes();
     ResetSpawner();
 
     StartCoroutine(UpdateAttributes());
+  }
+
+  public void StopSpawners()
+  {
+    StopSpawner();
   }
 
   private void ResetSpawner()

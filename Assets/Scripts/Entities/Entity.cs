@@ -392,6 +392,7 @@ public abstract class Entity : MonoBehaviour, IDestructable, IAddonRecipent
   
   public GameObject FindMoveTarget(bool findOpposite = true)
   {
+    if (!GameManager.Instance.isGameStarted) return null;
     // Main will use the detect range to find nearest
     
     // This should be secondary
