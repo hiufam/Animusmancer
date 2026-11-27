@@ -38,7 +38,7 @@ public class AddonsManager : MonoBehaviour
 
   [Header("UI")]
   public Plaque[] plaques;
-  public Button confirmButton;
+  public CustomButton confirmButton;
 
   [Header("Reading")]
   public int selectedItemIndex = -1;

@@ -8,8 +8,8 @@ public class GameManager : MonoBehaviour
   [Header("UI")]
   public ExpBar expBar;
   public TowerHealth towerHealth;
-  public Button startButton;
-  public Button restartButton;
+  public CustomButton startButton;
+  public CustomButton restartButton;
 
   [Header("Reading")]
   public bool isGamePaused = false;
@@ -57,6 +57,7 @@ public class GameManager : MonoBehaviour
   public void RestartGame()
   {
     ReloadScene();
+    UnPauseGame();
   }
 
   public void PauseGame()

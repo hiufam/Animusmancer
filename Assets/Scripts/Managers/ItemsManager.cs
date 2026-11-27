@@ -10,7 +10,7 @@ public class ItemsManager : MonoBehaviour
 
   [Header("UI")]
   public Scroll[] scrolls = new Scroll[4];
-  public Button confirmButton;
+  public CustomButton confirmButton;
 
   [Header("Reading")]
   public List<int> selectedItemIndices = new();

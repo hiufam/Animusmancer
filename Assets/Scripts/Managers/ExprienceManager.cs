@@ -50,6 +50,8 @@ public class ExperienceManager : MonoBehaviour
 
   public void GainExp(float value)
   {
+    if (!GameManager.Instance.isGameStarted) return;
+
     exp += value;
 
     if (exp >= expRequired)
