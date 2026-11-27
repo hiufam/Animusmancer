@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Threading;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ItemsManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class ItemsManager : MonoBehaviour
   public int selectedItemsCount = 2;
 
   [Header("UI")]
+  public ModifiersBar modifiersBar;
   public Scroll[] scrolls = new Scroll[4];
   public CustomButton confirmButton;
 
@@ -25,9 +27,15 @@ public class ItemsManager : MonoBehaviour
 
   public static ItemsManager Instance;
 
+  private CultureInfo culture;
+  private StringComparer comparer;
+
   private void Awake()
   {
     Instance = this;
+
+    culture = CultureInfo.CreateSpecificCulture("en-US");
+    comparer = StringComparer.Create(culture, true);
 
     LoadItems();
   }
@@ -115,6 +123,8 @@ public class ItemsManager : MonoBehaviour
     SetPickableItems(null);
 
     GameManager.Instance.UnPauseGame();
+
+    DisplayItems();
   } 
 
   public void SetScrollItems(Item[] items)
@@ -239,5 +249,56 @@ public class ItemsManager : MonoBehaviour
     {
       itemsDictionary.Add(type, items);
     }
+  }
+
+  private void DisplayItems()
+  {
+    List<ModiferStruct> modiferStructs = new();
+
+    foreach (var itemType in pickedItemsDictionary.Keys)
+    {
+      Dictionary<Item, int> itemCount = new();
+
+      List<Item> itemsList = pickedItemsDictionary[itemType];
+
+      for (int i = 0; i < itemsList.Count; i++)
+      {
+        Item item = itemsList[i];
+
+        if (itemCount.ContainsKey(item))
+        {
+          itemCount[item] += 1;
+        }
+        else
+        {
+          itemCount.Add(item, 1);
+        }
+      }
+
+      foreach (var item in itemCount.Keys)
+      {
+        modiferStructs.Add(ItemToModifier(item, itemCount[item]));
+      }
+    }
+
+    modifiersBar.DisplayModifiers(modiferStructs.ToArray());
+  }
+
+  private ModiferStruct ItemToModifier(Item item, int count = 1)
+  {
+    string id = item.GetTypeString();
+
+    return new ModiferStruct()
+    {
+      id = id,
+      count = count,
+      icon = item.icon,
+      subIcon = null,
+    };
+  }
+
+  private int CompareString(Item x, Item y)
+  {
+    return comparer.Compare(x.GetTypeString(), y.GetTypeString());
   }
 }

@@ -14,4 +14,9 @@ public class WandItem : Item
   public override ItemType IType => ItemType.Wand;
   public WandItemType PItype;
   public float value;
+
+  public override string GetTypeString()
+  {
+    return IType.ToString() + "_" + PItype.ToString();
+  }
 }

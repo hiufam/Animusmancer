@@ -13,4 +13,5 @@ public abstract class Item : ScriptableObject
 {
   public Sprite icon;
   public abstract ItemType IType { get; }
+  public abstract string GetTypeString();
 }

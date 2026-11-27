@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0781a64faa27ba34dbf42d314c5a116e
+guid: 28a5ce838fcd6b342b7c6917847becba
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Righteous
+  - BoldPixels
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
