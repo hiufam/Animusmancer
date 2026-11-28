@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerItem
   icon: {fileID: 8580271174579790198, guid: 998ca845f2941f643a989c0fc8b4beed, type: 3}
   TItype: 0
-  value: 100
+  value: 50

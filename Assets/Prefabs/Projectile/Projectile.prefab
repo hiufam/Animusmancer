@@ -175,6 +175,7 @@ MonoBehaviour:
   naturalDamage: 0
   increasedDamage: 0
   increasedSanityDamage: 0
+  hitPopup: {fileID: 5641611063799238282, guid: 9a14437007862ea448aa108974c99fe1, type: 3}
   speed: 10
   direction: {x: 0, y: 0}
   initalSpeed: 10

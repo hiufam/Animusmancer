@@ -91,7 +91,12 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   {
     if (gameObject.TryGetComponent(out SanityComponent sanityComponent))
     {
-      sanityComponent.AffectSanity(-(sanityDamage + increasedSanityDamage));
+      float value = sanityDamage + increasedSanityDamage;
+
+      if (value <= 0) return;
+
+      sanityComponent.AffectSanity(-value);
+      HitPopup.InstantiateHitPopup(gameObject.transform, HitPopup.sanityDamageColor, value);
     }
   }
 
@@ -99,7 +104,12 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   {
     if (gameObject.TryGetComponent(out HealthComponent healthComponent))
     {
-      healthComponent.AffectHealth(-(naturalDamage + increasedDamage));
+      float value = naturalDamage + increasedDamage;
+
+      if (value <= 0) return;
+
+      healthComponent.AffectHealth(-value);
+      HitPopup.InstantiateHitPopup(gameObject.transform, HitPopup.naturalDamageColor, value);
     }
   }
 }

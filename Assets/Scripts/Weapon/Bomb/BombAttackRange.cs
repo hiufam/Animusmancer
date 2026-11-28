@@ -33,7 +33,12 @@ public class BombAttackRange : MonoBehaviour
 
     if (collision.TryGetComponent(out HealthComponent healthComponent))
     {
-      healthComponent.AffectHealth(-(bomb.naturalDamage + bomb.increasedDamage));
+      float value = bomb.naturalDamage + bomb.increasedDamage;
+
+      if (value <= 0) return;
+
+      healthComponent.AffectHealth(-value);
+      HitPopup.InstantiateHitPopup(collision.transform, HitPopup.naturalDamageColor, value);
     }
 
     if (collision.TryGetComponent(out Rigidbody2D rb))
@@ -63,5 +68,4 @@ public class BombAttackRange : MonoBehaviour
   {
     cl.enabled = false;    
   }
-  
 }

@@ -60,7 +60,13 @@ public class Sword : Weapon, ISword
 
       if (collision.TryGetComponent(out HealthComponent healthComponent))
       {
-        healthComponent.AffectHealth(-naturalDamage - increasedDamage);
+        float value = naturalDamage + increasedDamage;
+
+        if (value > 0)
+        {
+          healthComponent.AffectHealth(-value);
+          HitPopup.InstantiateHitPopup(collision.transform, HitPopup.naturalDamageColor, value); 
+        }
       }
 
       if (collision.TryGetComponent(out Rigidbody2D rb))
