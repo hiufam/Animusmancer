@@ -7,8 +7,8 @@ using UnityEngine.UI;
 [Serializable]
 public class AddOnItem
 {
-  public AddonTargetType type;
   public List<Addon> addons;
+  public AddonTargetType type;
 }
 
 [Serializable]
@@ -37,6 +37,8 @@ public class AddonsManager : MonoBehaviour
   public int increasedRefreshCounts = 0;
 
   [Header("UI")]
+  public ModifiersBar enemyModifierDisplay;
+  public ModifiersBar friendlyModifierDisplay;
   public Plaque[] plaques;
   public CustomButton confirmButton;
 
@@ -158,6 +160,9 @@ public class AddonsManager : MonoBehaviour
     }
 
     HidePlaques();
+    
+    DisplayAddons();
+
     GameManager.Instance.UnPauseGame();
   }
 
@@ -202,7 +207,9 @@ public class AddonsManager : MonoBehaviour
       };
 
       newAddonItem.addons.Add(addon);
+
       addonsList.Add(newAddonItem);
+      addonsList = addonsList.OrderBy((a) => a.type).ToList();
     } 
     else
     {
@@ -428,4 +435,65 @@ public class AddonsManager : MonoBehaviour
     RemoveItemsEffects();
     InitializeItems(items);
   }
+
+
+  private void DisplayAddons()
+  {
+    List<ModiferStruct> enemyModiferStructs = new();
+    List<ModiferStruct> friendlyModiferStructs = new();
+
+    Dictionary<Addon, int> addonCount = new();
+
+    foreach (AddOnItem addonItem in addonsList)
+    {
+      List<Addon> addons = addonItem.addons;
+
+
+      for (int i = 0; i < addons.Count; i++)
+      {
+        Addon addon = addons[i];
+
+        if (addonCount.ContainsKey(addon))
+        {
+          addonCount[addon] += 1;
+        }
+        else
+        {
+          addonCount.Add(addon, 1);
+        }
+      }
+
+    }
+
+    foreach (Addon item in addonCount.Keys)
+    {
+      if (item.StatusType == AddonStatusType.Negative)
+      {
+        enemyModiferStructs.Add(AddonToModifier(item, addonCount[item]));
+      }
+
+      if (item.StatusType == AddonStatusType.Positive)
+      {
+        friendlyModiferStructs.Add(AddonToModifier(item, addonCount[item]));
+      }
+    }
+
+    friendlyModifierDisplay.DisplayModifiers(friendlyModiferStructs.ToArray());
+    enemyModifierDisplay.DisplayModifiers(enemyModiferStructs.ToArray());
+  }
+
+  
+  private ModiferStruct AddonToModifier(Addon addon, int count = 1)
+  {
+    string id = addon.GetTypeString();
+
+    return new ModiferStruct()
+    {
+      id = id,
+      count = count,
+      icon = addon.icon,
+      subIcon = addon.subIcon,
+    };
+  }
+
 }

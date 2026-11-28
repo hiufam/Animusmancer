@@ -68,4 +68,20 @@ public class SpawnerAddon : Addon
 
     return true;
   }
+
+  public override string GetTypeString(string append = null)
+  {
+    string appendStr = ""; 
+    spawnerFloatModifers.ForEach(mod =>
+    {
+      appendStr += "_" + mod.type.ToString();
+    });
+
+    if (append != null)
+    {
+      appendStr += append;
+    }
+
+    return base.GetTypeString(appendStr);
+  }
 }

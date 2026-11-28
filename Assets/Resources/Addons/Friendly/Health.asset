@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Health
   m_EditorClassIdentifier: Assembly-CSharp::FriendlyAddon
   tier: 2
+  icon: {fileID: 8382145565321960616, guid: 291ef06b72b702a488bf767e9c5d578c, type: 3}
+  subIcon: {fileID: 7618748468797352684, guid: 8a6b965ec885e364d8bf90fe47d48289, type: 3}
   entityFloatModifers:
   - type: 0
     value: 1

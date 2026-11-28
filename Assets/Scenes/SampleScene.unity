@@ -214,6 +214,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 687622502}
+  - {fileID: 1049100875}
   - {fileID: 479989372}
   - {fileID: 838044309}
   - {fileID: 501311303}
@@ -4226,8 +4228,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efee4b47aeb29fe48b3600222df01fea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModifiersBar
+  isVertical: 0
+  itemsPerColumn: 12
   container: {fileID: 479989371}
   modifierDisplayPrefab: {fileID: 3128476859455675110, guid: eea687a08f5fb9f4fae8871f89f93080, type: 3}
+  modifersColumnPrefab: {fileID: 0}
 --- !u!114 &479989374
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5744,6 +5749,86 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 335139779649738447, guid: 84538edbb566fe441bc47a1ebb59c863, type: 3}
   m_PrefabInstance: {fileID: 680218583}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &687622501
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 687622502}
+  - component: {fileID: 687622503}
+  - component: {fileID: 687622504}
+  m_Layer: 5
+  m_Name: Enemy Modifiers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &687622502
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 687622501}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 19072429}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 60, y: -70}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &687622503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 687622501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_Spacing: 6
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &687622504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 687622501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efee4b47aeb29fe48b3600222df01fea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModifiersBar
+  isVertical: 1
+  itemsPerColumn: 12
+  container: {fileID: 687622501}
+  modifierDisplayPrefab: {fileID: 3128476859455675110, guid: eea687a08f5fb9f4fae8871f89f93080, type: 3}
+  modifersColumnPrefab: {fileID: 4658675705428408159, guid: b7aaee8ef5ab6194b82852ebfa76e0ca, type: 3}
 --- !u!1 &700078093
 GameObject:
   m_ObjectHideFlags: 0
@@ -6604,6 +6689,86 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 335139779649738447, guid: 84538edbb566fe441bc47a1ebb59c863, type: 3}
   m_PrefabInstance: {fileID: 1046616607}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1049100874
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1049100875}
+  - component: {fileID: 1049100877}
+  - component: {fileID: 1049100876}
+  m_Layer: 5
+  m_Name: Friendly Modifiers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1049100875
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049100874}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 19072429}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -260, y: -70}
+  m_SizeDelta: {x: 600, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1049100876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049100874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efee4b47aeb29fe48b3600222df01fea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModifiersBar
+  isVertical: 1
+  itemsPerColumn: 12
+  container: {fileID: 1049100874}
+  modifierDisplayPrefab: {fileID: 3128476859455675110, guid: eea687a08f5fb9f4fae8871f89f93080, type: 3}
+  modifersColumnPrefab: {fileID: 4658675705428408159, guid: b7aaee8ef5ab6194b82852ebfa76e0ca, type: 3}
+--- !u!114 &1049100877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049100874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 2
+  m_Spacing: 6
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 1
 --- !u!4 &1101688114 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 335139779649738447, guid: 84538edbb566fe441bc47a1ebb59c863, type: 3}
@@ -17406,6 +17571,8 @@ MonoBehaviour:
   plaquesTiers: 020000000300000004000000
   addonsList: []
   increasedRefreshCounts: 0
+  enemyModifierDisplay: {fileID: 687622504}
+  friendlyModifierDisplay: {fileID: 1049100876}
   plaques:
   - {fileID: 79083388}
   - {fileID: 180965680}

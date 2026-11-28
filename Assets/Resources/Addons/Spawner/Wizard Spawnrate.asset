@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Wizard Spawnrate
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerAddon
   tier: 3
+  icon: {fileID: -8311701455329253757, guid: 291ef06b72b702a488bf767e9c5d578c, type: 3}
+  subIcon: {fileID: -6911888874129641739, guid: 8a6b965ec885e364d8bf90fe47d48289, type: 3}
   spawnerFloatModifers:
   - type: 9
     value: 1

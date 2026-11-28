@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Sanity Damage
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWizardAddon
   tier: 2
+  icon: {fileID: -8311701455329253757, guid: 291ef06b72b702a488bf767e9c5d578c, type: 3}
+  subIcon: {fileID: -864680002070121677, guid: 8a6b965ec885e364d8bf90fe47d48289, type: 3}
   entityFloatModifers:
   - type: 5
     value: 1
+  wizardFloatModifers: []

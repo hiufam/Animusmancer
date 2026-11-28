@@ -12,4 +12,20 @@ public class FriendlyKnightAddon : EntityFloatAddon
   {
     return EnemyManager.Instance.IsKnightSpawningEnabled();
   }
+
+  public override string GetTypeString(string append = null)
+  {
+    string appendStr = ""; 
+    knightFloatModifers.ForEach(mod =>
+    {
+      appendStr += "_" + mod.type.ToString();
+    });
+
+    if (append != null)
+    {
+      appendStr += append;
+    }
+
+    return base.GetTypeString(appendStr);
+  }
 }

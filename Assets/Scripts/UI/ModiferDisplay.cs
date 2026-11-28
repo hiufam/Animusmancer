@@ -21,7 +21,16 @@ public class ModifierDisplay : MonoBehaviour
   {
     id = modiferStruct.id;
     icon.sprite = modiferStruct.icon;
-    subIcon.sprite = modiferStruct.subIcon;
+
+    if (modiferStruct.subIcon == null)
+    {
+      subIcon.gameObject.SetActive(false);
+    }
+    else
+    {
+      subIcon.gameObject.SetActive(true);
+      subIcon.sprite = modiferStruct.subIcon;
+    }
 
     countDisplay.SetText("{0}", modiferStruct.count);
   }

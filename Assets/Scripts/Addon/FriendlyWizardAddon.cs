@@ -12,4 +12,20 @@ public class FriendlyWizardAddon : EntityFloatAddon
   {
     return EnemyManager.Instance.IsWizardSpawningEnabled();
   }
+
+  public override string GetTypeString(string append = null)
+  {
+    string appendStr = ""; 
+    wizardFloatModifers.ForEach(mod =>
+    {
+      appendStr += "_" + mod.type.ToString();
+    });
+
+    if (append != null)
+    {
+      appendStr += append;
+    }
+
+    return base.GetTypeString(appendStr);
+  }
 }

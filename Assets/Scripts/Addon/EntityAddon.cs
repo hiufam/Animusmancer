@@ -59,4 +59,20 @@ public abstract class EntityFloatAddon : Addon
 {
   public override AddonType AddonType => AddonType.EntityFloat;
   public List<EntityFloatModifer> entityFloatModifers;
+
+  public override string GetTypeString(string append = null)
+  {
+    string appendStr = ""; 
+    entityFloatModifers.ForEach(mod =>
+    {
+      appendStr += "_" + mod.type.ToString();
+    });
+
+    if (append != null)
+    {
+      appendStr += append;
+    }
+
+    return base.GetTypeString(appendStr);
+  }
 }

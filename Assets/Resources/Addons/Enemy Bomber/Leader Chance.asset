@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Leader Chance
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBomberAddon
   tier: 1
+  icon: {fileID: -7870706295200762258, guid: 291ef06b72b702a488bf767e9c5d578c, type: 3}
+  subIcon: {fileID: -6546427730886803136, guid: 8a6b965ec885e364d8bf90fe47d48289, type: 3}
   entityFloatModifers: []
   bomberFloatModifers:
   - type: 0

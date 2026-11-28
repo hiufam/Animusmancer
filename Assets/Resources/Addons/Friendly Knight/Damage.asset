@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Damage
   m_EditorClassIdentifier: Assembly-CSharp::FriendlyKnightAddon
   tier: 2
+  icon: {fileID: -6166859896827797872, guid: 291ef06b72b702a488bf767e9c5d578c, type: 3}
+  subIcon: {fileID: 158337019184071542, guid: 8a6b965ec885e364d8bf90fe47d48289, type: 3}
   entityFloatModifers:
   - type: 4
     value: 1
