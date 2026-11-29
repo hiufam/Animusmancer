@@ -121,7 +121,7 @@ public class Bomb : Projectile
 
   private void Shake()
   {
-    if (!SettingManager.cameraShake) return;
+    if (!SettingManager.Instance.cameraShake) return;
 
     EZCameraShake.CameraShaker cameraShakerInstance = CameraShaker.Instance;
     cameraShakerInstance.ShakeOnce(1f, 1f, 0.1f, 0.1f);

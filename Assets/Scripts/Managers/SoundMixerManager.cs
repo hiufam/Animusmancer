@@ -14,6 +14,11 @@ public class SoundMixerManager : MonoBehaviour
   [SerializeField] private Slider soundFXSlider;  
   [SerializeField] private Slider musicSlider;  
 
+  private void Start()
+  {
+    InitVolumeSet();
+  }
+
   public void SetMasterVolume(float level)
   {
     float value = Mathf.Log10(level) * 20f;

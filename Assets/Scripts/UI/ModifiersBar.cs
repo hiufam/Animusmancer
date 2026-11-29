@@ -92,4 +92,14 @@ public class ModifiersBar : MonoBehaviour
     GameObject modifersColumn = Instantiate(modifersColumnPrefab, container.transform);
     modifiersColumns.Add(modifersColumn);
   }
+
+  public void Hide()
+  {
+    gameObject.SetActive(false);
+  }
+
+  public void Show()
+  {
+    gameObject.SetActive(true);
+  }
 }

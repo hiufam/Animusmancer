@@ -47,6 +47,7 @@ public class ItemsManager : MonoBehaviour
     HideConfirmButton();
 
     ExperienceManager.Instance.OnLevelup += GenerateScrolls;
+    SettingManager.Instance.OnToggleModifersView += ToggleModifersDisplay;
   }
   
   public void SelectScroll(int index)
@@ -107,6 +108,18 @@ public class ItemsManager : MonoBehaviour
     ShowTitle();
 
     GameManager.Instance.PauseGame();
+  }
+
+    public void ToggleModifersDisplay(bool value)
+  {
+    if (value)
+    {
+      modifiersBar.Show();
+    }
+    else
+    {
+      modifiersBar.Hide();
+    }
   }
 
   public void ChooseScrolls(List<int> indices)

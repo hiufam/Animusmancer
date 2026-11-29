@@ -73,6 +73,7 @@ public class AddonsManager : MonoBehaviour
 
     ExperienceManager.Instance.OnLevelup += GeneratePlaques;
     ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
+    SettingManager.Instance.OnToggleModifersView += ToggleModifersDisplay;
   }
 
   private void HideConfirmButton()
@@ -93,6 +94,20 @@ public class AddonsManager : MonoBehaviour
   private void HideTitle()
   {
     title.SetActive(false);
+  }
+
+  public void ToggleModifersDisplay(bool value)
+  {
+    if (value)
+    {
+      friendlyModifierDisplay.Show();
+      enemyModifierDisplay.Show();
+    }
+    else
+    {
+      friendlyModifierDisplay.Hide();
+      enemyModifierDisplay.Hide();
+    }
   }
 
   public Addon[] GetAddonsByTags(AddonTargetType[] tags)
