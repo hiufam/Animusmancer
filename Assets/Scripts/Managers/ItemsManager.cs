@@ -13,6 +13,7 @@ public class ItemsManager : MonoBehaviour
   public ModifiersBar modifiersBar;
   public Scroll[] scrolls = new Scroll[4];
   public CustomButton confirmButton;
+  public GameObject title;
 
   [Header("Reading")]
   public List<int> selectedItemIndices = new();
@@ -103,6 +104,7 @@ public class ItemsManager : MonoBehaviour
     SetPickableItems(items);
     SetScrollItems(items);
     ShowScrolls();
+    ShowTitle();
 
     GameManager.Instance.PauseGame();
   }
@@ -112,6 +114,7 @@ public class ItemsManager : MonoBehaviour
     if (indices == null || indices.Count < selectedItemsCount) return;
     
     HideScrolls();
+    HideTitle();
 
     for (int i = 0; i < indices.Count; i++)
     {
@@ -163,6 +166,16 @@ public class ItemsManager : MonoBehaviour
   private void ShowConfirmButton()
   {
     confirmButton.gameObject.SetActive(true);
+  }
+
+  private void ShowTitle()
+  {
+    title.SetActive(true);
+  }
+
+  private void HideTitle()
+  {
+    title.SetActive(false);
   }
 
   private void SetPickableItems(Item[] items)

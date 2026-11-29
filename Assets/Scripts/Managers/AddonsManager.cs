@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
 [Serializable]
@@ -41,6 +42,7 @@ public class AddonsManager : MonoBehaviour
   public ModifiersBar friendlyModifierDisplay;
   public Plaque[] plaques;
   public CustomButton confirmButton;
+  public GameObject title;
 
   [Header("Reading")]
   public int selectedItemIndex = -1;
@@ -83,6 +85,16 @@ public class AddonsManager : MonoBehaviour
     confirmButton.gameObject.SetActive(true);
   }
 
+  private void ShowTitle()
+  {
+    title.SetActive(true);
+  }
+
+  private void HideTitle()
+  {
+    title.SetActive(false);
+  }
+
   public Addon[] GetAddonsByTags(AddonTargetType[] tags)
   {
     List<Addon> addons = new();
@@ -108,6 +120,7 @@ public class AddonsManager : MonoBehaviour
 
     GetRandomAddons();
     ShowPlaques();
+    ShowTitle();
 
     GameManager.Instance.PauseGame();
   }
@@ -136,6 +149,7 @@ public class AddonsManager : MonoBehaviour
   
     selectedItemIndex = -1; 
     HideConfirmButton();
+    HideTitle();
   }
 
   public void ChoosePlaque(int index)
