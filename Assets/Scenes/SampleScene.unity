@@ -14871,12 +14871,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d22e935b1e4f148bfea97569308ca2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
-  baseHealth: 50
+  baseHealth: 1
   noDamageTakenBeforeHealTime: 2.5
   healInterval: 0.5
   passiveHeal: 1
   increasedPassiveHeal: 0
   inccreasdHealth: 0
+  debrisSound: {fileID: 8300000, guid: 45f6f680664a27a4197ef85812bdaf32, type: 3}
   dustExplosionParticles: {fileID: 8376472909023242547, guid: b76ec11f4f8a9754bb7355913e7be91f, type: 3}
   player: {fileID: 631977725}
   originSprite: {fileID: 2397196790236365741, guid: 983aa7f26643d824cb87db577bf39d02, type: 3}

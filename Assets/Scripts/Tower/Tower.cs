@@ -13,6 +13,9 @@ public class Tower : MonoBehaviour
   public float increasedPassiveHeal = 0f;
   public float inccreasdHealth = 0f;
 
+  [Header("SFX")]
+  public AudioClip debrisSound;
+
   [Header("Particles")]
   public ParticleSystem dustExplosionParticles;
 
@@ -59,6 +62,8 @@ public class Tower : MonoBehaviour
     gameObject.layer = 0;
 
     GameManager.Instance.StopGame();
+
+    SoundFXManager.Instance.PlaySoundFXClip(debrisSound, transform, 0.5f);
   }
 
   public List<Entity> GetDectectedEntities()
