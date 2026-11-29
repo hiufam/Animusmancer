@@ -8,17 +8,22 @@ public class HitPopup : MonoBehaviour
 
   [Header("Objects")]
   public TextMeshPro textDisplay;
+  public Animation anim;
   
   public void Intitialize(float value, Color color)
   {
     textDisplay.color = color;
     textDisplay.SetText("{0}", value);
+
+    anim.Play();
   }
 
   public void Intitialize(int value, Color color)
   {
     textDisplay.color = color;
     textDisplay.SetText("{0}", value);
+  
+    anim.Play();
   }
 
   public void Destruct()

@@ -47,7 +47,7 @@ Animation:
   m_Animations:
   - {fileID: 7400000, guid: 88d24a56670596a48aeed442bf6d54ba, type: 2}
   m_WrapMode: 0
-  m_PlayAutomatically: 1
+  m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
@@ -64,6 +64,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitPopup
   textDisplay: {fileID: 5165458150948157052}
+  anim: {fileID: 8358904808947229154}
 --- !u!1 &5225670518982402789
 GameObject:
   m_ObjectHideFlags: 0
