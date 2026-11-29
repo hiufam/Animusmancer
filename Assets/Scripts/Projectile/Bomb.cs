@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using EZCameraShake;
 using UnityEngine;
 
 public class Bomb : Projectile
@@ -87,6 +88,7 @@ public class Bomb : Projectile
     EnableCollider();
     SpawnExplosionParticles();
     SpawnDebrisParticles();
+    Shake();
   
     SoundFXManager.Instance.PlaySoundFXClip(explosionAudio, transform, 0.4f, pitch: new(1f, 1.2f));
 
@@ -115,5 +117,13 @@ public class Bomb : Projectile
   {
     yield return new WaitForSeconds(delay);
     action?.Invoke();
+  }
+
+  private void Shake()
+  {
+    if (!SettingManager.cameraShake) return;
+
+    EZCameraShake.CameraShaker cameraShakerInstance = CameraShaker.Instance;
+    cameraShakerInstance.ShakeOnce(1f, 1f, 0.1f, 0.1f);
   }
 }
