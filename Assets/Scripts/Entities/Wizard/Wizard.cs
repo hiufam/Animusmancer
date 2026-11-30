@@ -130,7 +130,7 @@ public class Wizard : Entity
   public override void InitializeComponentsAttributes()
   {
     healthComponent.SetMaxHealth((int)(GetHealth() * (isLeader ? 2f : 1f)), refillHealth: false);
-    sanityComponent.SetMaxSanity((int)(GetSanity() * (isLeader ? 2f : 1f)), refillSanity: true);
+    sanityComponent.SetMaxSanity((int)(GetSanity() * (isLeader ? 2.5f : 1f)), refillSanity: true);
   }
 
     private void RotateArm(Vector2? initDir = null, float offset = -30f)
