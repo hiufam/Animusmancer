@@ -19096,6 +19096,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 335139779649738447, guid: 84538edbb566fe441bc47a1ebb59c863, type: 3}
   m_PrefabInstance: {fileID: 6563646991088738094}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1652029432
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1652029433}
+  - component: {fileID: 1652029434}
+  m_Layer: 0
+  m_Name: Staff Projectils Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1652029433
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652029432}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2116552267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1652029434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652029432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b824128d8e15d34f83aa3e9c2b62942, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaffProjectilesPool
+  staffProjectlePrefab: {fileID: -4117474908235981205, guid: bbcadeddbf9eeed44b4a992cdd4cf9ce, type: 3}
+  maxSize: 999
 --- !u!21 &1670313798
 Material:
   serializedVersion: 8
@@ -20606,10 +20652,10 @@ MonoBehaviour:
   spawnInterval: 1
   spawnIntervalIncreaseFactor: 0.08
   attributesUpdateInterval: 1
-  enableKnightSpawningAt: 1
+  enableKnightSpawningAt: 30
   enableArcherSpawningAt: 1
-  enableBomberSpawningAt: 1
-  enableWizardSpawningAt: 1
+  enableBomberSpawningAt: 30
+  enableWizardSpawningAt: 30
   originalKnightSpawnAttributes:
     spawnInterval: 1
     spawnCount: 1
@@ -22295,6 +22341,7 @@ Transform:
   - {fileID: 700078094}
   - {fileID: 1934202149}
   - {fileID: 1521451890}
+  - {fileID: 1652029433}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2121151463

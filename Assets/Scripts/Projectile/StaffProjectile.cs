@@ -45,6 +45,11 @@ public class StaffProjectile : Projectile
     InstantiateMagicTrailParticles();
   }
 
+  public override void Destruct()
+  {
+    StaffProjectilesPool.Instance.pool.Release(this);
+  }
+
   private void Move(Vector2 direction)
   {
     transform.position = speed * Time.fixedDeltaTime * direction + (Vector2)transform.position; 
