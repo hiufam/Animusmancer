@@ -52,7 +52,7 @@ public class Arrow : Projectile
 
   public override void Destruct()
   {
-    Destroy(gameObject);
+    ArrowsPool.Instance.pool.Release(this);
   }
 
   private void SetAlpha(float alpha)

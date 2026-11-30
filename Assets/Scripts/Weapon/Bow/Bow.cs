@@ -79,7 +79,9 @@ public class Bow : Weapon
 
   private void InitializeArrow(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
-    Arrow arrow = Instantiate(arrowPrefab, transform.position, Quaternion.identity);
+    Arrow arrow = ArrowsPool.Instance.pool.Get();
+
+    arrow.transform.position = transform.position;
     arrow.Initialize(entityType, direction, strength, angle, increasedDamage, increasedSanityDamage);
   }
 }
