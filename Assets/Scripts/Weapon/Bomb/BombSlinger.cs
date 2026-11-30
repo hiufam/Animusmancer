@@ -78,13 +78,14 @@ public class BombSlinger : Weapon
     Bomb bomb;
     if (isLeaderWeapon)
     {
-      bomb = Instantiate(bouncyBombPrefab, transform.position, Quaternion.identity);    
+      bomb = BouncyBombsPool.Instance.pool.Get();
     } 
     else
     {
-      bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity); 
+      bomb = BombsPool.Instance.pool.Get();
     }
    
+    bomb.transform.position = transform.position;
     bomb.Initialize(entityType, direction, strength, angle, increasedDamage, increasedSanityDamage);
   }
 }

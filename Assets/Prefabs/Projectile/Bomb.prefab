@@ -248,7 +248,7 @@ MonoBehaviour:
   dealImpactDamage: 0
   lifeSpan: 5
   sanityDamage: 0
-  naturalDamage: 1
+  naturalDamage: 2
   increasedDamage: 0
   increasedSanityDamage: 0
   speed: 0

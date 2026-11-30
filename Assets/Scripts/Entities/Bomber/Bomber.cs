@@ -127,8 +127,8 @@ public class Bomber : Entity
 
   public override void InitializeComponentsAttributes()
   {
-    healthComponent.SetMaxHealth((int)(GetHealth() * (isLeader ? 1.5f : 1f)), refillHealth: false);
-    sanityComponent.SetMaxSanity((int)(GetSanity() * (isLeader ? 1.5f : 1f)), refillSanity: true);
+    healthComponent.SetMaxHealth((int)(GetHealth() * (isLeader ? 2f : 1f)), refillHealth: false);
+    sanityComponent.SetMaxSanity((int)(GetSanity() * (isLeader ? 2f : 1f)), refillSanity: true);
   }
 
 

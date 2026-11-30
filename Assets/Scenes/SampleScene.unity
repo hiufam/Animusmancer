@@ -3695,6 +3695,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddaa4fb7fda9258428d8e686eb57f3d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scroll
+--- !u!1 &343530155
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 343530156}
+  - component: {fileID: 343530157}
+  m_Layer: 0
+  m_Name: Bombs Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &343530156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343530155}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2116552267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &343530157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343530155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfbf66d75a5424546892758e30ccbe15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombsPool
+  bombPrefab: {fileID: 8033499264011358526, guid: 4bfd975bfdd398141a8dcfcd74416a62, type: 3}
+  maxSize: 999
 --- !u!21 &349150207
 Material:
   serializedVersion: 8
@@ -7525,6 +7571,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48f9b2b5e3230b448bee5ed867ad8a86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wand
+--- !u!1 &758167754
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 758167755}
+  - component: {fileID: 758167756}
+  m_Layer: 0
+  m_Name: Bouncy Bombs Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &758167755
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758167754}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2116552267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &758167756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758167754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8b3b1e1344d37f4ba2fd063849e5ac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BouncyBombsPool
+  bombPrefab: {fileID: 8033499264011358526, guid: e2e2b433d6bce0341ac5a60cd55c05cc, type: 3}
+  maxSize: 999
 --- !u!1001 &774887017
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20698,9 +20790,9 @@ MonoBehaviour:
   spawnInterval: 1
   spawnIntervalIncreaseFactor: 0.08
   attributesUpdateInterval: 1
-  enableKnightSpawningAt: 1
+  enableKnightSpawningAt: 30
   enableArcherSpawningAt: 30
-  enableBomberSpawningAt: 30
+  enableBomberSpawningAt: 1
   enableWizardSpawningAt: 30
   originalKnightSpawnAttributes:
     spawnInterval: 1
@@ -22389,6 +22481,8 @@ Transform:
   - {fileID: 1521451890}
   - {fileID: 1652029433}
   - {fileID: 206880431}
+  - {fileID: 343530156}
+  - {fileID: 758167755}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2121151463

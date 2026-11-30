@@ -110,7 +110,17 @@ public class Bomb : Projectile
     if (exploded) return;
 
     HideSprite();
-    StartCoroutine(Deplay(action: () => Destroy(gameObject)));
+    StartCoroutine(Deplay(action: () =>
+    {
+      if (bounce)
+      {
+        BouncyBombsPool.Instance.pool.Release(this);
+      }
+      else
+      {
+        BombsPool.Instance.pool.Release(this);
+      }
+    }));
   }
 
   private IEnumerator Deplay(float delay = 0.1f, Action action = null)
