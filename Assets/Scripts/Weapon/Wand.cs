@@ -25,8 +25,10 @@ public class Wand : Weapon
     base.Use(dir, increasedDamage, increasedSanityDamage);
 
     Vector2 spawnPos = projectileOrigin != null ? projectileOrigin.position : transform.position;
-    MagicProjectile magicProjectile = Instantiate(magicProjectilePrefab, spawnPos, Quaternion.identity);
-    
+    // MagicProjectile magicProjectile = Instantiate(magicProjectilePrefab, spawnPos, Quaternion.identity);
+    MagicProjectile magicProjectile = MagicProjectilesPool.Instance.pool.Get();
+    magicProjectile.transform.position = spawnPos;
+
     if (dir != null)
     {
       magicProjectile.Initialize(dir.Value, increasedDamage, increasedSanityDamage, increasedPenetration);

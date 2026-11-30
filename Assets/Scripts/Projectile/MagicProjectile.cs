@@ -35,7 +35,7 @@ public class MagicProjectile : Projectile
 
     if (healthComponent.health <= 0)
     {
-      Destroy(gameObject);
+      MagicProjectilesPool.Instance.pool.Release(this);
     }
   }
 
@@ -43,7 +43,7 @@ public class MagicProjectile : Projectile
   {
     if (gameObject.TryGetComponent(out Border _))
     {
-      Destroy(this.gameObject);
+      MagicProjectilesPool.Instance.pool.Release(this);
       return;
     }
 
