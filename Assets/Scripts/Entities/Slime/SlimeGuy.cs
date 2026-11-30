@@ -132,7 +132,10 @@ public class SlimeGuy : MonoBehaviour
 
     // Vector2 aimDirection = (position - (Vector2)transform.position).normalized;
 
-    SlimeBall slimeBall = Instantiate(slimeBallPrefab, transform.position, Quaternion.identity);
+    // SlimeBall slimeBall = Instantiate(slimeBallPrefab, transform.position, Quaternion.identity);
+    SlimeBall slimeBall = SlimeBallsPool.Instance.pool.Get();
+    slimeBall.transform.position = transform.position;
+
     SlimeBallProjectileStruct projectileStruct = Prepare(targettedEntity);
 
     float addedStrength = UnityEngine.Random.Range(strengthDeviation.x, strengthDeviation.y);

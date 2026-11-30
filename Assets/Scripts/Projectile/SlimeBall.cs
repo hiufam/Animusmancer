@@ -26,7 +26,8 @@ public class SlimeBall : MonoBehaviour, IDestructable
 
   public void Destruct()
   {
-    Destroy(gameObject);
+    // Destroy(gameObject);
+    SlimeBallsPool.Instance.pool.Release(this);
   }
 
   public float GetDownForce()
