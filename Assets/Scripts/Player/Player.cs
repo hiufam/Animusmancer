@@ -146,6 +146,8 @@ public class Player : MonoBehaviour, IItemRecipient
     Vector2 direction = new Vector2(x, y).normalized;
 
     projectileComponent.Initialize(direction, 5f, 30f * Mathf.Deg2Rad);
+
+    attackLine.SetPosition(1, wand.projectileOrigin.position);
   }
 
   private void DisableRagdoll()

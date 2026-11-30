@@ -63,7 +63,7 @@ public class SettingManager : MonoBehaviour
   {
     cameraShake = GetOrDefaultInt("cameraShake", 1) > 0;
     modifersView = GetOrDefaultInt("modifersView", 1) > 0;
-    aimLine = GetOrDefaultInt("aimLine", 0) > 0;
+    aimLine = GetOrDefaultInt("aimLine", 1) > 0;
 
     cameraShakeToggle.isOn = cameraShake;
     modifersViewToggle.isOn = modifersView;
