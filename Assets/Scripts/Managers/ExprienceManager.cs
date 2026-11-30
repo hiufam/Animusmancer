@@ -12,6 +12,7 @@ public class ExperienceManager : MonoBehaviour
   [Header("Attribute")]
   public float expDenominator = 0.3f;
   public float expExponent = 2f;
+  public int expCap = 20;
 
   [Header("SFX")]
   public AudioClip levelupSound;
@@ -44,7 +45,7 @@ public class ExperienceManager : MonoBehaviour
 
   public float GetExpRequirement()
   {
-    expRequired = Mathf.Pow(currentLevel / expDenominator, expExponent);
+    expRequired = Mathf.Pow(Mathf.Min(currentLevel, expCap) / expDenominator, expExponent);
     return expRequired;
   }
 

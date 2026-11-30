@@ -98,15 +98,10 @@ public class StaffProjectile : Projectile
 
   private void InstantiateMagicTrailParticles()
   {
-    if (magicTrailParticlesInstance != null)
+    if (magicTrailParticlesInstance == null)
     {
-      magicTrailParticlesInstance.transform.SetParent(transform);
-      magicTrailParticlesInstance.transform.localRotation = Quaternion.identity;
-
-      return;      
+      magicTrailParticlesInstance = Instantiate(magicTrailParticles, transform.position, Quaternion.identity);
     }
-
-    magicTrailParticlesInstance = Instantiate(magicTrailParticles, transform.position, Quaternion.identity);
 
     magicTrailParticlesInstance.transform.SetParent(transform);
     magicTrailParticlesInstance.transform.localRotation = Quaternion.identity;

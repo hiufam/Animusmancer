@@ -22,6 +22,11 @@ public class SlimeBall : MonoBehaviour, IDestructable
   public void Initialize(Vector2 direction, float strength, float angle)
   {
     projectileComponent.Initialize(direction, strength, angle);
+
+    for (int i = 0; i < spriteRenderers.Length; i++)
+    {
+      spriteRenderers[i].enabled = true;
+    }
   }
 
   public void Destruct()

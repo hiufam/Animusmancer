@@ -98,7 +98,7 @@ public class ItemsManager : MonoBehaviour
 
   public void GenerateScrolls(int level)
   {
-    if (level % 2 != 0) return;
+    if (level % 3 != 0) return;
 
     Item[] items = GetRandomItems();
 

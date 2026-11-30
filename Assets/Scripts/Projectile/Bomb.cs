@@ -27,6 +27,7 @@ public class Bomb : Projectile
   public bool exploded = false;
 
   private Color transparent = new Color(255, 255, 255, 0);
+  private Color semiTransparent = new Color(0, 0, 0, 100f / 255f);
 
   public void Initialize(EntityType entityType, Vector2 direction, float strength, float angle, float increasedDamage = 0, float increasedSanityDamage = 0)
   {
@@ -35,7 +36,8 @@ public class Bomb : Projectile
     this.speed = strength;
     this.increasedDamage = increasedDamage;
     this.increasedSanityDamage = increasedSanityDamage;
-
+    
+    ShowSprite();
     DisableCollider();
     attackRange.Initialize(this);
     attackRange.DisableCollider();
@@ -62,7 +64,7 @@ public class Bomb : Projectile
   public void ShowSprite()
   {
     spriteRenderer.color = Color.white;
-    actualSpriteRenderer.color = Color.white;
+    actualSpriteRenderer.color = semiTransparent;
   }
 
   public void HideSprite()

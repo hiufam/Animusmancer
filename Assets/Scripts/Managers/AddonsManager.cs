@@ -129,7 +129,7 @@ public class AddonsManager : MonoBehaviour
 
   public void GeneratePlaques(int level)
   {
-    if (level % 2 == 0) return;
+    if (level % 3 == 0) return;
 
     usedRefresh = 0;
 

@@ -59,7 +59,7 @@ public class SanityComponent : MonoBehaviour
     OnSanityChange?.Invoke(null, sanity);
   }
 
-  public void AffectSanity(float value, GameObject affectSanitySource = null, bool ignoreInvulnerbility = false)
+  public void AffectSanity(float value, GameObject affectSanitySource = null, bool ignoreInvulnerbility = false, Action NoSanity = null)
   {
     if (affectSelfOnly && affectSanitySource && affectSanitySource != gameObject) return;
     if (!ignoreInvulnerbility && isInvulnerable && value < 0) return;
@@ -85,6 +85,7 @@ public class SanityComponent : MonoBehaviour
       {
         isPanic = true;
         OnNoSanity?.Invoke();
+        NoSanity?.Invoke();
       }
     }
 

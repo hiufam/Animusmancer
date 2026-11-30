@@ -1105,9 +1105,9 @@ MonoBehaviour:
   baseAttackSpeed: 0.5
   baseSpeed: 3
   baseMaxHealth: 8
-  baseSanity: 3
+  baseSanity: 2
   attackSpeedIncreaseFactor: 0.08
-  speedIncreaseFactor: 0.1
+  speedIncreaseFactor: 0.3
   attackRange: {fileID: 2307183133817794635}
   originalAttributes:
     maxHealthIncrease: 0

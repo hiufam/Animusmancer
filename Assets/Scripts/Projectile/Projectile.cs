@@ -21,6 +21,7 @@ public abstract class Projectile : MonoBehaviour, IDestructable
   private LayerMask enemyMask;
 
   public Action<GameObject> OnImpact;
+  public Action<GameObject> OnReduceSanityToZero;
 
   protected virtual void Awake()
   {
@@ -95,7 +96,11 @@ public abstract class Projectile : MonoBehaviour, IDestructable
 
       if (value <= 0) return;
 
-      sanityComponent.AffectSanity(-value);
+      sanityComponent.AffectSanity(-value, NoSanity: () =>
+      {
+         OnReduceSanityToZero?.Invoke(gameObject);
+      });
+
       HitPopup.InstantiateHitPopup(gameObject.transform, HitPopup.sanityDamageColor, value);
     }
   }

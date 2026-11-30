@@ -14,6 +14,7 @@ public class Player : MonoBehaviour, IItemRecipient
   public GameObject body;
   public GameObject fakeBody;
   public Animator animator;
+  public LineRenderer attackLine;
 
   [Header("Reading")]
   public float increasedDamage = 0f;
@@ -36,6 +37,7 @@ public class Player : MonoBehaviour, IItemRecipient
     DisableRagdoll();
 
     ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
+    SettingManager.Instance.OnToggleAimline += (value) => attackLine.gameObject.SetActive(value);
   }
 
   public void OnLook(InputValue inputValue)
@@ -45,6 +47,11 @@ public class Player : MonoBehaviour, IItemRecipient
     Vector2 value = inputValue.Get<Vector2>();
     
     lookPosition = Camera.main.ScreenToWorldPoint(value);
+
+    Vector2 wandPosition = wand.projectileOrigin.position;
+
+    attackLine.SetPosition(0, wandPosition);
+    attackLine.SetPosition(1, lookPosition);
 
     FlipObject(lookPosition - (Vector2)transform.position);
   }

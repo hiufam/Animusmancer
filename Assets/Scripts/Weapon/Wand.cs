@@ -32,7 +32,7 @@ public class Wand : Weapon
     if (dir != null)
     {
       magicProjectile.Initialize(dir.Value, increasedDamage, increasedSanityDamage, increasedPenetration);
-      magicProjectile.OnImpact = MagicProjectileImpact;
+      magicProjectile.OnReduceSanityToZero = MagicProjectileImpact;
     }
 
     SoundFXManager.Instance.PlaySoundFXClip(shootSound, transform, 0.25f, pitch: new(1f, 1.2f));

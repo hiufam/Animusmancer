@@ -25,6 +25,8 @@ public class Arrow : Projectile
 
     projectileComponent.Initialize(direction, strength, angle);
     entityRoleComponent.ChangeRole(entityType);
+
+    SetAlpha(1);
   }
 
   public float GetDownForce()
