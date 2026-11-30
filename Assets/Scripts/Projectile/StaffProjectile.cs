@@ -65,7 +65,7 @@ public class StaffProjectile : Projectile
   {
     if (gameObject.TryGetComponent(out Border _))
     {
-      Destroy(this.gameObject);
+      StaffProjectilesPool.Instance.pool.Release(this);
       return;
     }
 
