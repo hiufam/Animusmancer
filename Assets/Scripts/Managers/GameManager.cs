@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
   public TowerHealth towerHealth;
   public CustomButton startButton;
   public CustomButton restartButton;
+  public GameObject controls;
 
   [Header("Reading")]
   public bool isGamePaused = false;
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
   {
     isGameStarted = true;
     startButton.gameObject.SetActive(false);
+    controls.gameObject.SetActive(false);
 
     expBar.Show();
     towerHealth.Show();

@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,6 +6,9 @@ public class Player : MonoBehaviour, IItemRecipient
 {
   private static readonly int AttackHash = Animator.StringToHash("Attack");
   private static readonly int DieHash = Animator.StringToHash("Die");
+
+  [Header("Attributes")]
+  public float autoAttackInterval = 0.75f;
 
   [Header("Items")]
   public Wand wand;
@@ -17,18 +21,25 @@ public class Player : MonoBehaviour, IItemRecipient
   public LineRenderer attackLine;
 
   [Header("Reading")]
+  public bool isAutoAttack = false;
   public float increasedDamage = 0f;
   public float increasedSanityDamage = 0f;
   public float increasedPenetration = 0f;
   public float lifeSteal = 0f;
 
   private ProjectileComponent projectileComponent;
-
+  
+  private InputAction autoAttackAction;
+  private InputAction attackAction;
   private Vector2 lookPosition;
+  private float autoAttackTime = 0f;
 
   private void Awake()
   {
     projectileComponent = GetComponent<ProjectileComponent>();
+
+    autoAttackAction = InputSystem.actions.FindAction("AutoAttack");
+    attackAction = InputSystem.actions.FindAction("Attack");
   }
 
   private void Start()
@@ -38,6 +49,26 @@ public class Player : MonoBehaviour, IItemRecipient
 
     ItemsManager.Instance.OnPickItem += ChangeAttributesOnPickItem;
     SettingManager.Instance.OnToggleAimline += (value) => attackLine.gameObject.SetActive(value);
+  }
+
+  private void Update()
+  {
+    if (autoAttackAction.WasReleasedThisFrame() || attackAction.WasPressedThisFrame() || GameManager.Instance.isGamePaused || !GameManager.Instance.isGameStarted)
+    {
+      isAutoAttack = false;
+      autoAttackTime = 0f;
+    }
+
+    if (isAutoAttack)
+    {
+      if (autoAttackTime >= autoAttackInterval)
+      {
+        Attack();
+        autoAttackTime = 0f;
+      }
+
+      autoAttackTime += Time.deltaTime;
+    }
   }
 
   public void OnLook(InputValue inputValue)
@@ -59,6 +90,11 @@ public class Player : MonoBehaviour, IItemRecipient
   public void OnAttack()
   {
     Attack();
+  }
+
+  public void OnAutoAttack()
+  {
+    isAutoAttack = true;
   }
 
   public void InitializeItems(Item[] items)
